@@ -1,0 +1,46 @@
+---
+import { getCollection, render } from 'astro:content';
+import ApSidebar from '../../components/ApSidebar.astro';
+import Header from '../../components/Header.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export async function getStaticPaths() {
+  const subjects = await getCollection('ap');
+  return subjects.map((subject) => ({ params: { subject: subject.id }, props: { subject } }));
+}
+
+const { subject } = Astro.props;
+const subjects = (await getCollection('ap')).sort((a, b) => a.data.order - b.data.order);
+const { Content } = await render(subject);
+const hasTips = (subject.body ?? '').replace(/<!--[\s\S]*?-->/g, '').trim().length > 0;
+---
+
+<BaseLayout
+  title={`${subject.data.title} Tips — MegaDocs`}
+  description={`${subject.data.title} study tips: ${subject.data.summary}`}
+>
+  <Header library="ap" />
+
+  <div class="app-shell" id="top">
+    <ApSidebar subjects={subjects} current={subject.id} />
+
+    <main class="content" id="main">
+      <article class="document">
+        <section class="intro" data-color={subject.data.color} aria-labelledby="pageTitle">
+          <p class="eyebrow"><span aria-hidden="true">{subject.data.icon}</span> AP STUDY TIPS</p>
+          <h1 id="pageTitle">{subject.data.title}</h1>
+          <p>{subject.data.summary}</p>
+        </section>
+
+        {hasTips ? (
+          <div class="tips-body"><Content /></div>
+        ) : (
+          <div class="empty-state ap-empty">
+            <h3>Tips coming soon</h3>
+            <p>Check back shortly. {subject.data.short} tips are being written.</p>
+          </div>
+        )}
+      </article>
+    </main>
+  </div>
+</BaseLayout>

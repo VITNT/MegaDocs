@@ -1,0 +1,40 @@
+---
+import { getCollection } from 'astro:content';
+import ApSidebar from '../../components/ApSidebar.astro';
+import Header from '../../components/Header.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const subjects = (await getCollection('ap')).sort((a, b) => a.data.order - b.data.order);
+---
+
+<BaseLayout
+  title="AP Tips — MegaDocs"
+  description="Study tips for AP Lang, Calculus AB and BC, APES, CSA, CSP, Physics 1, and Microeconomics."
+>
+  <Header library="ap" />
+
+  <div class="app-shell" id="top">
+    <ApSidebar subjects={subjects} />
+
+    <main class="content" id="main">
+      <article class="document">
+        <section class="intro" aria-labelledby="pageTitle">
+          <p class="eyebrow"><span aria-hidden="true">✦</span> AP STUDY TIPS</p>
+          <h1 id="pageTitle">APs</h1>
+          <p>Tips and strategies for each AP exam. Choose a subject to start.</p>
+        </section>
+
+        <div class="ap-grid">
+          {subjects.map((subject) => (
+            <a class="grade-card ap-card" data-color={subject.data.color} href={`/ap/${subject.id}`}>
+              <span class="grade-card-top">{subject.data.short}<span aria-hidden="true">↗</span></span>
+              <span class="grade-icon" aria-hidden="true">{subject.data.icon}</span>
+              <h3>{subject.data.title}</h3>
+              <p>{subject.data.summary}</p>
+            </a>
+          ))}
+        </div>
+      </article>
+    </main>
+  </div>
+</BaseLayout>
