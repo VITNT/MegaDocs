@@ -10,8 +10,10 @@ summary: Big ideas, the Create task, and exam-day tips.
 ## The exam at a glance
 
 - **Create performance task:** you build a program during the year and submit your code, a video, and a Personalized Project Reference.
-- **End-of-course exam:** 70 multiple-choice questions in 2 hours, plus a **written response section** with questions about your own Create task code.
+- **End-of-course exam:** 70 multiple-choice questions in 2 hours, plus 2 written-response questions in 1 hour about your own Create task code.
 - The Create task and written response together are worth about 30% of your score; multiple choice is about 70%.
+
+See the official format and Create task resources from [College Board AP Central](https://apcentral.collegeboard.org/courses/ap-computer-science-principles/exam).
 
 ## The Create task
 

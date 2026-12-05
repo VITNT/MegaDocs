@@ -9,10 +9,12 @@ summary: Kinematics, forces, energy, and lab-style FRQs.
 
 ## The exam at a glance
 
-- The course was revised for 2025, and the exam is now fully digital in the Bluebook app. **Fluids** is now part of the course.
-- **Multiple choice** and **free response** are each worth half your score. A **calculator is allowed** on both, and an equation sheet is provided.
+- Starting in May 2027, the exam has **42 multiple-choice questions in 85 minutes** and **4 free-response questions in 95 minutes**. Each section is worth half the score.
+- You use Bluebook for multiple choice and to view the free-response questions. You write the free-response answers on paper. Both sections allow a calculator and provide an equation sheet.
 - The four free-response question types are: **Mathematical Routines**, **Translation Between Representations**, **Experimental Design and Analysis**, and **Qualitative/Quantitative Translation**.
-- Practise with materials from 2025 or later, since older exams have a different format.
+- Use past free-response questions to practise and follow the current section timings when doing a timed run.
+
+See the official format and past free-response questions from [College Board AP Central](https://apcentral.collegeboard.org/courses/ap-physics-1/exam).
 
 ## Big ideas
 

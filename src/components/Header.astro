@@ -16,9 +16,9 @@ const isAp = library === 'ap';
 
   <nav class="directory" aria-label="Library navigation">
     <span class="library-tabs">
-    {library !== 'archive' ? <a class="library-link" href="/archive">Archive</a> : <button id="archiveCrumb" type="button" aria-current="page">Archive</button>}
-    {isJomlery ? <button id="archiveCrumb" type="button" aria-current="page">Jomlery</button> : <a class="library-link" href="/jomlery">Jomlery</a>}
-    <a class="library-link" href="/ap" aria-current={isAp ? 'page' : undefined}>APs</a>
+    {library !== 'archive' ? <a class="library-link" href="/archive/">Archive</a> : <button id="archiveCrumb" type="button" aria-current="page">Archive</button>}
+    {isJomlery ? <button id="archiveCrumb" type="button" aria-current="page">Jomlery</button> : <a class="library-link" href="/jomlery/">Jomlery</a>}
+    <a class="library-link" href="/ap/" aria-current={isAp && Astro.url.pathname.replace(/\/$/, '') === '/ap' ? 'page' : undefined}>APs</a>
     </span>
     <svg class="grade-separator" hidden viewBox="0 0 20 20" aria-hidden="true">
       <path d="m7 4 6 6-6 6"></path>

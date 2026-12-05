@@ -11,14 +11,14 @@ const { subjects, current } = Astro.props;
 
 <aside class="sidebar" id="sidebar">
   <div class="side-scroll">
-    <a class="side-title" href="/ap">AP tips library <span aria-hidden="true">↗</span></a>
+    <a class="side-title" href="/ap/">AP exam study guides <span aria-hidden="true">↗</span></a>
 
     <nav aria-label="AP subject navigation">
       {subjects.map((subject) => (
         <section class="grade-group" data-color={subject.data.color}>
           <a
             class:list={['grade-button', { active: subject.id === current }]}
-            href={`/ap/${subject.id}`}
+            href={`/ap/${subject.id}/`}
             aria-current={subject.id === current ? 'page' : undefined}
           >
             <span class="grade-button-label"><span class="grade-number" aria-hidden="true">{subject.data.icon}</span>{subject.data.short}</span>

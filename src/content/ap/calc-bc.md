@@ -9,9 +9,12 @@ summary: Everything in AB, plus series, parametrics, and polar.
 
 ## The exam at a glance
 
-- Same structure as AB: 45 multiple-choice questions and 6 free-response questions, with calculator and no-calculator parts.
-- About 60% of the content is AB material. You also get an **AB subscore**, so AB topics matter twice.
-- Everything on the [Calc AB page](/ap/calc-ab) applies here too.
+Starting in May 2027, AP Calculus BC has the same exam format as AB, with 42 multiple-choice questions in 100 minutes and 6 free-response questions in 90 minutes. Each section has calculator and no-calculator parts and is worth half the exam score.
+
+- Practise shared topics such as limits, differentiation, and integration with the [AP Calculus AB study guide](/ap/calc-ab/).
+- Set aside time for BC topics such as series, parametric equations, and polar curves.
+
+See the official format and past free-response questions from [College Board AP Central](https://apcentral.collegeboard.org/courses/ap-calculus-bc/exam).
 
 ## BC-only integration
 

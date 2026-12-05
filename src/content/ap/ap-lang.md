@@ -1,5 +1,5 @@
 ---
-title: AP English Language
+title: AP English Language and Composition
 short: Lang
 icon: "✎"
 order: 1
@@ -12,6 +12,8 @@ summary: Rhetorical analysis, argument, and synthesis essay tips.
 - **Multiple choice:** 45 questions, about 1 hour. A mix of reading questions (analyzing published passages) and writing questions (revising draft passages).
 - **Free response:** 3 essays in 2 hours 15 minutes: Synthesis, Rhetorical Analysis, and Argument.
 - Each essay is scored out of 6: **Thesis (0–1)**, **Evidence and Commentary (0–4)**, **Sophistication (0–1)**. Commentary is where most points are won or lost.
+
+See the official format and past essay prompts from [College Board AP Central](https://apcentral.collegeboard.org/courses/ap-english-language-and-composition/exam).
 
 ## Rhetorical analysis
 

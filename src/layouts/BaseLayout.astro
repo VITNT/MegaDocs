@@ -5,18 +5,41 @@ import GoogleAnalytics from '../components/GoogleAnalytics.astro';
 interface Props {
   title: string;
   description: string;
+  breadcrumbs?: { name: string; path: string }[];
 }
 
-const { title, description } = Astro.props;
+const { title, description, breadcrumbs } = Astro.props;
+const pathname = Astro.url.pathname.replace(/\/?$/, '/');
+const canonical = new URL(pathname, Astro.site).href;
+const sitemap = new URL('/sitemap-index.xml', Astro.site).href;
+
+const schema = pathname === '/' ? {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: 'MegaDocs',
+  url: canonical,
+} : breadcrumbs && {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: breadcrumbs.map(({ name, path }, index) => ({
+    '@type': 'ListItem',
+    position: index + 1,
+    name,
+    item: new URL(path, Astro.site).href,
+  })),
+};
 ---
 
 <!doctype html>
 <html lang="en" data-theme="light">
   <head>
-    <GoogleAnalytics />
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
     <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="sitemap" type="application/xml" href={sitemap} />
+    {schema && <script is:inline type="application/ld+json" set:html={JSON.stringify(schema).replaceAll('<', '\\u003c')} />}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -27,7 +50,7 @@ const { title, description } = Astro.props;
         if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
       } catch {}
     </script>
-    <title>{title}</title>
+    <GoogleAnalytics />
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>

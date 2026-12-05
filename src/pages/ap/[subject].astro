@@ -13,11 +13,16 @@ const { subject } = Astro.props;
 const subjects = (await getCollection('ap')).sort((a, b) => a.data.order - b.data.order);
 const { Content } = await render(subject);
 const hasTips = (subject.body ?? '').replace(/<!--[\s\S]*?-->/g, '').trim().length > 0;
+const breadcrumbs = [
+  { name: 'AP Exam Study Guides', path: '/ap/' },
+  { name: subject.data.title, path: `/ap/${subject.id}/` },
+];
 ---
 
 <BaseLayout
-  title={`${subject.data.title} Tips — MegaDocs`}
-  description={`${subject.data.title} study tips: ${subject.data.summary}`}
+  title={`${subject.data.title} Exam Study Guide | MegaDocs`}
+  description={`Prepare for the ${subject.data.title} exam. ${subject.data.summary}`}
+  breadcrumbs={breadcrumbs}
 >
   <Header library="ap" />
 
@@ -28,7 +33,7 @@ const hasTips = (subject.body ?? '').replace(/<!--[\s\S]*?-->/g, '').trim().leng
       <article class="document">
         <section class="intro" data-color={subject.data.color} aria-labelledby="pageTitle">
           <p class="eyebrow"><span aria-hidden="true">{subject.data.icon}</span> AP STUDY TIPS</p>
-          <h1 id="pageTitle">{subject.data.title}</h1>
+          <h1 id="pageTitle">{subject.data.title} Study Guide</h1>
           <p>{subject.data.summary}</p>
         </section>
 

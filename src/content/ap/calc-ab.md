@@ -9,9 +9,12 @@ summary: Limits, derivatives, integrals, and FRQ strategy.
 
 ## The exam at a glance
 
-- **Multiple choice:** 45 questions. Part A (30 questions, no calculator) and Part B (15 questions, calculator).
-- **Free response:** 6 questions. Part A (2 questions, calculator) and Part B (4 questions, no calculator).
-- Every question counts the same within a section, so don't get stuck on one.
+Starting in May 2027, the AP Calculus AB exam has 42 multiple-choice questions and 6 free-response questions. Each section is worth half the exam score.
+
+- **Multiple choice:** Part A has 29 questions in 62 minutes without a calculator. Part B has 13 questions in 38 minutes with a graphing calculator.
+- **Free response:** Part A has 2 questions in 30 minutes with a graphing calculator. Part B has 4 questions in 60 minutes without a calculator. You write your free-response answers on paper.
+
+See the official format and past free-response questions from [College Board AP Central](https://apcentral.collegeboard.org/courses/ap-calculus-ab/exam).
 
 ## Limits and continuity
 

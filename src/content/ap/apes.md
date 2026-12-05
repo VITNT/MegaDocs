@@ -12,9 +12,11 @@ summary: Ecosystems, energy, pollution, and FRQ math.
 - **Multiple choice:** 80 questions in 90 minutes. Many are based on graphs, data tables, maps, or short passages.
 - **Free response:** 3 questions in 70 minutes:
   1. Design an investigation
-  2. Analyze an environmental problem and propose a solution
+  2. Interpret data about an environmental problem and propose a solution
   3. Analyze an environmental problem and propose a solution, **with calculations**
 - A **calculator is allowed** on the whole exam.
+
+See the official format and past free-response questions from [College Board AP Central](https://apcentral.collegeboard.org/courses/ap-environmental-science/exam).
 
 ## Big ideas to know cold
 

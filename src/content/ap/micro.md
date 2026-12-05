@@ -11,7 +11,9 @@ summary: Supply and demand, market structures, and graphs.
 
 - **Multiple choice:** 60 questions in 70 minutes.
 - **Free response:** 3 questions in 60 minutes, including a 10-minute planning period. One long question (about half the FRQ score) and two short ones.
-- No calculator is needed; the math is simple arithmetic.
+- A four-function calculator is allowed in both sections.
+
+See the official format and past free-response questions from [College Board AP Central](https://apcentral.collegeboard.org/courses/ap-microeconomics/exam).
 
 ## Graphs are everything
 

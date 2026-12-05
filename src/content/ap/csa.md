@@ -9,13 +9,14 @@ summary: Java, objects, arrays, and FRQ coding tips.
 
 ## The exam at a glance
 
-- **Multiple choice:** questions on reading, tracing, and predicting Java code.
-- **Free response:** 4 questions where you write Java by hand or in the testing app. They usually follow these themes:
+- **Multiple choice:** 42 questions in 90 minutes, covering skills such as reading and tracing Java code.
+- **Free response:** 4 questions in 90 minutes. You write Java in Bluebook, where the Java Quick Reference is available during the exam. The questions cover these topics:
   1. Methods and control structures
   2. Class design (writing a full class)
-  3. Data analysis with ArrayList
+  3. Data analysis using ArrayList
   4. 2D arrays
-- The course was updated for 2025–26, so practise with recent materials and check the College Board's **Java Quick Reference** for what's provided.
+
+See the official format, Java Quick Reference, and past free-response questions from [College Board AP Central](https://apcentral.collegeboard.org/courses/ap-computer-science-a/exam).
 
 ## Java basics to know cold
 

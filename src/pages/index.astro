@@ -6,14 +6,17 @@ import SoundToggle from '../components/SoundToggle.astro';
 import { grades, resources } from '../data/archive';
 ---
 
-<BaseLayout title="MegaDocs — Exam notes, all in one place" description="Find exam notes and revision documents for Grades 9–12. Browse MegaDocs by grade and term.">
+<BaseLayout
+  title="MegaDocs | Exam Notes, Khmer Answer Keys & AP Study Guides"
+  description="Find exam notes for Grades 9–12, Khmer textbook answer keys for Grades 7–11, and study guides for eight AP exams."
+>
   <header class="home-header">
     <Brand />
     <nav aria-label="Main navigation">
       <a href="/" aria-current="page">Home</a>
-      <a href="/archive">Archive <span aria-hidden="true">↗</span></a>
-      <a href="/jomlery">Jomlery <span aria-hidden="true">↗</span></a>
-      <a href="/ap">APs <span aria-hidden="true">↗</span></a>
+      <a href="/archive/">Archive <span aria-hidden="true">↗</span></a>
+      <a href="/jomlery/">Jomlery <span aria-hidden="true">↗</span></a>
+      <a href="/ap/">APs <span aria-hidden="true">↗</span></a>
       <ThemeToggle />
       <SoundToggle />
     </nav>
@@ -22,9 +25,9 @@ import { grades, resources } from '../data/archive';
   <main class="landing" id="main">
     <section class="hero" aria-labelledby="heroTitle">
       <div class="hero-text">
-      <h1 id="heroTitle">Less searching.<br /><span>More studying.</span></h1>
-      <p class="hero-copy">Your exam notes, together in one place. Find your grade, choose a term, and get straight to revision.</p>
-      <a class="primary-link" href="/archive">Explore the archive <span aria-hidden="true">→</span></a>
+      <h1 id="heroTitle">Exam notes &amp;<br /><span>study guides.</span></h1>
+      <p class="hero-copy">Browse exam notes for Grades 9–12 by grade and term. Find Khmer textbook answer keys and AP exam study guides in the MegaDocs library.</p>
+      <a class="primary-link" href="/archive/">Explore the exam archive <span aria-hidden="true">→</span></a>
       </div>
       <div class="hero-art" aria-hidden="true">
         <span class="art-spark spark-one">✦</span>
@@ -43,13 +46,13 @@ import { grades, resources } from '../data/archive';
     <section class="grade-section" aria-labelledby="gradesTitle">
       <div class="landing-section-heading">
         <div><p class="eyebrow">FIND YOUR NOTES</p><h2 id="gradesTitle">Start with your grade.</h2></div>
-        <a href="/archive">View all documents <span aria-hidden="true">↗</span></a>
+        <a href="/archive/">View all exam notes <span aria-hidden="true">↗</span></a>
       </div>
       <div class="grade-grid">
         {grades.map((grade) => {
           const count = resources.filter((resource) => resource.grade === grade).length;
           return (
-            <a class="grade-card" data-grade={grade} href={`/archive?grade=${encodeURIComponent(grade)}`}>
+            <a class="grade-card" data-grade={grade} href={`/archive/?grade=${encodeURIComponent(grade)}`}>
               <span class="grade-card-top">{count ? `${count} document${count === 1 ? '' : 's'}` : 'Coming soon'}<span aria-hidden="true">↗</span></span>
               <span class="grade-icon" aria-hidden="true">{grade === 'Grade 12' ? '✦' : grade === 'Grade 11' ? '⚛' : grade === 'Grade 10' ? '✳' : '⚑'}</span>
               <h3>{grade}</h3>
@@ -62,8 +65,11 @@ import { grades, resources } from '../data/archive';
 
     <section class="study-note">
       <span aria-hidden="true">✓</span>
-      <div><h2>Find it here. Read it in Google Docs.</h2><p>Every document opens directly in a new tab, ready for your next study session.</p></div>
+      <div>
+        <h2>Textbook answer keys and AP prep</h2>
+        <p>Browse <a href="/jomlery/">Khmer textbook answer keys</a> by grade and subject, or explore <a href="/ap/">AP exam study guides</a> for calculus, English, science, and more.</p>
+      </div>
     </section>
   </main>
-  <footer class="home-footer"><a href="/">MegaDocs</a><a href="/archive">Browse archive →</a></footer>
+  <footer class="home-footer"><a href="/">MegaDocs</a><a href="/archive/">Browse archive →</a></footer>
 </BaseLayout>

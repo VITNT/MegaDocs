@@ -4,10 +4,6 @@ interface ArchiveState {
 }
 
 const isJomlery = document.querySelector('#top')?.getAttribute('data-library') === 'jomlery';
-const libraryTitle = isJomlery ? 'Jomlery' : 'Exam Archive';
-const libraryDescription = isJomlery
-  ? 'Khmer textbook answer keys, organized by grade and subject. Choose a PDF to read in a new tab.'
-  : 'Past exam notes across all available grades and terms.';
 const searchHint = isJomlery ? 'Search all Khmer Answer PDFs.' : 'Search across all grades and terms.';
 const availableGrades = [...document.querySelectorAll<HTMLElement>('.grade-button')].map((button) => button.dataset.grade);
 const requestedGrade = new URLSearchParams(window.location.search).get('grade');
@@ -38,6 +34,8 @@ const menuButton = getElement<HTMLButtonElement>('#menuButton');
 const searchInput = getElement<HTMLInputElement>('#searchInput');
 const pageTitle = getElement<HTMLElement>('#pageTitle');
 const pageDescription = getElement<HTMLElement>('#pageDescription');
+const libraryTitle = pageTitle.textContent;
+const libraryDescription = pageDescription.textContent;
 const resourceCount = getElement<HTMLElement>('#resourceCount');
 const emptyState = getElement<HTMLElement>('#emptyState');
 const archiveCrumb = getElement<HTMLButtonElement>('#archiveCrumb');
