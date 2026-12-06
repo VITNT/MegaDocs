@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import ApSidebar from '../../components/ApSidebar.astro';
 import Header from '../../components/Header.astro';
+import T from '../../components/T.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 
 const subjects = (await getCollection('ap')).sort((a, b) => a.data.order - b.data.order);
@@ -9,6 +10,7 @@ const subjects = (await getCollection('ap')).sort((a, b) => a.data.order - b.dat
 
 <BaseLayout
   title="AP Exam Study Guides and Free-Response Tips | MegaDocs"
+  titleKm="មគ្គុទ្ទេសក៍ប្រឡង AP | MegaDocs"
   description="Prepare for AP English Language, Calculus AB and BC, Environmental Science, Computer Science A and Principles, Physics 1, and Microeconomics."
 >
   <Header library="ap" />
@@ -19,9 +21,13 @@ const subjects = (await getCollection('ap')).sort((a, b) => a.data.order - b.dat
     <main class="content" id="main">
       <article class="document">
         <section class="intro" aria-labelledby="pageTitle">
-          <p class="eyebrow"><span aria-hidden="true">✦</span> AP STUDY TIPS</p>
-          <h1 id="pageTitle">AP Exam Study Guides</h1>
-          <p>Choose your AP subject to review the exam format, key concepts, and strategies for multiple-choice and free-response questions.</p>
+          <p class="eyebrow"><span aria-hidden="true">✦</span> <T en="AP STUDY TIPS" km="គន្លឹះសិក្សា AP" /></p>
+          <h1 id="pageTitle"><T en="AP Exam Study Guides" km="មគ្គុទ្ទេសក៍ប្រឡង AP" /></h1>
+          <p><T
+            en="Choose your AP subject to review the exam format, key concepts, and strategies for multiple-choice and free-response questions."
+            km="ជ្រើសរើសមុខវិជ្ជា AP របស់អ្នក ដើម្បីពិនិត្យទម្រង់ប្រឡង គោលគំនិតសំខាន់ៗ និងយុទ្ធសាស្ត្រសម្រាប់សំណួរពហុជ្រើសរើស និងសំណួរសរសេរចម្លើយ។"
+          /></p>
+          <p class="lang-note" data-t="km" lang="km">ខ្លឹមសារមគ្គុទ្ទេសក៍ AP មានតែជាភាសាអង់គ្លេសប៉ុណ្ណោះ។</p>
         </section>
 
         <div class="ap-grid">

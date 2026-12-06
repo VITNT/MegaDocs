@@ -2,6 +2,8 @@
 import Brand from './Brand.astro';
 import ThemeToggle from './ThemeToggle.astro';
 import SoundToggle from './SoundToggle.astro';
+import LanguageToggle from './LanguageToggle.astro';
+import T from './T.astro';
 
 interface Props {
   library?: 'archive' | 'jomlery' | 'ap';
@@ -10,13 +12,14 @@ interface Props {
 const { library = 'archive' } = Astro.props;
 const isJomlery = library === 'jomlery';
 const isAp = library === 'ap';
+const hasSearch = library === 'archive' || library === 'jomlery';
 ---
 <header class="topbar">
   <Brand />
 
   <nav class="directory" aria-label="Library navigation">
     <span class="library-tabs">
-    {library !== 'archive' ? <a class="library-link" href="/archive/">Archive</a> : <button id="archiveCrumb" type="button" aria-current="page">Archive</button>}
+    {library !== 'archive' ? <a class="library-link" href="/archive/"><T en="Exam Notes" km="កំណត់ចំណាំប្រឡង" /></a> : <button id="archiveCrumb" type="button" aria-current="page"><T en="Exam Notes" km="កំណត់ចំណាំប្រឡង" /></button>}
     {isJomlery ? <button id="archiveCrumb" type="button" aria-current="page">Jomlery</button> : <a class="library-link" href="/jomlery/">Jomlery</a>}
     <a class="library-link" href="/ap/" aria-current={isAp && Astro.url.pathname.replace(/\/$/, '') === '/ap' ? 'page' : undefined}>APs</a>
     </span>
@@ -33,14 +36,15 @@ const isAp = library === 'ap';
   </nav>
 
   <div class="top-actions">
-    {!isAp && <button class="search-field" id="searchButton" type="button" aria-label="Search documents" aria-haspopup="dialog" aria-controls="searchDialog">
+    {hasSearch && <button class="search-field" id="searchButton" type="button" aria-label="Search documents" aria-haspopup="dialog" aria-controls="searchDialog">
       <svg viewBox="0 0 24 24" aria-hidden="true">
         <path d="m21 21-4.3-4.3m2.3-5.2a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0Z"></path>
       </svg>
-      <span>Search</span>
+      <span><T en="Search" km="ស្វែងរក" /></span>
       <kbd>⌘ K</kbd>
     </button>}
 
+    <LanguageToggle />
     <ThemeToggle />
     <SoundToggle />
 
@@ -57,12 +61,23 @@ const isAp = library === 'ap';
   </div>
 </header>
 
-{!isAp && <dialog class="search-dialog" id="searchDialog" aria-labelledby="searchTitle">
+{hasSearch && <dialog class="search-dialog" id="searchDialog" aria-labelledby="searchTitle">
   <div class="search-dialog-heading">
-    <h2 id="searchTitle">Search documents</h2>
+    <h2 id="searchTitle"><T en="Search documents" km="ស្វែងរកឯកសារ" /></h2>
     <button class="icon-button" id="closeSearch" type="button" aria-label="Close search">✕</button>
   </div>
-  <input id="searchInput" class="modal-search-input" type="search" placeholder={isJomlery ? 'Search by title, grade, or subject…' : 'Search by title, grade, term, or subject…'} aria-label="Search all documents" autocomplete="off" autofocus />
-  <p class="search-status" id="searchStatus" role="status">{isJomlery ? 'Search all Khmer Answer PDFs.' : 'Search across all grades and terms.'}</p>
+  <input
+    id="searchInput"
+    class="modal-search-input"
+    type="search"
+    placeholder={isJomlery ? 'Search by title, grade, or subject…' : 'Search by title, grade, term, or subject…'}
+    data-placeholder-km={isJomlery ? 'ស្វែងរកតាមចំណងជើង ថ្នាក់ ឬមុខវិជ្ជា…' : 'ស្វែងរកតាមចំណងជើង ថ្នាក់ វគ្គ ឬមុខវិជ្ជា…'}
+    aria-label="Search all documents"
+    autocomplete="off"
+    autofocus
+  />
+  <p class="search-status" id="searchStatus" role="status">{isJomlery
+    ? <T en="Search all Khmer Answer PDFs." km="ស្វែងរកឯកសារ PDF ចម្លើយខ្មែរទាំងអស់។" />
+    : <T en="Search across all grades and terms." km="ស្វែងរកគ្រប់ថ្នាក់ និងគ្រប់វគ្គ។" />}</p>
   <div class="search-results" id="searchResults"></div>
 </dialog>}

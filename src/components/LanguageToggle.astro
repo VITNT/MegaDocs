@@ -1,0 +1,40 @@
+<button class="icon-button lang-button" type="button" data-lang-toggle aria-label="Switch to Khmer">
+  <span data-t="en" lang="km">ខ្មែរ</span><span data-t="km" lang="en">EN</span>
+</button>
+
+<script>
+  import { langStorageKey, type Lang } from '../i18n';
+
+  const root = document.documentElement;
+
+  function currentLang(): Lang {
+    return root.dataset.lang === 'km' ? 'km' : 'en';
+  }
+
+  function applyLang(lang: Lang): void {
+    root.dataset.lang = lang;
+    root.lang = lang;
+
+    const titleKm = root.dataset.titleKm;
+    document.title = lang === 'km' && titleKm ? titleKm : root.dataset.titleEn ?? document.title;
+
+    document.querySelectorAll<HTMLInputElement>('[data-placeholder-km]').forEach((input) => {
+      input.dataset.placeholderEn ??= input.placeholder;
+      input.placeholder = (lang === 'km' ? input.dataset.placeholderKm : input.dataset.placeholderEn) ?? '';
+    });
+
+    document.querySelectorAll<HTMLButtonElement>('[data-lang-toggle]').forEach((button) => {
+      button.setAttribute('aria-label', lang === 'km' ? 'ប្តូរទៅភាសាអង់គ្លេស' : 'Switch to Khmer');
+    });
+  }
+
+  applyLang(currentLang());
+
+  document.querySelectorAll<HTMLButtonElement>('[data-lang-toggle]').forEach((button) => {
+    button.addEventListener('click', () => {
+      const lang: Lang = currentLang() === 'km' ? 'en' : 'km';
+      try { localStorage.setItem(langStorageKey, lang); } catch {}
+      applyLang(lang);
+    });
+  });
+</script>

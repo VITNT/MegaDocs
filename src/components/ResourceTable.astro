@@ -1,4 +1,7 @@
 ---
+import { documentCount, gradeKm, termKm } from '../i18n';
+import T from './T.astro';
+
 interface Props {
   resources: {
     grade: string;
@@ -14,18 +17,19 @@ interface Props {
 }
 
 const { resources } = Astro.props;
+const count = documentCount(resources.length);
 ---
 
 <section class="section" aria-labelledby="resourcesTitle">
   <div class="section-heading">
-    <h2 id="resourcesTitle">Available resources</h2>
-    <span id="resourceCount">{resources.length} document{resources.length === 1 ? '' : 's'}</span>
+    <h2 id="resourcesTitle"><T en="Available resources" km="ឯកសារដែលមាន" /></h2>
+    <span id="resourceCount"><T en={count.en} km={count.km} /></span>
   </div>
 
   <div class="resource-table" id="resourceList">
     <div class="resource-head">
-      <span>Document</span>
-      <span>Summary</span>
+      <span><T en="Document" km="ឯកសារ" /></span>
+      <span><T en="Summary" km="សេចក្តីសង្ខេប" /></span>
     </div>
 
     {
@@ -37,7 +41,7 @@ const { resources } = Astro.props;
           rel="noreferrer"
           data-grade={resource.grade}
           data-term={resource.term}
-          data-title={`${resource.grade} ${resource.term ?? ''} ${resource.title} ${resource.type} ${resource.description} ${resource.subject} ${resource.filename ?? ''}`}
+          data-title={`${resource.grade} ${gradeKm(resource.grade)} ${resource.term ?? ''} ${resource.term ? termKm(resource.term) : ''} ${resource.title} ${resource.type} ${resource.description} ${resource.subject} ${resource.filename ?? ''}`}
         >
           <span class="resource-name">
             <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -45,13 +49,13 @@ const { resources } = Astro.props;
             </svg>
             <span>
               <strong lang={resource.titleLang}>{resource.title}</strong>
-              <small>{resource.type} · {resource.subject}{!resource.term && ` · ${resource.grade}`}</small>
+              <small>{resource.type} · {resource.subject}{!resource.term && <> · <T en={resource.grade} km={gradeKm(resource.grade)} /></>}</small>
             </span>
           </span>
 
           <span class="resource-summary">
             {resource.description}
-            <b>{resource.type === 'PDF' ? 'Open PDF' : "Let's study"} <span aria-hidden="true">↗</span></b>
+            <b>{resource.type === 'PDF' ? <T en="Open PDF" km="បើក PDF" /> : <T en="Let's study" km="តោះរៀន" />} <span aria-hidden="true">↗</span></b>
           </span>
         </a>
       ))
@@ -59,7 +63,7 @@ const { resources } = Astro.props;
   </div>
 
   <div class="empty-state" id="emptyState" hidden>
-    <h3>No notes available</h3>
-    <p>This section is ready when notes are added.</p>
+    <h3><T en="No notes available" km="មិនទាន់មានកំណត់ចំណាំ" /></h3>
+    <p><T en="This section is ready when notes are added." km="ផ្នែកនេះនឹងបង្ហាញឯកសារ នៅពេលមានការបន្ថែមកំណត់ចំណាំ។" /></p>
   </div>
 </section>

@@ -2,6 +2,7 @@
 import { getCollection, render } from 'astro:content';
 import ApSidebar from '../../components/ApSidebar.astro';
 import Header from '../../components/Header.astro';
+import T from '../../components/T.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 
 export async function getStaticPaths() {
@@ -21,6 +22,7 @@ const breadcrumbs = [
 
 <BaseLayout
   title={`${subject.data.title} Exam Study Guide | MegaDocs`}
+  titleKm={`មគ្គុទ្ទេសក៍សិក្សា ${subject.data.title} | MegaDocs`}
   description={`Prepare for the ${subject.data.title} exam. ${subject.data.summary}`}
   breadcrumbs={breadcrumbs}
 >
@@ -32,17 +34,18 @@ const breadcrumbs = [
     <main class="content" id="main">
       <article class="document">
         <section class="intro" data-color={subject.data.color} aria-labelledby="pageTitle">
-          <p class="eyebrow"><span aria-hidden="true">{subject.data.icon}</span> AP STUDY TIPS</p>
-          <h1 id="pageTitle">{subject.data.title} Study Guide</h1>
+          <p class="eyebrow"><span aria-hidden="true">{subject.data.icon}</span> <T en="AP STUDY TIPS" km="គន្លឹះសិក្សា AP" /></p>
+          <h1 id="pageTitle"><T en={`${subject.data.title} Study Guide`} km={`មគ្គុទ្ទេសក៍សិក្សា ${subject.data.title}`} /></h1>
           <p>{subject.data.summary}</p>
+          <p class="lang-note" data-t="km" lang="km">មគ្គុទ្ទេសក៍នេះមានតែជាភាសាអង់គ្លេសប៉ុណ្ណោះ។</p>
         </section>
 
         {hasTips ? (
           <div class="tips-body"><Content /></div>
         ) : (
           <div class="empty-state ap-empty">
-            <h3>Tips coming soon</h3>
-            <p>Check back shortly. {subject.data.short} tips are being written.</p>
+            <h3><T en="Tips coming soon" km="គន្លឹះនឹងមានឆាប់ៗនេះ" /></h3>
+            <p><T en={`Check back shortly. ${subject.data.short} tips are being written.`} km={`សូមត្រឡប់មកមើលវិញឆាប់ៗ។ គន្លឹះ ${subject.data.short} កំពុងត្រូវបានសរសេរ។`} /></p>
           </div>
         )}
       </article>

@@ -1,5 +1,6 @@
 ---
 import type { CollectionEntry } from 'astro:content';
+import T from './T.astro';
 
 interface Props {
   subjects: CollectionEntry<'ap'>[];
@@ -11,7 +12,7 @@ const { subjects, current } = Astro.props;
 
 <aside class="sidebar" id="sidebar">
   <div class="side-scroll">
-    <a class="side-title" href="/ap/">AP exam study guides <span aria-hidden="true">↗</span></a>
+    <a class="side-title" href="/ap/"><T en="AP exam study guides" km="មគ្គុទ្ទេសក៍ប្រឡង AP" /> <span aria-hidden="true">↗</span></a>
 
     <nav aria-label="AP subject navigation">
       {subjects.map((subject) => (
@@ -26,7 +27,7 @@ const { subjects, current } = Astro.props;
         </section>
       ))}
     </nav>
-    <div class="sidebar-tip"><span aria-hidden="true">✦</span><strong>One unit at a time.</strong><p>Pick a subject, skim the tips, and practise one idea before moving on.</p></div>
+    <div class="sidebar-tip"><span aria-hidden="true">✦</span><strong><T en="One unit at a time." km="ម្តងមួយជំពូក។" /></strong><p><T en="Pick a subject, skim the tips, and practise one idea before moving on." km="ជ្រើសមុខវិជ្ជា អានគន្លឹះ ហើយហាត់ម្តងមួយគំនិត មុននឹងបន្តទៅមុខ។" /></p></div>
   </div>
 </aside>
 <div class="scrim" id="scrim" hidden></div>

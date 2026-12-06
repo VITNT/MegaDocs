@@ -1,0 +1,13 @@
+---
+// Renders text in both languages; CSS shows the one matching <html data-lang>.
+// Use the en/km props for plain text, or `en`/`km` named slots for markup.
+interface Props {
+  en?: string;
+  km?: string;
+}
+
+const { en, km } = Astro.props;
+const enHtml = Astro.slots.has('en') ? await Astro.slots.render('en') : undefined;
+const kmHtml = Astro.slots.has('km') ? await Astro.slots.render('km') : undefined;
+---
+{enHtml !== undefined ? <span data-t="en" set:html={enHtml} /> : <span data-t="en">{en}</span>}{kmHtml !== undefined ? <span data-t="km" lang="km" set:html={kmHtml} /> : <span data-t="km" lang="km">{km}</span>}

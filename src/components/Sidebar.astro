@@ -1,5 +1,7 @@
 ---
 import { grades as archiveGrades, terms as archiveTerms } from '../data/archive';
+import { gradeKm, termKm } from '../i18n';
+import T from './T.astro';
 
 interface Props {
   grades?: readonly string[];
@@ -15,7 +17,7 @@ const terms = isJomlery ? [] : archiveTerms;
 
 <aside class="sidebar" id="sidebar">
   <div class="side-scroll">
-    <a class="side-title" href={`/${library}/`}>{isJomlery ? 'Khmer Answer library' : 'Your learning library'} <span aria-hidden="true">↗</span></a>
+    <a class="side-title" href={`/${library}/`}>{isJomlery ? <T en="Khmer Answer library" km="បណ្ណាល័យចម្លើយខ្មែរ" /> : <T en="Your learning library" km="បណ្ណាល័យសិក្សារបស់អ្នក" />} <span aria-hidden="true">↗</span></a>
 
     <nav aria-label="Grade navigation">
       {
@@ -30,8 +32,8 @@ const terms = isJomlery ? [] : archiveTerms;
                 aria-pressed={isJomlery ? 'false' : undefined}
                 aria-controls={isJomlery ? undefined : `terms-${grade.replace('Grade ', '')}`}
               >
-                <span class="grade-button-label"><span class="grade-number" aria-hidden="true">{grade.replace('Grade ', '')}</span>{grade}</span>
-                {isJomlery ? <span class="grade-document-count">{counts[grade] || 'Soon'}</span> : <svg viewBox="0 0 20 20" aria-hidden="true">
+                <span class="grade-button-label"><span class="grade-number" aria-hidden="true">{grade.replace('Grade ', '')}</span><span><T en={grade} km={gradeKm(grade)} /></span></span>
+                {isJomlery ? <span class="grade-document-count">{counts[grade] || <T en="Soon" km="ឆាប់ៗ" />}</span> : <svg viewBox="0 0 20 20" aria-hidden="true">
                   <path d="m5 7 5 5 5-5"></path>
                 </svg>}
               </button>
@@ -45,7 +47,7 @@ const terms = isJomlery ? [] : archiveTerms;
                     data-term={term}
                     style={`--term-order: ${index}`}
                   >
-                    {term}
+                    <T en={term} km={termKm(term)} />
                   </button>
                 ))}
                 </div>
@@ -55,6 +57,8 @@ const terms = isJomlery ? [] : archiveTerms;
         })
       }
     </nav>
-    <div class="sidebar-tip"><span aria-hidden="true">✦</span><strong>A little every day.</strong><p>{isJomlery ? 'Pick a grade, find your subject, and open an answer key.' : 'Pick a term, find your notes, and take it one page at a time.'}</p></div>
+    <div class="sidebar-tip"><span aria-hidden="true">✦</span><strong><T en="A little every day." km="រៀនបន្តិចៗ រៀងរាល់ថ្ងៃ។" /></strong><p>{isJomlery
+      ? <T en="Pick a grade, find your subject, and open an answer key." km="ជ្រើសថ្នាក់ រកមុខវិជ្ជា ហើយបើកចម្លើយ។" />
+      : <T en="Pick a term, find your notes, and take it one page at a time." km="ជ្រើសវគ្គ រកកំណត់ចំណាំ ហើយរៀនម្តងមួយទំព័រ។" />}</p></div>
   </div>
 </aside>

@@ -2,6 +2,7 @@
 import Header from '../components/Header.astro';
 import ResourceTable from '../components/ResourceTable.astro';
 import Sidebar from '../components/Sidebar.astro';
+import T from '../components/T.astro';
 import { jomleryGrades, jomleryResources } from '../data/jomlery';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
@@ -12,6 +13,7 @@ const counts = Object.fromEntries(jomleryGrades.map((grade) => [
 
 <BaseLayout
   title="Jomlery: Khmer Textbook Answer Keys for Grades 7–11 | MegaDocs"
+  titleKm="Jomlery៖ ចម្លើយសៀវភៅសិក្សាខ្មែរ ថ្នាក់ទី ៧–១១ | MegaDocs"
   description="Find Khmer textbook answer key PDFs for Grades 7–11. Browse Jomlery by grade and subject, including mathematics, physics, chemistry, and Khmer."
 >
   <Header library="jomlery" />
@@ -22,10 +24,13 @@ const counts = Object.fromEntries(jomleryGrades.map((grade) => [
     <main class="content" id="main">
       <article class="document">
         <section class="intro" aria-labelledby="pageTitle">
-          <p class="eyebrow"><span aria-hidden="true">✦</span> KHMER ANSWER DOCUMENTS</p>
-          <h1 id="pageTitle">Jomlery: Khmer Textbook Answer Keys</h1>
-          <p id="pageDescription">Find Khmer textbook answer key PDFs for Grades 7–11. Choose your grade to see available subjects such as mathematics, physics, chemistry, and Khmer language.</p>
-          <p lang="km">កំណែសៀវភៅសិក្សាសម្រាប់ថ្នាក់ទី ៧ ដល់ថ្នាក់ទី ១១។</p>
+          <p class="eyebrow"><span aria-hidden="true">✦</span> <T en="KHMER ANSWER DOCUMENTS" km="ឯកសារចម្លើយជាភាសាខ្មែរ" /></p>
+          <h1 id="pageTitle"><T en="Jomlery: Khmer Textbook Answer Keys" km="Jomlery៖ ចម្លើយសៀវភៅសិក្សាខ្មែរ" /></h1>
+          <p id="pageDescription"><T
+            en="Find Khmer textbook answer key PDFs for Grades 7–11. Choose your grade to see available subjects such as mathematics, physics, chemistry, and Khmer language."
+            km="ស្វែងរកឯកសារ PDF កំណែសៀវភៅសិក្សាសម្រាប់ថ្នាក់ទី ៧ ដល់ថ្នាក់ទី ១១។ ជ្រើសថ្នាក់របស់អ្នក ដើម្បីមើលមុខវិជ្ជាដែលមាន ដូចជា គណិតវិទ្យា រូបវិទ្យា គីមីវិទ្យា និងភាសាខ្មែរ។"
+          /></p>
+          <p lang="km" data-t="en">កំណែសៀវភៅសិក្សាសម្រាប់ថ្នាក់ទី ៧ ដល់ថ្នាក់ទី ១១។</p>
         </section>
 
         <ResourceTable resources={jomleryResources} />

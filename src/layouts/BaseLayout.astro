@@ -4,11 +4,13 @@ import GoogleAnalytics from '../components/GoogleAnalytics.astro';
 
 interface Props {
   title: string;
+  /** Khmer browser-tab title, used when the reader picks Khmer. */
+  titleKm?: string;
   description: string;
   breadcrumbs?: { name: string; path: string }[];
 }
 
-const { title, description, breadcrumbs } = Astro.props;
+const { title, titleKm, description, breadcrumbs } = Astro.props;
 const pathname = Astro.url.pathname.replace(/\/?$/, '/');
 const canonical = new URL(pathname, Astro.site).href;
 const sitemap = new URL('/sitemap-index.xml', Astro.site).href;
@@ -31,7 +33,7 @@ const schema = pathname === '/' ? {
 ---
 
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="light" data-title-en={title} data-title-km={titleKm}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -43,11 +45,20 @@ const schema = pathname === '/' ? {
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;500;600;700&family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
     <script is:inline>
       try {
         const theme = localStorage.getItem('megadocs-theme');
         if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+      } catch {}
+      try {
+        // Keep in sync with langStorageKey in src/i18n.ts. Runs before paint to avoid a flash of English.
+        if (localStorage.getItem('megadocs-lang') === 'km') {
+          const root = document.documentElement;
+          root.dataset.lang = 'km';
+          root.lang = 'km';
+          if (root.dataset.titleKm) document.title = root.dataset.titleKm;
+        }
       } catch {}
     </script>
     <GoogleAnalytics />

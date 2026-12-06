@@ -1,3 +1,6 @@
+import { documentCount, gradeKm, termKm } from "../i18n";
+import { bilingual, setBilingual } from "./bilingual";
+
 interface ArchiveState {
   grade: string | null;
   term: string | null;
@@ -6,8 +9,8 @@ interface ArchiveState {
 const isJomlery =
   document.querySelector("#top")?.getAttribute("data-library") === "jomlery";
 const searchHint = isJomlery
-  ? "Search all Khmer Answer PDFs."
-  : "Search across all grades and terms.";
+  ? { en: "Search all Khmer Answer PDFs.", km: "ស្វែងរកឯកសារ PDF ចម្លើយខ្មែរទាំងអស់។" }
+  : { en: "Search across all grades and terms.", km: "ស្វែងរកគ្រប់ថ្នាក់ និងគ្រប់វគ្គ។" };
 const availableGrades = [
   ...document.querySelectorAll<HTMLElement>(".grade-button"),
 ].map((button) => button.dataset.grade);
@@ -39,8 +42,9 @@ const menuButton = getElement<HTMLButtonElement>("#menuButton");
 const searchInput = getElement<HTMLInputElement>("#searchInput");
 const pageTitle = getElement<HTMLElement>("#pageTitle");
 const pageDescription = getElement<HTMLElement>("#pageDescription");
-const libraryTitle = pageTitle.textContent;
-const libraryDescription = pageDescription.textContent;
+// Both hold bilingual markup, so keep the HTML rather than flattened text.
+const libraryTitle = pageTitle.innerHTML;
+const libraryDescription = pageDescription.innerHTML;
 const resourceCount = getElement<HTMLElement>("#resourceCount");
 const emptyState = getElement<HTMLElement>("#emptyState");
 const archiveCrumb = getElement<HTMLButtonElement>("#archiveCrumb");
@@ -86,33 +90,67 @@ function updatePageCopy(visibleResources: number): void {
   const isArchive = !state.grade;
   const isGrade = Boolean(state.grade && !state.term);
 
-  pageTitle.textContent = isArchive
-    ? libraryTitle
-    : isGrade
-      ? state.grade
-      : `${state.grade} — ${state.term}`;
+  const grade = state.grade ?? "";
+  const term = state.term ?? "";
+
+  if (isArchive) pageTitle.innerHTML = libraryTitle;
+  else if (isGrade) setBilingual(pageTitle, grade, gradeKm(grade));
+  else
+    setBilingual(
+      pageTitle,
+      `${grade} — ${term}`,
+      `${gradeKm(grade)} — ${termKm(term)}`,
+    );
 
   if (isArchive) {
-    pageDescription.textContent = libraryDescription;
+    pageDescription.innerHTML = libraryDescription;
   } else if (isGrade) {
-    pageDescription.textContent = isJomlery
-      ? visibleResources
-        ? `Textbook answer keys available for ${state.grade}.`
-        : `Answer keys for ${state.grade} are coming soon.`
-      : `Past exam notes available for ${state.grade}.`;
+    if (!isJomlery)
+      setBilingual(
+        pageDescription,
+        `Past exam notes available for ${grade}.`,
+        `កំណត់ចំណាំប្រឡងសម្រាប់${gradeKm(grade)}។`,
+      );
+    else if (visibleResources)
+      setBilingual(
+        pageDescription,
+        `Textbook answer keys available for ${grade}.`,
+        `ចម្លើយសៀវភៅសិក្សាសម្រាប់${gradeKm(grade)}។`,
+      );
+    else
+      setBilingual(
+        pageDescription,
+        `Answer keys for ${grade} are coming soon.`,
+        `ចម្លើយសម្រាប់${gradeKm(grade)} នឹងមានឆាប់ៗនេះ។`,
+      );
   } else if (visibleResources > 0) {
-    pageDescription.textContent = "Revision notes for this exam term.";
+    setBilingual(
+      pageDescription,
+      "Revision notes for this exam term.",
+      "កំណត់ចំណាំរំលឹកមេរៀនសម្រាប់វគ្គប្រឡងនេះ។",
+    );
   } else {
-    pageDescription.textContent =
-      "No notes have been added for this exam term.";
+    setBilingual(
+      pageDescription,
+      "No notes have been added for this exam term.",
+      "មិនទាន់មានកំណត់ចំណាំសម្រាប់វគ្គប្រឡងនេះទេ។",
+    );
   }
 
-  resourceCount.textContent = `${visibleResources} document${visibleResources === 1 ? "" : "s"}`;
+  const count = documentCount(visibleResources);
+  setBilingual(resourceCount, count.en, count.km);
   emptyState.hidden = visibleResources !== 0;
   if (isJomlery) {
-    emptyState.querySelector("h3")!.textContent = "Answer keys coming soon";
-    emptyState.querySelector("p")!.textContent =
-      "No PDFs have been added for this grade yet.";
+    setBilingual(
+      emptyState.querySelector("h3")!,
+      "Answer keys coming soon",
+      "ចម្លើយនឹងមានឆាប់ៗនេះ",
+    );
+    setBilingual(
+      emptyState.querySelector("p")!,
+      "No PDFs have been added for this grade yet.",
+      "មិនទាន់មាន PDF សម្រាប់ថ្នាក់នេះនៅឡើយទេ។",
+    );
   }
 }
 
@@ -120,12 +158,14 @@ function updateBreadcrumbs(): void {
   const isArchive = !state.grade;
   const isGrade = Boolean(state.grade && !state.term);
 
-  gradeCrumb.textContent = state.grade ?? "";
+  if (state.grade) setBilingual(gradeCrumb, state.grade, gradeKm(state.grade));
+  else gradeCrumb.replaceChildren();
   gradeCrumb.hidden = isArchive;
   gradeSeparator.toggleAttribute("hidden", isArchive);
   gradeCrumb.classList.toggle("current", isGrade);
 
-  termCrumb.textContent = state.term ?? "";
+  if (state.term) setBilingual(termCrumb, state.term, termKm(state.term));
+  else termCrumb.replaceChildren();
   termCrumb.hidden = !state.term;
   termSeparator.toggleAttribute("hidden", !state.term);
   termCrumb.classList.toggle("current", Boolean(state.term));
@@ -233,21 +273,39 @@ function updateSearch(): void {
     title.textContent = row.querySelector("strong")?.textContent ?? "";
     title.lang = row.querySelector("strong")?.lang ?? "";
     const context = document.createElement("small");
-    context.textContent = [
-      row.dataset.term && row.dataset.grade,
-      row.dataset.term,
-      row.querySelector("small")?.textContent,
-    ]
-      .filter(Boolean)
-      .join(" · ");
+    const rowGrade = row.dataset.grade ?? "";
+    const rowTerm = row.dataset.term ?? "";
+    // Read only the language-neutral text of the row's <small> (type · subject);
+    // the grade is rebuilt here in both languages.
+    const detail = [...(row.querySelector("small")?.childNodes ?? [])]
+      .filter((node) => node.nodeType === Node.TEXT_NODE)
+      .map((node) => node.textContent)
+      .join("")
+      .replace(/\s*·\s*$/, "");
+    const join = (parts: string[]) => parts.filter(Boolean).join(" · ");
+    context.append(
+      bilingual(
+        join([rowGrade, rowTerm, detail]),
+        join([
+          rowGrade && gradeKm(rowGrade),
+          rowTerm && termKm(rowTerm),
+          detail,
+        ]),
+      ),
+    );
     link.append(title, context);
     searchResults.append(link);
   });
-  searchStatus.textContent = !words.length
-    ? searchHint
-    : matches.length
-      ? `${matches.length} document${matches.length === 1 ? "" : "s"} found`
-      : `No documents found. Try a different title, grade, ${isJomlery ? "or subject." : "term, or subject."}`;
+  if (!words.length) setBilingual(searchStatus, searchHint.en, searchHint.km);
+  else if (matches.length) {
+    const count = documentCount(matches.length);
+    setBilingual(searchStatus, `${count.en} found`, `រកឃើញ${count.km}`);
+  } else
+    setBilingual(
+      searchStatus,
+      `No documents found. Try a different title, grade, ${isJomlery ? "or subject." : "term, or subject."}`,
+      `រកមិនឃើញឯកសារទេ។ សូមសាកល្បងចំណងជើង ថ្នាក់ ${isJomlery ? "ឬមុខវិជ្ជាផ្សេង។" : "វគ្គ ឬមុខវិជ្ជាផ្សេង។"}`,
+    );
 }
 
 function openSearch(): void {

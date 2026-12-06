@@ -3,60 +3,79 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Brand from '../components/Brand.astro';
 import ThemeToggle from '../components/ThemeToggle.astro';
 import SoundToggle from '../components/SoundToggle.astro';
+import LanguageToggle from '../components/LanguageToggle.astro';
+import T from '../components/T.astro';
 import { grades, resources } from '../data/archive';
+import { gradeKm, khmerDigits } from '../i18n';
+
+const gradeBlurbs: Record<string, { en: string; km: string }> = {
+  'Grade 12': { en: 'Exam notes for Term 1.', km: 'កំណត់ចំណាំប្រឡងសម្រាប់វគ្គទី ១។' },
+  'Grade 11': { en: 'Science notes across all four terms.', km: 'កំណត់ចំណាំវិទ្យាសាស្ត្រគ្រប់វគ្គទាំងបួន។' },
+  'Grade 10': { en: 'Subject notes for Terms 3 and 4.', km: 'កំណត់ចំណាំមុខវិជ្ជាសម្រាប់វគ្គទី ៣ និងទី ៤។' },
+  'Grade 9': { en: 'Diploma preparation starts here.', km: 'ការត្រៀមប្រឡងឌីប្លូមចាប់ផ្តើមនៅទីនេះ។' },
+};
 ---
 
 <BaseLayout
   title="MegaDocs | Exam Notes, Khmer Answer Keys & AP Study Guides"
+  titleKm="MegaDocs | កំណត់ចំណាំប្រឡង ចម្លើយសៀវភៅខ្មែរ និងមគ្គុទ្ទេសក៍ AP"
   description="Find exam notes for Grades 9–12, Khmer textbook answer keys for Grades 7–11, and study guides for eight AP exams."
 >
   <header class="home-header">
     <Brand />
     <nav aria-label="Main navigation">
-      <a href="/" aria-current="page">Home</a>
-      <a href="/archive/">Archive <span aria-hidden="true">↗</span></a>
+      <a href="/" aria-current="page"><T en="Home" km="ទំព័រដើម" /></a>
+      <a href="/archive/"><T en="Exam Notes" km="កំណត់ចំណាំប្រឡង" /> <span aria-hidden="true">↗</span></a>
       <a href="/jomlery/">Jomlery <span aria-hidden="true">↗</span></a>
       <a href="/ap/">APs <span aria-hidden="true">↗</span></a>
-      <ThemeToggle />
-      <SoundToggle />
+      <span class="home-toggles">
+        <LanguageToggle />
+        <ThemeToggle />
+        <SoundToggle />
+      </span>
     </nav>
   </header>
 
   <main class="landing" id="main">
     <section class="hero" aria-labelledby="heroTitle">
       <div class="hero-text">
-      <h1 id="heroTitle">Exam notes &amp;<br /><span>study guides.</span></h1>
-      <p class="hero-copy">Browse exam notes for Grades 9–12 by grade and term. Find Khmer textbook answer keys and AP exam study guides in the MegaDocs library.</p>
-      <a class="primary-link" href="/archive/">Explore the exam archive <span aria-hidden="true">→</span></a>
+      <h1 id="heroTitle"><T><Fragment slot="en">Exam notes &amp;<br /><span>study guides.</span></Fragment><Fragment slot="km">កំណត់ចំណាំប្រឡង<br /><span>និងមគ្គុទ្ទេសក៍សិក្សា។</span></Fragment></T></h1>
+      <p class="hero-copy"><T
+        en="Browse exam notes for Grades 9–12 by grade and term. Find Khmer textbook answer keys and AP exam study guides in the MegaDocs library."
+        km="រកមើលកំណត់ចំណាំប្រឡងសម្រាប់ថ្នាក់ទី ៩–១២ តាមថ្នាក់ និងវគ្គ។ ស្វែងរកចម្លើយសៀវភៅសិក្សាខ្មែរ និងមគ្គុទ្ទេសក៍ប្រឡង AP នៅក្នុងបណ្ណាល័យ MegaDocs។"
+      /></p>
+      <a class="primary-link" href="/archive/"><T en="Explore exam notes" km="មើលកំណត់ចំណាំប្រឡង" /> <span aria-hidden="true">→</span></a>
       </div>
       <div class="hero-art" aria-hidden="true">
         <span class="art-spark spark-one">✦</span>
         <span class="art-spark spark-two">✧</span>
         <span class="art-orbit"></span>
-        <div class="note-sticker"><span>✓</span> You've got this!</div>
+        <div class="note-sticker"><span class="sticker-icon">✓</span> <T en="You've got this!" km="អ្នកធ្វើបាន!" /></div>
         <div class="study-book">
-          <span class="book-label">ONE PAGE AT A TIME</span>
+          <span class="book-label"><T en="ONE PAGE AT A TIME" km="ម្តងមួយទំព័រ" /></span>
           <svg viewBox="0 0 200 160"><path class="book-pages" d="M100 35Q67 16 24 28v104q43-12 76 7 33-19 76-7V28q-43-12-76 7Z" /><path d="M100 35v104M39 45q23-4 44 5m34 0q21-9 44-5" /><path class="book-eyes" d="M62 77v8m76-8v8" /><path d="M87 96q13 15 26 0" /><path class="book-cheek" d="M49 94h9m84 0h9" /></svg>
-          <span class="book-caption">Small steps. Big possibilities.</span>
+          <span class="book-caption"><T en="Small steps. Big possibilities." km="ជំហានតូចៗ ឱកាសធំៗ។" /></span>
         </div>
-        <div class="subject-sticker"><span>✷</span> Let's make it click.</div>
+        <div class="subject-sticker"><span class="sticker-icon">✷</span> <T en="Let's make it click." km="តោះរៀនឲ្យយល់!" /></div>
       </div>
     </section>
 
     <section class="grade-section" aria-labelledby="gradesTitle">
       <div class="landing-section-heading">
-        <div><p class="eyebrow">FIND YOUR NOTES</p><h2 id="gradesTitle">Start with your grade.</h2></div>
-        <a href="/archive/">View all exam notes <span aria-hidden="true">↗</span></a>
+        <div><p class="eyebrow"><T en="FIND YOUR NOTES" km="ស្វែងរកកំណត់ចំណាំ" /></p><h2 id="gradesTitle"><T en="Start with your grade." km="ចាប់ផ្តើមពីថ្នាក់របស់អ្នក។" /></h2></div>
+        <a href="/archive/"><T en="View all exam notes" km="មើលកំណត់ចំណាំទាំងអស់" /> <span aria-hidden="true">↗</span></a>
       </div>
       <div class="grade-grid">
         {grades.map((grade) => {
           const count = resources.filter((resource) => resource.grade === grade).length;
           return (
             <a class="grade-card" data-grade={grade} href={`/archive/?grade=${encodeURIComponent(grade)}`}>
-              <span class="grade-card-top">{count ? `${count} document${count === 1 ? '' : 's'}` : 'Coming soon'}<span aria-hidden="true">↗</span></span>
+              <span class="grade-card-top">{count
+                ? <T en={`${count} document${count === 1 ? '' : 's'}`} km={`ឯកសារ ${khmerDigits(count)}`} />
+                : <T en="Coming soon" km="ឆាប់ៗនេះ" />}<span aria-hidden="true">↗</span></span>
               <span class="grade-icon" aria-hidden="true">{grade === 'Grade 12' ? '✦' : grade === 'Grade 11' ? '⚛' : grade === 'Grade 10' ? '✳' : '⚑'}</span>
-              <h3>{grade}</h3>
-              <p>{grade === 'Grade 11' ? 'Science notes across all four terms.' : grade === 'Grade 10' ? 'Subject notes for Terms 3 and 4.' : grade === 'Grade 9' ? 'Diploma preparation starts here.' : 'Exam notes for Term 1.'}</p>
+              <h3><T en={grade} km={gradeKm(grade)} /></h3>
+              <p><T en={gradeBlurbs[grade].en} km={gradeBlurbs[grade].km} /></p>
             </a>
           );
         })}
@@ -66,10 +85,13 @@ import { grades, resources } from '../data/archive';
     <section class="study-note">
       <span aria-hidden="true">✓</span>
       <div>
-        <h2>Textbook answer keys and AP prep</h2>
-        <p>Browse <a href="/jomlery/">Khmer textbook answer keys</a> by grade and subject, or explore <a href="/ap/">AP exam study guides</a> for calculus, English, science, and more.</p>
+        <h2><T en="Textbook answer keys and AP prep" km="ចម្លើយសៀវភៅសិក្សា និងការត្រៀមប្រឡង AP" /></h2>
+        <p><T>
+          <Fragment slot="en">Browse <a href="/jomlery/">Khmer textbook answer keys</a> by grade and subject, or explore <a href="/ap/">AP exam study guides</a> for calculus, English, science, and more.</Fragment>
+          <Fragment slot="km">រកមើល<a href="/jomlery/">ចម្លើយសៀវភៅសិក្សាខ្មែរ</a>តាមថ្នាក់ និងមុខវិជ្ជា ឬស្វែងយល់ពី<a href="/ap/">មគ្គុទ្ទេសក៍ប្រឡង AP</a> សម្រាប់គណិតវិទ្យា ភាសាអង់គ្លេស វិទ្យាសាស្ត្រ និងច្រើនទៀត។</Fragment>
+        </T></p>
       </div>
     </section>
   </main>
-  <footer class="home-footer"><a href="/">MegaDocs</a><a href="/archive/">Browse archive →</a></footer>
+  <footer class="home-footer"><a href="/">MegaDocs</a><a href="/archive/"><T en="Browse exam notes →" km="មើលកំណត់ចំណាំប្រឡង →" /></a></footer>
 </BaseLayout>
