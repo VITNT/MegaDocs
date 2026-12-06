@@ -1,0 +1,203 @@
+---
+import Header from '../components/Header.astro';
+import T from '../components/T.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { bandMinimum, coreTotal, gradeBands, tracks } from '../data/bacii';
+import { khmerDigits } from '../i18n';
+
+const breadcrumbs = [{ name: 'BacII Score Estimator', path: '/bacii/' }];
+const passBands = gradeBands.filter((band) => band.grade !== 'F');
+---
+
+<BaseLayout
+  title="BacII Score and Grade Estimator for Science and Social Science | MegaDocs"
+  titleKm="គណនាពិន្ទុ និងនិទ្ទេសបាក់ឌុប | MegaDocs"
+  description="Estimate your Cambodian BacII (Grade 12 national exam) total and grade for the science or social science track, including the foreign-language bonus."
+  breadcrumbs={breadcrumbs}
+>
+  <Header library="bacii" />
+
+  <main class="content" id="main">
+    <article class="document bacii">
+      <section class="intro" aria-labelledby="pageTitle">
+        <h1 id="pageTitle"><T en="BacII Score Estimator" km="គណនាពិន្ទុបាក់ឌុប" /></h1>
+        <p><T
+          en="Pick your track, enter the score you expect in each subject, and see your total and estimated grade as you type."
+          km="ជ្រើសថ្នាក់របស់អ្នក បញ្ចូលពិន្ទុដែលរំពឹងទុកសម្រាប់មុខវិជ្ជានីមួយៗ ហើយមើលពិន្ទុសរុប និងនិទ្ទេសប៉ាន់ស្មានភ្លាមៗ។"
+        /></p>
+      </section>
+
+      <form class="estimator" id="estimator" aria-labelledby="pageTitle">
+        <div class="estimator-inputs">
+          <fieldset class="track-picker">
+            <legend><T en="Your track" km="ថ្នាក់របស់អ្នក" /></legend>
+            <div class="segmented">
+              {tracks.map((track, index) => (
+                <label>
+                  <input type="radio" name="track" value={track.id} checked={index === 0} />
+                  <strong><T en={track.en} km={`ថ្នាក់${track.km}`} /></strong>
+                  <small><T
+                    en={`${track.subjects[0].en} is worth ${track.subjects[0].max}`}
+                    km={`${track.subjects[0].km} ${khmerDigits(track.subjects[0].max)} ពិន្ទុ`}
+                  /></small>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+
+          {tracks.map((track, index) => (
+            <fieldset class="subject-list" data-track={track.id} hidden={index !== 0}>
+              <legend><T en={`${track.en} subjects`} km={`មុខវិជ្ជាថ្នាក់${track.km}`} /></legend>
+              {track.subjects.map((subject) => {
+                const id = `${track.id}-${subject.id}`;
+                return (
+                  <div class="subject-row" data-bonus={subject.bonusFrom !== undefined ? '' : undefined}>
+                    <div class="subject-label">
+                      <label for={id} id={`${id}-label`}><T en={subject.en} km={subject.km} /></label>
+                      <span class="subject-hint" id={`${id}-hint`}>{subject.bonusFrom !== undefined
+                        ? <T en={`Out of ${subject.max} · only points above ${subject.bonusFrom} count`} km={`ពិន្ទុពេញ ${khmerDigits(subject.max)} · រាប់តែពិន្ទុលើស ${khmerDigits(subject.bonusFrom)}`} />
+                        : <T en={`Out of ${subject.max}`} km={`ពិន្ទុពេញ ${khmerDigits(subject.max)}`} />}</span>
+                    </div>
+                    <input
+                      type="number"
+                      id={id}
+                      name={id}
+                      min="0"
+                      max={subject.max}
+                      step="any"
+                      inputmode="decimal"
+                      enterkeyhint="next"
+                      autocomplete="off"
+                      placeholder="0"
+                      aria-describedby={`${id}-hint`}
+                      aria-invalid="false"
+                      data-error={`${id}-error`}
+                      data-subject={subject.id}
+                      data-max={subject.max}
+                      data-bonus-from={subject.bonusFrom}
+                    />
+                    <span class="subject-grade" data-grade-for={id}><span class="visually-hidden"><T en="Grade" km="និទ្ទេស" /> </span><span data-letter>–</span></span>
+                    <input
+                      type="range"
+                      class="subject-slider"
+                      id={`${id}-slider`}
+                      min="0"
+                      max={subject.max}
+                      step="0.5"
+                      value="0"
+                      aria-labelledby={`${id}-label`}
+                      aria-describedby={`${id}-hint`}
+                      data-slider-for={id}
+                      data-empty
+                      data-mark={subject.bonusFrom !== undefined ? '' : undefined}
+                      style={subject.bonusFrom !== undefined ? `--mark: ${(subject.bonusFrom / subject.max) * 100}%` : undefined}
+                    />
+                    <p class="field-error" id={`${id}-error`}><span role="img" aria-label="Error">⚠</span> <T en={`Enter a score from 0 to ${subject.max}.`} km={`សូមបញ្ចូលពិន្ទុពី ០ ដល់ ${khmerDigits(subject.max)}។`} /></p>
+                  </div>
+                );
+              })}
+            </fieldset>
+          ))}
+
+          <button class="clear-button" type="reset"><T en="Clear scores" km="លុបពិន្ទុ" /></button>
+        </div>
+
+        <aside class="result-card" id="resultCard" aria-labelledby="resultTitle" data-band="none">
+          <h2 id="resultTitle"><T en="Your estimate" km="លទ្ធផលប៉ាន់ស្មាន" /></h2>
+
+          <div class="result-grade">
+            <span class="result-letter" id="resultLetter">–</span>
+            <div>
+              <p class="result-label" id="resultLabel"><T en="Enter your scores to see your grade." km="បញ្ចូលពិន្ទុ ដើម្បីមើលនិទ្ទេសរបស់អ្នក។" /></p>
+              <p class="result-status" id="resultStatus" hidden></p>
+            </div>
+          </div>
+
+          <dl class="result-stats">
+            <div><dt><T en="Total" km="ពិន្ទុសរុប" /></dt><dd><span id="resultTotal">0</span> <small>/ <T en={String(coreTotal)} km={khmerDigits(coreTotal)} /></small></dd></div>
+            <div><dt><T en="Percentage" km="ភាគរយ" /></dt><dd id="resultPercent">0%</dd></div>
+            <div><dt><T en="Language bonus" km="ពិន្ទុបន្ថែមភាសា" /></dt><dd id="resultBonus">+0</dd></div>
+            <div><dt><T en="Subjects entered" km="មុខវិជ្ជាបានបញ្ចូល" /></dt><dd id="resultEntered">0 / 7</dd></div>
+          </dl>
+
+          <div class="score-scale" aria-hidden="true">
+            <div class="scale-track">
+              <span class="scale-fill" id="scaleFill"></span>
+              {passBands.map((band) => <span class="scale-tick" style={`--at: ${Math.round(band.min * 100)}%`}></span>)}
+            </div>
+            <div class="scale-labels">
+              {passBands.map((band) => <span style={`--at: ${Math.round(band.min * 100)}%`}>{band.grade}</span>)}
+            </div>
+          </div>
+
+          <p class="result-next" id="resultNext"></p>
+          <p class="visually-hidden" role="status" id="resultAnnounce"></p>
+        </aside>
+
+        <p class="result-mini" id="resultMini" aria-hidden="true"><T en="Total" km="សរុប" /> <strong id="miniTotal">0</strong> / {coreTotal} · <strong id="miniLetter">–</strong></p>
+      </form>
+
+      <section class="section" aria-labelledby="scaleTitle">
+        <div class="section-heading">
+          <h2 id="scaleTitle"><T en="Grade scale" km="តារាងនិទ្ទេស" /></h2>
+        </div>
+        <div class="grade-table-wrap">
+          <table class="grade-table">
+            <thead>
+              <tr>
+                <th scope="col"><T en="Grade" km="និទ្ទេស" /></th>
+                <th scope="col"><T en="Meaning" km="អត្ថន័យ" /></th>
+                <th scope="col"><T en={`Minimum total (of ${coreTotal})`} km={`ពិន្ទុសរុបអប្បបរមា (លើ ${khmerDigits(coreTotal)})`} /></th>
+                <th scope="col"><T en="Share" km="ភាគរយ" /></th>
+              </tr>
+            </thead>
+            <tbody>
+              {gradeBands.map((band) => (
+                <tr>
+                  <th scope="row"><span class="band-chip" data-band={band.grade}>{band.grade}</span></th>
+                  <td><T en={band.en} km={band.km} /></td>
+                  <td>{band.grade === 'F'
+                    ? <T en={`Below ${bandMinimum(gradeBands[4], coreTotal)}`} km={`ក្រោម ${khmerDigits(bandMinimum(gradeBands[4], coreTotal))}`} />
+                    : <T en={String(bandMinimum(band, coreTotal))} km={khmerDigits(bandMinimum(band, coreTotal))} />}</td>
+                  <td>{band.grade === 'F'
+                    ? <T en="Below 50%" km="ក្រោម ៥០%" />
+                    : <T en={`${Math.round(band.min * 100)}% or more`} km={`ចាប់ពី ${khmerDigits(Math.round(band.min * 100))}%`} />}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="section bacii-notes" aria-labelledby="notesTitle">
+        <div class="section-heading">
+          <h2 id="notesTitle"><T en="How the estimate works" km="របៀបគណនា" /></h2>
+        </div>
+        <ul>
+          <li><T
+            en="Each subject is scored out of its own maximum. Mathematics in the science track and Khmer Literature in the social science track are worth the most, at 125 points. The core subjects add up to 475 in both tracks."
+            km="មុខវិជ្ជានីមួយៗ មានពិន្ទុពេញរៀងៗខ្លួន។ គណិតវិទ្យា (ថ្នាក់វិទ្យាសាស្ត្រ) និងអក្សរសាស្ត្រខ្មែរ (ថ្នាក់វិទ្យាសាស្ត្រសង្គម) មានពិន្ទុច្រើនជាងគេ គឺ ១២៥។ ពិន្ទុសរុបនៃមុខវិជ្ជាស្នូលគឺ ៤៧៥ សម្រាប់ថ្នាក់ទាំងពីរ។"
+          /></li>
+          <li><T
+            en="The foreign-language paper is out of 50, but only the points above 25 are added to your total as a bonus. Scoring 25 or less adds nothing and doesn't lower your total."
+            km="ភាសាបរទេសមានពិន្ទុពេញ ៥០ ប៉ុន្តែមានតែពិន្ទុលើសពី ២៥ ប៉ុណ្ណោះ ដែលត្រូវបូកបន្ថែមលើពិន្ទុសរុប។ បើបាន ២៥ ឬតិចជាងនេះ មិនបូកបន្ថែម ហើយក៏មិនកាត់ពិន្ទុដែរ។"
+          /></li>
+          <li><T
+            en="Grades come from your share of the 475-point core total: A from 90%, B from 80%, C from 70%, D from 60% and E from 50%. Below 50% is an F. Each subject's letter uses the same percentages of that subject's maximum."
+            km="និទ្ទេសគិតតាមភាគរយនៃពិន្ទុសរុប ៤៧៥៖ A ចាប់ពី ៩០% B ចាប់ពី ៨០% C ចាប់ពី ៧០% D ចាប់ពី ៦០% និង E ចាប់ពី ៥០%។ ក្រោម ៥០% ជានិទ្ទេស F។ និទ្ទេសមុខវិជ្ជានីមួយៗ ប្រើភាគរយដូចគ្នា លើពិន្ទុពេញរបស់មុខវិជ្ជានោះ។"
+          /></li>
+          <li><T
+            en="Blank subjects count as 0, so fill in every subject for a complete estimate. Your scores are saved in this browser only."
+            km="មុខវិជ្ជាដែលទុកទទេ ត្រូវរាប់ជា ០ ដូច្នេះសូមបំពេញគ្រប់មុខវិជ្ជា ដើម្បីទទួលបានការប៉ាន់ស្មានពេញលេញ។ ពិន្ទុរបស់អ្នកត្រូវបានរក្សាទុកតែក្នុងកម្មវិធីរុករកនេះប៉ុណ្ណោះ។"
+          /></li>
+          <li><T
+            en="This is an estimate, not an official result. The Ministry of Education, Youth and Sport (MoEYS) sets the scoring rules and can change them from year to year. Your official grade is the one MoEYS publishes."
+            km="នេះគ្រាន់តែជាការប៉ាន់ស្មានប៉ុណ្ណោះ មិនមែនជាលទ្ធផលផ្លូវការទេ។ ក្រសួងអប់រំ យុវជន និងកីឡា ជាអ្នកកំណត់របៀបដាក់ពិន្ទុ ហើយអាចផ្លាស់ប្តូរពីឆ្នាំមួយទៅឆ្នាំមួយ។ និទ្ទេសផ្លូវការ គឺជាលទ្ធផលដែលក្រសួងប្រកាស។"
+          /></li>
+        </ul>
+      </section>
+    </article>
+  </main>
+
+  <script src="../scripts/bacii.ts"></script>
+</BaseLayout>

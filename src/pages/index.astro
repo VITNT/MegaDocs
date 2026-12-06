@@ -19,7 +19,7 @@ const gradeBlurbs: Record<string, { en: string; km: string }> = {
 <BaseLayout
   title="MegaDocs | Exam Notes, Khmer Answer Keys & AP Study Guides"
   titleKm="MegaDocs | កំណត់ចំណាំប្រឡង ចម្លើយសៀវភៅខ្មែរ និងមគ្គុទ្ទេសក៍ AP"
-  description="Find exam notes for Grades 9–12, Khmer textbook answer keys for Grades 7–11, and study guides for eight AP exams."
+  description="Find exam notes for Grades 9–12, Khmer textbook answer keys for Grades 7–11, study guides for eight AP exams, and a BacII grade estimator."
 >
   <header class="home-header">
     <Brand />
@@ -28,6 +28,7 @@ const gradeBlurbs: Record<string, { en: string; km: string }> = {
       <a href="/archive/"><T en="Exam Notes" km="កំណត់ចំណាំប្រឡង" /> <span aria-hidden="true">↗</span></a>
       <a href="/jomlery/">Jomlery <span aria-hidden="true">↗</span></a>
       <a href="/ap/">APs <span aria-hidden="true">↗</span></a>
+      <a href="/bacii/"><T en="BacII" km="បាក់ឌុប" /> <span aria-hidden="true">↗</span></a>
       <span class="home-toggles">
         <LanguageToggle />
         <ThemeToggle />
@@ -79,6 +80,17 @@ const gradeBlurbs: Record<string, { en: string; km: string }> = {
             </a>
           );
         })}
+      </div>
+    </section>
+
+    <section class="study-note">
+      <span aria-hidden="true">✓</span>
+      <div>
+        <h2><T en="Estimate your BacII grade" km="ប៉ាន់ស្មាននិទ្ទេសបាក់ឌុបរបស់អ្នក" /></h2>
+        <p><T>
+          <Fragment slot="en">Enter your subject scores for the science or social science track and see your total, your estimated grade, and how many points you need for the next one. <a href="/bacii/">Open the BacII estimator</a>.</Fragment>
+          <Fragment slot="km">បញ្ចូលពិន្ទុមុខវិជ្ជានីមួយៗ សម្រាប់ថ្នាក់វិទ្យាសាស្ត្រ ឬវិទ្យាសាស្ត្រសង្គម ដើម្បីមើលពិន្ទុសរុប និទ្ទេសប៉ាន់ស្មាន និងពិន្ទុដែលត្រូវការសម្រាប់និទ្ទេសបន្ទាប់។ <a href="/bacii/">បើកកម្មវិធីគណនាបាក់ឌុប</a>។</Fragment>
+        </T></p>
       </div>
     </section>
 

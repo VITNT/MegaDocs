@@ -6,13 +6,14 @@ import LanguageToggle from './LanguageToggle.astro';
 import T from './T.astro';
 
 interface Props {
-  library?: 'archive' | 'jomlery' | 'ap';
+  library?: 'archive' | 'jomlery' | 'ap' | 'bacii';
 }
 
 const { library = 'archive' } = Astro.props;
 const isJomlery = library === 'jomlery';
 const isAp = library === 'ap';
 const hasSearch = library === 'archive' || library === 'jomlery';
+const hasSidebar = library !== 'bacii';
 ---
 <header class="topbar">
   <Brand />
@@ -22,6 +23,7 @@ const hasSearch = library === 'archive' || library === 'jomlery';
     {library !== 'archive' ? <a class="library-link" href="/archive/"><T en="Exam Notes" km="កំណត់ចំណាំប្រឡង" /></a> : <button id="archiveCrumb" type="button" aria-current="page"><T en="Exam Notes" km="កំណត់ចំណាំប្រឡង" /></button>}
     {isJomlery ? <button id="archiveCrumb" type="button" aria-current="page">Jomlery</button> : <a class="library-link" href="/jomlery/">Jomlery</a>}
     <a class="library-link" href="/ap/" aria-current={isAp && Astro.url.pathname.replace(/\/$/, '') === '/ap' ? 'page' : undefined}>APs</a>
+    <a class="library-link" href="/bacii/" aria-current={library === 'bacii' ? 'page' : undefined}><T en="BacII" km="បាក់ឌុប" /></a>
     </span>
     <svg class="grade-separator" hidden viewBox="0 0 20 20" aria-hidden="true">
       <path d="m7 4 6 6-6 6"></path>
@@ -48,7 +50,7 @@ const hasSearch = library === 'archive' || library === 'jomlery';
     <ThemeToggle />
     <SoundToggle />
 
-    <button
+    {hasSidebar && <button
       class="icon-button menu-button"
       id="menuButton"
       aria-label="Open navigation"
@@ -57,7 +59,7 @@ const hasSearch = library === 'archive' || library === 'jomlery';
       <svg viewBox="0 0 24 24" aria-hidden="true">
         <path d="M4 7h16M4 12h16M4 17h16"></path>
       </svg>
-    </button>
+    </button>}
   </div>
 </header>
 
