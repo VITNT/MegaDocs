@@ -17,7 +17,7 @@ const terms = isJomlery ? [] : archiveTerms;
 
 <aside class="sidebar" id="sidebar">
   <div class="side-scroll">
-    <a class="side-title" href={`/${library}/`}>{isJomlery ? <T en="Khmer Answer library" km="បណ្ណាល័យចម្លើយខ្មែរ" /> : <T en="Your learning library" km="បណ្ណាល័យសិក្សារបស់អ្នក" />} <span aria-hidden="true">↗</span></a>
+    <a class="side-title" href={isJomlery ? '/jomlery/' : '/exam-notes/'}>{isJomlery ? <T en="Khmer Answer library" km="បណ្ណាល័យចម្លើយខ្មែរ" /> : <T en="Your learning library" km="បណ្ណាល័យសិក្សារបស់អ្នក" />} <span aria-hidden="true">↗</span></a>
 
     <nav aria-label="Grade navigation">
       {

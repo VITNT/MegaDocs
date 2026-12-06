@@ -1,40 +1,23 @@
 ---
-import Header from '../components/Header.astro';
-import ResourceTable from '../components/ResourceTable.astro';
-import Sidebar from '../components/Sidebar.astro';
-import T from '../components/T.astro';
-import { resources } from '../data/archive';
-import BaseLayout from '../layouts/BaseLayout.astro';
+// The exam notes library moved from /archive/ to /exam-notes/. This page keeps
+// old links working on static hosting and carries ?grade=… and #… across,
+// which a plain meta refresh would drop.
+const target = new URL('/exam-notes/', Astro.site).href;
 ---
 
-<BaseLayout
-  title="Grade 9–12 Exam Notes and Revision | MegaDocs"
-  titleKm="កំណត់ចំណាំប្រឡងថ្នាក់ទី ៩–១២ | MegaDocs"
-  description="Find Grade 9 diploma prep, Grade 10 term notes, Grade 11 science revision, and Grade 12 Term 1 exam notes in Google Docs."
->
-  <Header />
-
-  <div class="app-shell" id="top">
-    <Sidebar />
-
-    <main class="content" id="main">
-      <article class="document">
-        <section class="intro" aria-labelledby="pageTitle">
-          <p class="eyebrow"><span aria-hidden="true">✦</span> <T en="YOUR NEXT STUDY SESSION STARTS HERE" km="ការសិក្សាបន្ទាប់របស់អ្នកចាប់ផ្តើមនៅទីនេះ" /></p>
-          <h1 id="pageTitle"><T en="Exam Notes" km="កំណត់ចំណាំប្រឡង" /></h1>
-          <p id="pageDescription"><T
-            en="Browse exam notes in Google Docs by grade and term, from Grade 9 diploma preparation to Grade 12 Term 1 revision. The Grade 11 collection includes science notes across all four terms."
-            km="រកមើលកំណត់ចំណាំប្រឡងក្នុង Google Docs តាមថ្នាក់ និងវគ្គ ចាប់ពីការត្រៀមប្រឡងឌីប្លូមថ្នាក់ទី ៩ ដល់ការរំលឹកមេរៀនថ្នាក់ទី ១២ វគ្គទី ១។ បណ្តុំថ្នាក់ទី ១១ មានកំណត់ចំណាំវិទ្យាសាស្ត្រគ្រប់វគ្គទាំងបួន។"
-          /></p>
-        </section>
-
-        <ResourceTable resources={resources} />
-      </article>
-    </main>
-
-  </div>
-
-  <div class="scrim" id="scrim" hidden></div>
-
-  <script src="../scripts/archive.ts"></script>
-</BaseLayout>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Moved to Exam Notes | MegaDocs</title>
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href={target} />
+    <script is:inline>
+      location.replace('/exam-notes/' + location.search + location.hash);
+    </script>
+    <meta http-equiv="refresh" content="0; url=/exam-notes/" />
+  </head>
+  <body>
+    <p>This page has moved to <a href="/exam-notes/">Exam Notes</a>.</p>
+  </body>
+</html>

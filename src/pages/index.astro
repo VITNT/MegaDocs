@@ -25,7 +25,7 @@ const gradeBlurbs: Record<string, { en: string; km: string }> = {
     <Brand />
     <nav aria-label="Main navigation">
       <a href="/" aria-current="page"><T en="Home" km="ទំព័រដើម" /></a>
-      <a href="/archive/"><T en="Exam Notes" km="កំណត់ចំណាំប្រឡង" /> <span aria-hidden="true">↗</span></a>
+      <a href="/exam-notes/"><T en="Exam Notes" km="កំណត់ចំណាំប្រឡង" /> <span aria-hidden="true">↗</span></a>
       <a href="/jomlery/">Jomlery <span aria-hidden="true">↗</span></a>
       <a href="/ap/">APs <span aria-hidden="true">↗</span></a>
       <a href="/bacii/"><T en="BacII" km="បាក់ឌុប" /> <span aria-hidden="true">↗</span></a>
@@ -45,7 +45,7 @@ const gradeBlurbs: Record<string, { en: string; km: string }> = {
         en="Browse exam notes for Grades 9–12 by grade and term. Find Khmer textbook answer keys and AP exam study guides in the MegaDocs library."
         km="រកមើលកំណត់ចំណាំប្រឡងសម្រាប់ថ្នាក់ទី ៩–១២ តាមថ្នាក់ និងវគ្គ។ ស្វែងរកចម្លើយសៀវភៅសិក្សាខ្មែរ និងមគ្គុទ្ទេសក៍ប្រឡង AP នៅក្នុងបណ្ណាល័យ MegaDocs។"
       /></p>
-      <a class="primary-link" href="/archive/"><T en="Explore exam notes" km="មើលកំណត់ចំណាំប្រឡង" /> <span aria-hidden="true">→</span></a>
+      <a class="primary-link" href="/exam-notes/"><T en="Explore exam notes" km="មើលកំណត់ចំណាំប្រឡង" /> <span aria-hidden="true">→</span></a>
       </div>
       <div class="hero-art" aria-hidden="true">
         <span class="art-spark spark-one">✦</span>
@@ -64,13 +64,13 @@ const gradeBlurbs: Record<string, { en: string; km: string }> = {
     <section class="grade-section" aria-labelledby="gradesTitle">
       <div class="landing-section-heading">
         <div><p class="eyebrow"><T en="FIND YOUR NOTES" km="ស្វែងរកកំណត់ចំណាំ" /></p><h2 id="gradesTitle"><T en="Start with your grade." km="ចាប់ផ្តើមពីថ្នាក់របស់អ្នក។" /></h2></div>
-        <a href="/archive/"><T en="View all exam notes" km="មើលកំណត់ចំណាំទាំងអស់" /> <span aria-hidden="true">↗</span></a>
+        <a href="/exam-notes/"><T en="View all exam notes" km="មើលកំណត់ចំណាំទាំងអស់" /> <span aria-hidden="true">↗</span></a>
       </div>
       <div class="grade-grid">
         {grades.map((grade) => {
           const count = resources.filter((resource) => resource.grade === grade).length;
           return (
-            <a class="grade-card" data-grade={grade} href={`/archive/?grade=${encodeURIComponent(grade)}`}>
+            <a class="grade-card" data-grade={grade} href={`/exam-notes/?grade=${encodeURIComponent(grade)}`}>
               <span class="grade-card-top">{count
                 ? <T en={`${count} document${count === 1 ? '' : 's'}`} km={`ឯកសារ ${khmerDigits(count)}`} />
                 : <T en="Coming soon" km="ឆាប់ៗនេះ" />}<span aria-hidden="true">↗</span></span>
@@ -105,5 +105,5 @@ const gradeBlurbs: Record<string, { en: string; km: string }> = {
       </div>
     </section>
   </main>
-  <footer class="home-footer"><a href="/">MegaDocs</a><a href="/archive/"><T en="Browse exam notes →" km="មើលកំណត់ចំណាំប្រឡង →" /></a></footer>
+  <footer class="home-footer"><a href="/">MegaDocs</a><a href="/exam-notes/"><T en="Browse exam notes →" km="មើលកំណត់ចំណាំប្រឡង →" /></a></footer>
 </BaseLayout>
