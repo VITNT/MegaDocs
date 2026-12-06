@@ -14,8 +14,8 @@ export function gradeKm(grade: string): string {
 }
 
 export function termKm(term: string): string {
-  if (term === 'All terms') return 'គ្រប់វគ្គ';
-  return term.replace(/^Term (\d+)$/, (_, n: string) => `វគ្គទី ${khmerDigits(n)}`);
+  if (term === 'All terms') return 'គ្រប់ត្រីមាស';
+  return term.replace(/^Term (\d+)$/, (_, n: string) => `ត្រីមាសទី ${khmerDigits(n)}`);
 }
 
 export function documentCount(count: number): { en: string; km: string } {

@@ -73,13 +73,13 @@ const hasSidebar = library !== 'bacii';
     class="modal-search-input"
     type="search"
     placeholder={isJomlery ? 'Search by title, grade, or subject…' : 'Search by title, grade, term, or subject…'}
-    data-placeholder-km={isJomlery ? 'ស្វែងរកតាមចំណងជើង ថ្នាក់ ឬមុខវិជ្ជា…' : 'ស្វែងរកតាមចំណងជើង ថ្នាក់ វគ្គ ឬមុខវិជ្ជា…'}
+    data-placeholder-km={isJomlery ? 'ស្វែងរកតាមចំណងជើង ថ្នាក់ ឬមុខវិជ្ជា…' : 'ស្វែងរកតាមចំណងជើង ថ្នាក់ ត្រីមាស ឬមុខវិជ្ជា…'}
     aria-label="Search all documents"
     autocomplete="off"
     autofocus
   />
   <p class="search-status" id="searchStatus" role="status">{isJomlery
     ? <T en="Search all Khmer Answer PDFs." km="ស្វែងរកឯកសារ PDF ចម្លើយខ្មែរទាំងអស់។" />
-    : <T en="Search across all grades and terms." km="ស្វែងរកគ្រប់ថ្នាក់ និងគ្រប់វគ្គ។" />}</p>
+    : <T en="Search across all grades and terms." km="ស្វែងរកគ្រប់ថ្នាក់ និងគ្រប់ត្រីមាស។" />}</p>
   <div class="search-results" id="searchResults"></div>
 </dialog>}

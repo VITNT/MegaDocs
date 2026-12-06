@@ -10,7 +10,7 @@ const isJomlery =
   document.querySelector("#top")?.getAttribute("data-library") === "jomlery";
 const searchHint = isJomlery
   ? { en: "Search all Khmer Answer PDFs.", km: "ស្វែងរកឯកសារ PDF ចម្លើយខ្មែរទាំងអស់។" }
-  : { en: "Search across all grades and terms.", km: "ស្វែងរកគ្រប់ថ្នាក់ និងគ្រប់វគ្គ។" };
+  : { en: "Search across all grades and terms.", km: "ស្វែងរកគ្រប់ថ្នាក់ និងគ្រប់ត្រីមាស។" };
 const availableGrades = [
   ...document.querySelectorAll<HTMLElement>(".grade-button"),
 ].map((button) => button.dataset.grade);
@@ -127,13 +127,13 @@ function updatePageCopy(visibleResources: number): void {
     setBilingual(
       pageDescription,
       "Revision notes for this exam term.",
-      "កំណត់ចំណាំរំលឹកមេរៀនសម្រាប់វគ្គប្រឡងនេះ។",
+      "កំណត់ចំណាំរំលឹកមេរៀនសម្រាប់ការប្រឡងត្រីមាសនេះ។",
     );
   } else {
     setBilingual(
       pageDescription,
       "No notes have been added for this exam term.",
-      "មិនទាន់មានកំណត់ចំណាំសម្រាប់វគ្គប្រឡងនេះទេ។",
+      "មិនទាន់មានកំណត់ចំណាំសម្រាប់ការប្រឡងត្រីមាសនេះទេ។",
     );
   }
 
@@ -304,7 +304,7 @@ function updateSearch(): void {
     setBilingual(
       searchStatus,
       `No documents found. Try a different title, grade, ${isJomlery ? "or subject." : "term, or subject."}`,
-      `រកមិនឃើញឯកសារទេ។ សូមសាកល្បងចំណងជើង ថ្នាក់ ${isJomlery ? "ឬមុខវិជ្ជាផ្សេង។" : "វគ្គ ឬមុខវិជ្ជាផ្សេង។"}`,
+      `រកមិនឃើញឯកសារទេ។ សូមសាកល្បងចំណងជើង ថ្នាក់ ${isJomlery ? "ឬមុខវិជ្ជាផ្សេង។" : "ត្រីមាស ឬមុខវិជ្ជាផ្សេង។"}`,
     );
 }
 
