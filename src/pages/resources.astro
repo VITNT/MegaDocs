@@ -1,0 +1,62 @@
+---
+import Header from '../components/Header.astro';
+import LinkSidebar from '../components/LinkSidebar.astro';
+import T from '../components/T.astro';
+import { resourceGroups } from '../data/resources';
+import { khmerDigits } from '../i18n';
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Free AP and SAT Study Resources | MegaDocs"
+  titleKm="ធនធានសិក្សា AP និង SAT ឥតគិតថ្លៃ | MegaDocs"
+  description="Free study resources for AP exams and the SAT: MahadtheMentor guides, Khan Academy courses, College Board practice, and free textbooks."
+>
+  <Header library="resources" />
+
+  <div class="app-shell" id="top">
+    <LinkSidebar
+      title={{ en: 'Study resources', km: 'ធនធានសិក្សា' }}
+      titleHref="/resources/"
+      label="Resource categories"
+      items={resourceGroups.map((group) => ({ href: `#${group.id}`, label: group.title.en, icon: group.icon, color: group.color }))}
+      tip={{
+        title: { en: 'Practise, then check.', km: 'ហាត់ រួចពិនិត្យ។' },
+        body: { en: 'Watch one lesson, try the practice questions, and review every mistake.', km: 'មើលមេរៀនមួយ សាកធ្វើលំហាត់ ហើយពិនិត្យរាល់កំហុស។' },
+      }}
+    />
+
+    <main class="content" id="main">
+      <article class="document">
+        <section class="intro" aria-labelledby="pageTitle">
+          <h1 id="pageTitle"><T en="Study Resources" km="ធនធានសិក្សា" /></h1>
+          <p><T
+            en="Free guides, courses, and official practice for AP exams and the SAT, collected in one place. Every link opens in a new tab."
+            km="មគ្គុទ្ទេសក៍ វគ្គសិក្សា និងលំហាត់ផ្លូវការឥតគិតថ្លៃ សម្រាប់ប្រឡង AP និង SAT ប្រមូលផ្តុំនៅកន្លែងតែមួយ។ តំណនីមួយៗបើកក្នុងផ្ទាំងថ្មី។"
+          /></p>
+          <p class="lang-note" data-t="km" lang="km">ការពិពណ៌នាតំណ និងគេហទំព័រភាគច្រើនមានតែជាភាសាអង់គ្លេសប៉ុណ្ណោះ។</p>
+        </section>
+
+        {resourceGroups.map((group) => (
+          <section class="section link-section" id={group.id} data-color={group.color} aria-labelledby={`${group.id}-title`}>
+            <div class="section-heading">
+              <h2 id={`${group.id}-title`}><T en={group.title.en} km={group.title.km} /></h2>
+              <span><T en={`${group.links.length} link${group.links.length === 1 ? '' : 's'}`} km={`តំណ ${khmerDigits(group.links.length)}`} /></span>
+            </div>
+            <p class="link-section-copy"><T en={group.description.en} km={group.description.km} /></p>
+
+            <div class="link-grid">
+              {group.links.map((link) => (
+                <a class="link-card" href={link.href} target="_blank" rel="noreferrer">
+                  <span class="link-card-top">{link.source}<span aria-hidden="true">↗</span></span>
+                  <strong>{link.title}</strong>
+                  <span class="link-card-copy">{link.description}</span>
+                </a>
+              ))}
+            </div>
+          </section>
+        ))}
+      </article>
+    </main>
+  </div>
+</BaseLayout>

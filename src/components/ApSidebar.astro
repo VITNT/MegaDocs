@@ -1,6 +1,6 @@
 ---
 import type { CollectionEntry } from 'astro:content';
-import T from './T.astro';
+import LinkSidebar from './LinkSidebar.astro';
 
 interface Props {
   subjects: CollectionEntry<'ap'>[];
@@ -10,40 +10,19 @@ interface Props {
 const { subjects, current } = Astro.props;
 ---
 
-<aside class="sidebar" id="sidebar">
-  <div class="side-scroll">
-    <a class="side-title" href="/ap/"><T en="AP exam study guides" km="មគ្គុទ្ទេសក៍ប្រឡង AP" /> <span aria-hidden="true">↗</span></a>
-
-    <nav aria-label="AP subject navigation">
-      {subjects.map((subject) => (
-        <section class="grade-group" data-color={subject.data.color}>
-          <a
-            class:list={['grade-button', { active: subject.id === current }]}
-            href={`/ap/${subject.id}/`}
-            aria-current={subject.id === current ? 'page' : undefined}
-          >
-            <span class="grade-button-label"><span class="grade-number" aria-hidden="true">{subject.data.icon}</span>{subject.data.short}</span>
-          </a>
-        </section>
-      ))}
-    </nav>
-    <div class="sidebar-tip"><span aria-hidden="true">✦</span><strong><T en="One unit at a time." km="ម្តងមួយជំពូក។" /></strong><p><T en="Pick a subject, skim the tips, and practise one idea before moving on." km="ជ្រើសមុខវិជ្ជា អានគន្លឹះ ហើយហាត់ម្តងមួយគំនិត មុននឹងបន្តទៅមុខ។" /></p></div>
-  </div>
-</aside>
-<div class="scrim" id="scrim" hidden></div>
-
-<script>
-  const sidebar = document.querySelector<HTMLElement>('#sidebar');
-  const scrim = document.querySelector<HTMLElement>('#scrim');
-  const menuButton = document.querySelector<HTMLButtonElement>('#menuButton');
-
-  function setMenu(open: boolean) {
-    sidebar?.classList.toggle('open', open);
-    if (scrim) scrim.hidden = !open;
-    menuButton?.setAttribute('aria-expanded', String(open));
-  }
-
-  menuButton?.addEventListener('click', () => setMenu(!sidebar?.classList.contains('open')));
-  scrim?.addEventListener('click', () => setMenu(false));
-  document.addEventListener('keydown', (event) => { if (event.key === 'Escape') setMenu(false); });
-</script>
+<LinkSidebar
+  title={{ en: 'AP exam study guides', km: 'មគ្គុទ្ទេសក៍ប្រឡង AP' }}
+  titleHref="/ap/"
+  label="AP subject navigation"
+  items={subjects.map((subject) => ({
+    href: `/ap/${subject.id}/`,
+    label: subject.data.short,
+    icon: subject.data.icon,
+    color: subject.data.color,
+    current: subject.id === current,
+  }))}
+  tip={{
+    title: { en: 'One unit at a time.', km: 'ម្តងមួយជំពូក។' },
+    body: { en: 'Pick a subject, skim the tips, and practise one idea before moving on.', km: 'ជ្រើសមុខវិជ្ជា អានគន្លឹះ ហើយហាត់ម្តងមួយគំនិត មុននឹងបន្តទៅមុខ។' },
+  }}
+/>

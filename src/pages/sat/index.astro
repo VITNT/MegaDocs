@@ -1,0 +1,51 @@
+---
+import { getCollection } from 'astro:content';
+import Header from '../../components/Header.astro';
+import SatSidebar from '../../components/SatSidebar.astro';
+import T from '../../components/T.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const sections = (await getCollection('sat')).sort((a, b) => a.data.order - b.data.order);
+---
+
+<BaseLayout
+  title="Digital SAT Tips for Reading and Writing and Math | MegaDocs"
+  titleKm="គន្លឹះ SAT ឌីជីថល សម្រាប់ការអាន និងការសរសេរ និងគណិតវិទ្យា | MegaDocs"
+  description="Digital SAT tips: the format of each section, grammar rules, evidence questions, Desmos shortcuts, and the math formulas to know."
+>
+  <Header library="sat" />
+
+  <div class="app-shell" id="top">
+    <SatSidebar sections={sections} />
+
+    <main class="content" id="main">
+      <article class="document">
+        <section class="intro" aria-labelledby="pageTitle">
+          <h1 id="pageTitle"><T en="Digital SAT Tips" km="គន្លឹះ SAT ឌីជីថល" /></h1>
+          <p><T
+            en="The SAT has two sections, Reading and Writing and Math, each split into two adaptive modules. Total testing time is 2 hours 14 minutes, and scores run from 400 to 1600. Pick a section for its format, the rules to know, and question-by-question strategies."
+            km="SAT មានពីរផ្នែក គឺការអាន និងការសរសេរ និងគណិតវិទ្យា ហើយផ្នែកនីមួយៗចែកជាពីរម៉ូឌុលដែលប្តូរកម្រិតតាមលទ្ធផល។ រយៈពេលប្រឡងសរុប ២ ម៉ោង ១៤ នាទី ហើយពិន្ទុមានចាប់ពី ៤០០ ដល់ ១៦០០។ ជ្រើសផ្នែកមួយ ដើម្បីមើលទម្រង់ ច្បាប់ដែលត្រូវដឹង និងយុទ្ធសាស្ត្រសម្រាប់សំណួរនីមួយៗ។"
+          /></p>
+          <p class="lang-note" data-t="km" lang="km">ខ្លឹមសារគន្លឹះ SAT មានតែជាភាសាអង់គ្លេសប៉ុណ្ណោះ។</p>
+        </section>
+
+        <div class="ap-grid">
+          {sections.map((section) => (
+            <a class="grade-card ap-card" data-color={section.data.color} href={`/sat/${section.id}/`}>
+              <span class="grade-card-top">{section.data.short}<span aria-hidden="true">↗</span></span>
+              <span class="grade-icon" aria-hidden="true">{section.data.icon}</span>
+              <h3>{section.data.title}</h3>
+              <p>{section.data.summary}</p>
+            </a>
+          ))}
+          <a class="grade-card ap-card" data-color="green" href="/resources/#sat">
+            <span class="grade-card-top"><T en="Practice" km="លំហាត់" /><span aria-hidden="true">↗</span></span>
+            <span class="grade-icon" aria-hidden="true">✓</span>
+            <h3><T en="SAT practice links" km="តំណលំហាត់ SAT" /></h3>
+            <p><T en="Bluebook practice tests, the official question bank, and Khan Academy." km="តេស្តសាកល្បង Bluebook ធនាគារសំណួរផ្លូវការ និង Khan Academy។" /></p>
+          </a>
+        </div>
+      </article>
+    </main>
+  </div>
+</BaseLayout>

@@ -4,6 +4,7 @@ import Brand from '../components/Brand.astro';
 import ThemeToggle from '../components/ThemeToggle.astro';
 import SoundToggle from '../components/SoundToggle.astro';
 import LanguageToggle from '../components/LanguageToggle.astro';
+import Search from '../components/Search.astro';
 import T from '../components/T.astro';
 import { grades, resources } from '../data/archive';
 import { gradeKm, khmerDigits } from '../i18n';
@@ -25,16 +26,19 @@ const gradeBlurbs: Record<string, { en: string; km: string }> = {
     <Brand />
     <nav aria-label="Main navigation">
       <a href="/" aria-current="page"><T en="Home" km="ទំព័រដើម" /></a>
-      <a href="/exam-notes/"><T en="Exam Notes" km="កំណត់ចំណាំប្រឡង" /> <span aria-hidden="true">↗</span></a>
-      <a href="/jomlery/">Jomlery <span aria-hidden="true">↗</span></a>
-      <a href="/ap/">APs <span aria-hidden="true">↗</span></a>
-      <a href="/bacii/"><T en="BacII" km="បាក់ឌុប" /> <span aria-hidden="true">↗</span></a>
-      <span class="home-toggles">
-        <LanguageToggle />
-        <ThemeToggle />
-        <SoundToggle />
-      </span>
+      <a href="/exam-notes/"><T en="Exam Notes" km="កំណត់ចំណាំប្រឡង" /></a>
+      <a href="/jomlery/">Jomlery</a>
+      <a href="/ap/">APs</a>
+      <a href="/sat/">SAT</a>
+      <a href="/bacii/"><T en="BacII" km="បាក់ឌុប" /></a>
+      <a href="/resources/"><T en="Resources" km="ធនធាន" /></a>
     </nav>
+    <span class="home-toggles">
+      <Search />
+      <LanguageToggle />
+      <ThemeToggle />
+      <SoundToggle />
+    </span>
   </header>
 
   <main class="landing" id="main">
@@ -97,10 +101,10 @@ const gradeBlurbs: Record<string, { en: string; km: string }> = {
     <section class="study-note">
       <span aria-hidden="true">✓</span>
       <div>
-        <h2><T en="Textbook answer keys and AP prep" km="ចម្លើយសៀវភៅសិក្សា និងការត្រៀមប្រឡង AP" /></h2>
+        <h2><T en="Textbook answer keys, AP and SAT prep" km="ចម្លើយសៀវភៅសិក្សា ការត្រៀមប្រឡង AP និង SAT" /></h2>
         <p><T>
-          <Fragment slot="en">Browse <a href="/jomlery/">Khmer textbook answer keys</a> by grade and subject, or explore <a href="/ap/">AP exam study guides</a> for calculus, English, science, and more.</Fragment>
-          <Fragment slot="km">រកមើល<a href="/jomlery/">ចម្លើយសៀវភៅសិក្សាខ្មែរ</a>តាមថ្នាក់ និងមុខវិជ្ជា ឬស្វែងយល់ពី<a href="/ap/">មគ្គុទ្ទេសក៍ប្រឡង AP</a> សម្រាប់គណិតវិទ្យា ភាសាអង់គ្លេស វិទ្យាសាស្ត្រ និងច្រើនទៀត។</Fragment>
+          <Fragment slot="en">Browse <a href="/jomlery/">Khmer textbook answer keys</a> by grade and subject, explore <a href="/ap/">AP exam study guides</a> for calculus, English, science, and more, read <a href="/sat/">SAT tips</a> for Reading and Writing and Math, or find free <a href="/resources/">study resources</a> like Khan Academy.</Fragment>
+          <Fragment slot="km">រកមើល<a href="/jomlery/">ចម្លើយសៀវភៅសិក្សាខ្មែរ</a>តាមថ្នាក់ និងមុខវិជ្ជា ស្វែងយល់ពី<a href="/ap/">មគ្គុទ្ទេសក៍ប្រឡង AP</a> សម្រាប់គណិតវិទ្យា ភាសាអង់គ្លេស វិទ្យាសាស្ត្រ និងច្រើនទៀត អាន<a href="/sat/">គន្លឹះ SAT</a> សម្រាប់ការអាន និងការសរសេរ និងគណិតវិទ្យា ឬស្វែងរក<a href="/resources/">ធនធានសិក្សា</a>ឥតគិតថ្លៃ ដូចជា Khan Academy។</Fragment>
         </T></p>
       </div>
     </section>

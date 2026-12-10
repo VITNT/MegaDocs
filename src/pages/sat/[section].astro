@@ -1,0 +1,45 @@
+---
+import { getCollection, render } from 'astro:content';
+import Header from '../../components/Header.astro';
+import SatSidebar from '../../components/SatSidebar.astro';
+import T from '../../components/T.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export async function getStaticPaths() {
+  const sections = await getCollection('sat');
+  return sections.map((section) => ({ params: { section: section.id }, props: { section } }));
+}
+
+const { section } = Astro.props;
+const sections = (await getCollection('sat')).sort((a, b) => a.data.order - b.data.order);
+const { Content } = await render(section);
+const breadcrumbs = [
+  { name: 'Digital SAT Tips', path: '/sat/' },
+  { name: section.data.title, path: `/sat/${section.id}/` },
+];
+---
+
+<BaseLayout
+  title={`${section.data.title} Tips | MegaDocs`}
+  titleKm={`គន្លឹះ ${section.data.title} | MegaDocs`}
+  description={`Digital ${section.data.title} tips. ${section.data.summary}`}
+  breadcrumbs={breadcrumbs}
+>
+  <Header library="sat" />
+
+  <div class="app-shell" id="top">
+    <SatSidebar sections={sections} current={section.id} />
+
+    <main class="content" id="main">
+      <article class="document">
+        <section class="intro" data-color={section.data.color} aria-labelledby="pageTitle">
+          <h1 id="pageTitle"><T en={`${section.data.title} Tips`} km={`គន្លឹះ ${section.data.title}`} /></h1>
+          <p>{section.data.summary}</p>
+          <p class="lang-note" data-t="km" lang="km">គន្លឹះនេះមានតែជាភាសាអង់គ្លេសប៉ុណ្ណោះ។</p>
+        </section>
+
+        <div class="tips-body"><Content /></div>
+      </article>
+    </main>
+  </div>
+</BaseLayout>

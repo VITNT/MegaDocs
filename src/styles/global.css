@@ -375,7 +375,7 @@ html:has(.search-dialog[open]) { overflow: hidden; }
 [data-color='purple'] { --grade-bg: var(--purple-soft); --grade-ink: var(--purple); }
 [data-color='blue'] { --grade-bg: var(--blue-soft); --grade-ink: var(--blue); }
 [data-color='peach'] { --grade-bg: var(--peach-soft); --grade-ink: var(--peach); }
-.directory a.library-link[aria-current='page'] { background: var(--selected); color: var(--accent); font-weight: 900; }
+.directory a.library-link[aria-current='page'], .directory a.library-link[data-active] { background: var(--selected); color: var(--accent); font-weight: 900; }
 .intro[data-color] { background: var(--grade-bg); }
 .intro[data-color] .eyebrow { color: var(--grade-ink); }
 a.grade-button { text-decoration: none; }
@@ -509,4 +509,86 @@ a.grade-button { text-decoration: none; }
   .subject-row input[type="number"] { width: 88px; }
   .subject-grade { width: 40px; height: 40px; font-size: 18px; }
   .grade-table th, .grade-table td { padding: 10px 12px; }
+}
+
+/* Resources */
+.directory { overflow-x: auto; scrollbar-width: none; }
+.link-section { scroll-margin-top: 96px; }
+.link-section .section-heading { margin-bottom: 8px; }
+.link-section .section-heading > span { background: var(--grade-bg); color: var(--grade-ink); }
+.link-section-copy { margin: 0 0 20px; color: var(--muted); font-size: 15px; line-height: 1.7; }
+.link-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; }
+.link-card { display: grid; align-content: start; gap: 8px; padding: 18px; border: 2px solid var(--line); border-radius: 17px; background: var(--surface); box-shadow: 0 3px 0 var(--shadow); transition: transform .18s, border-color .18s, box-shadow .18s; }
+.link-card:hover { border-color: var(--grade-ink); transform: translateY(-3px); box-shadow: 0 6px 0 var(--shadow); }
+.link-card:active { transform: translateY(3px); box-shadow: none; }
+.link-card:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.link-card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; color: var(--grade-ink); font-size: 12px; font-weight: 800; }
+.link-card-top > [aria-hidden] { font-size: 16px; line-height: 1; transition: transform .18s; }
+.link-card:hover .link-card-top > [aria-hidden] { transform: translate(2px, -2px); }
+.link-card strong { font-size: 16px; font-weight: 900; letter-spacing: -.015em; }
+.link-card-copy { color: var(--muted); font-size: 14px; line-height: 1.6; }
+@media (max-width: 760px) {
+  .link-section { scroll-margin-top: 140px; }
+}
+@media (max-width: 540px) {
+  .link-grid { grid-template-columns: 1fr; }
+}
+
+/* Homepage header: brand, links, then controls. Below 1120px the links get their own row. */
+.home-header { gap: 24px; }
+.home-header nav { gap: 4px; margin-left: auto; }
+.home-header nav > a { padding: 9px 14px; white-space: nowrap; }
+.home-toggles { flex-shrink: 0; }
+.home-toggles .search-field { width: 40px; padding: 9px; }
+.home-toggles .search-field > span, .home-toggles .search-field kbd { display: none; }
+.home-toggles .search-field svg { width: 18px; flex-shrink: 0; }
+@media (max-width: 1120px) {
+  .home-header { --pad: 40px; height: auto; flex-wrap: wrap; row-gap: 0; padding-top: 18px; padding-bottom: 0; }
+  .home-header .brand { padding-bottom: 18px; }
+  .home-toggles { margin-left: auto; padding-bottom: 18px; }
+  .home-header nav { order: 3; width: calc(100% + 2 * var(--pad)); margin: 0 calc(-1 * var(--pad)); padding: 0 var(--pad); gap: 26px; height: 48px; align-items: stretch; border-top: 2px solid var(--line); overflow-x: auto; scrollbar-width: none; }
+  .home-header nav::-webkit-scrollbar { display: none; }
+  .home-header nav > a, .home-header nav > a[aria-current] { display: flex; align-items: center; padding: 0; border-radius: 0; background: none; box-shadow: inset 0 -3px 0 transparent; font-size: 14px; }
+  .home-header nav > a:hover { background: none; color: var(--accent); }
+  .home-header nav > a[aria-current] { color: var(--accent); font-weight: 900; box-shadow: inset 0 -3px 0 var(--accent); }
+}
+@media (max-width: 540px) {
+  .home-header { flex-wrap: wrap; column-gap: 12px; }
+  .home-toggles { gap: 6px; }
+  .home-toggles .icon-button, .home-toggles .search-field { width: 36px; height: 36px; padding: 7px; }
+  .home-toggles .lang-button { width: auto; min-width: 36px; padding: 0 7px; }
+  .home-header { --pad: 22px; padding-top: 16px; }
+  .home-header .brand, .home-toggles { padding-bottom: 16px; }
+  .home-header nav { flex-wrap: nowrap; gap: 20px; }
+}
+@media (max-width: 360px) {
+  .home-header { --pad: 12px; }
+  .home-header .brand-mark { display: none; }
+}
+
+/* Two-row header: when the library tabs don't fit beside the brand and controls,
+   they move to a full-width tab bar under the header, with the current tab underlined. */
+@media (max-width: 1100px) {
+  .topbar { grid-template-columns: 1fr auto; }
+  .directory { position: absolute; top: 76px; right: 0; left: 0; height: 48px; gap: 26px; padding: 0 24px; border-bottom: 2px solid var(--line); background: var(--header); overflow-x: auto; scrollbar-width: none; }
+  .directory::-webkit-scrollbar { display: none; }
+  .library-tabs { gap: 26px; height: 100%; }
+  .directory .library-link, .directory button { display: flex; align-items: center; height: 100%; padding: 0; border-radius: 0; background: none; box-shadow: inset 0 -3px 0 transparent; transition: color .16s, box-shadow .16s; }
+  .directory .library-link:hover, .directory button:hover { background: none; color: var(--accent); }
+  .directory a.library-link[aria-current='page'], .directory a.library-link[data-active], .directory button[aria-current='page'], .directory button.current { background: none; color: var(--accent); font-weight: 900; box-shadow: inset 0 -3px 0 var(--accent); }
+  .directory svg { margin-inline: -14px; }
+  .app-shell { padding-top: 48px; scroll-margin-top: 124px; }
+  .sidebar { top: 124px; height: calc(100vh - 124px); }
+  .scrim { top: 124px; }
+  .topbar + .content { margin-top: 48px; }
+}
+@media (max-width: 760px) {
+  .directory { gap: 22px; padding: 0 18px; }
+  .library-tabs { gap: 22px; }
+  .sidebar { height: auto; }
+  .bacii { padding-top: 28px; }
+}
+@media (max-width: 430px) {
+  .directory { gap: 18px; padding-inline: 14px; }
+  .library-tabs { gap: 18px; }
 }

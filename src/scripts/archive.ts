@@ -1,5 +1,5 @@
 import { documentCount, gradeKm, termKm } from "../i18n";
-import { bilingual, setBilingual } from "./bilingual";
+import { setBilingual } from "./bilingual";
 
 interface ArchiveState {
   grade: string | null;
@@ -8,9 +8,6 @@ interface ArchiveState {
 
 const isJomlery =
   document.querySelector("#top")?.getAttribute("data-library") === "jomlery";
-const searchHint = isJomlery
-  ? { en: "Search all Khmer Answer PDFs.", km: "ស្វែងរកឯកសារ PDF ចម្លើយខ្មែរទាំងអស់។" }
-  : { en: "Search across all grades and terms.", km: "ស្វែងរកគ្រប់ថ្នាក់ និងគ្រប់ត្រីមាស។" };
 const availableGrades = [
   ...document.querySelectorAll<HTMLElement>(".grade-button"),
 ].map((button) => button.dataset.grade);
@@ -39,7 +36,6 @@ function getElement<T extends Element>(selector: string): T {
 const sidebar = getElement<HTMLElement>("#sidebar");
 const scrim = getElement<HTMLElement>("#scrim");
 const menuButton = getElement<HTMLButtonElement>("#menuButton");
-const searchInput = getElement<HTMLInputElement>("#searchInput");
 const pageTitle = getElement<HTMLElement>("#pageTitle");
 const pageDescription = getElement<HTMLElement>("#pageDescription");
 // Both hold bilingual markup, so keep the HTML rather than flattened text.
@@ -247,97 +243,6 @@ termButtons.forEach((button) => {
   });
 });
 
-const searchDialog = getElement<HTMLDialogElement>("#searchDialog");
-const searchResults = getElement<HTMLElement>("#searchResults");
-const searchStatus = getElement<HTMLElement>("#searchStatus");
-
-function updateSearch(): void {
-  const words = searchInput.value
-    .trim()
-    .toLowerCase()
-    .split(/\s+/)
-    .filter(Boolean);
-  searchResults.replaceChildren();
-  const matches = words.length
-    ? resourceRows.filter((row) =>
-        words.every((word) => row.dataset.title?.toLowerCase().includes(word)),
-      )
-    : [];
-  matches.forEach((row) => {
-    const link = document.createElement("a");
-    link.href = (row as HTMLAnchorElement).href;
-    link.target = "_blank";
-    link.rel = "noreferrer";
-    link.className = "search-result";
-    const title = document.createElement("strong");
-    title.textContent = row.querySelector("strong")?.textContent ?? "";
-    title.lang = row.querySelector("strong")?.lang ?? "";
-    const context = document.createElement("small");
-    const rowGrade = row.dataset.grade ?? "";
-    const rowTerm = row.dataset.term ?? "";
-    // Read only the language-neutral text of the row's <small> (type · subject);
-    // the grade is rebuilt here in both languages.
-    const detail = [...(row.querySelector("small")?.childNodes ?? [])]
-      .filter((node) => node.nodeType === Node.TEXT_NODE)
-      .map((node) => node.textContent)
-      .join("")
-      .replace(/\s*·\s*$/, "");
-    const join = (parts: string[]) => parts.filter(Boolean).join(" · ");
-    context.append(
-      bilingual(
-        join([rowGrade, rowTerm, detail]),
-        join([
-          rowGrade && gradeKm(rowGrade),
-          rowTerm && termKm(rowTerm),
-          detail,
-        ]),
-      ),
-    );
-    link.append(title, context);
-    searchResults.append(link);
-  });
-  if (!words.length) setBilingual(searchStatus, searchHint.en, searchHint.km);
-  else if (matches.length) {
-    const count = documentCount(matches.length);
-    setBilingual(searchStatus, `${count.en} found`, `រកឃើញ${count.km}`);
-  } else
-    setBilingual(
-      searchStatus,
-      `No documents found. Try a different title, grade, ${isJomlery ? "or subject." : "term, or subject."}`,
-      `រកមិនឃើញឯកសារទេ។ សូមសាកល្បងចំណងជើង ថ្នាក់ ${isJomlery ? "ឬមុខវិជ្ជាផ្សេង។" : "ត្រីមាស ឬមុខវិជ្ជាផ្សេង។"}`,
-    );
-}
-
-function openSearch(): void {
-  closeMenu();
-  if (!searchDialog.open) searchDialog.showModal();
-  updateSearch();
-  searchInput.focus();
-}
-
-getElement<HTMLButtonElement>("#searchButton").addEventListener(
-  "click",
-  openSearch,
-);
-getElement<HTMLButtonElement>("#closeSearch").addEventListener("click", () =>
-  searchDialog.close(),
-);
-searchDialog.addEventListener("click", (event) => {
-  const bounds = searchDialog.getBoundingClientRect();
-  if (
-    event.target === searchDialog &&
-    (event.clientX < bounds.left ||
-      event.clientX > bounds.right ||
-      event.clientY < bounds.top ||
-      event.clientY > bounds.bottom)
-  )
-    searchDialog.close();
-});
-searchDialog.addEventListener("close", () => {
-  getElement<HTMLButtonElement>("#searchButton").focus();
-});
-searchInput.addEventListener("input", updateSearch);
-
 archiveCrumb.addEventListener("click", () => {
   state.grade = null;
   state.term = null;
@@ -354,15 +259,7 @@ gradeCrumb.addEventListener("click", () => {
 termCrumb.addEventListener("click", scrollToTop);
 
 document.addEventListener("keydown", (event) => {
-  if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
-    event.preventDefault();
-    openSearch();
-  }
-
-  if (event.key === "Escape") {
-    searchInput.blur();
-    closeMenu();
-  }
+  if (event.key === "Escape") closeMenu();
 });
 
 menuButton.addEventListener("click", () => {

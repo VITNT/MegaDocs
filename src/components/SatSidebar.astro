@@ -1,0 +1,28 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import LinkSidebar from './LinkSidebar.astro';
+
+interface Props {
+  sections: CollectionEntry<'sat'>[];
+  current?: string;
+}
+
+const { sections, current } = Astro.props;
+---
+
+<LinkSidebar
+  title={{ en: 'SAT tips', km: 'គន្លឹះ SAT' }}
+  titleHref="/sat/"
+  label="SAT section navigation"
+  items={sections.map((section) => ({
+    href: `/sat/${section.id}/`,
+    label: section.data.title.replace(/^SAT /, ''),
+    icon: section.data.icon,
+    color: section.data.color,
+    current: section.id === current,
+  }))}
+  tip={{
+    title: { en: 'Every question counts.', km: 'គ្រប់សំណួរសំខាន់។' },
+    body: { en: "There's no penalty for guessing, so never leave a question blank.", km: 'គ្មានការដកពិន្ទុសម្រាប់ការទាយទេ ដូច្នេះកុំទុកសំណួរណាមួយចោលឲ្យសោះ។' },
+  }}
+/>
