@@ -5,8 +5,8 @@ import type { SearchEntry } from "./search-types";
 
 const MAX_RESULTS = 60;
 const hint = {
-  en: "Search exam notes, Jomlery answer keys, AP and SAT tips, and resources.",
-  km: "ស្វែងរកកំណត់ចំណាំប្រឡង ចម្លើយ Jomlery គន្លឹះ AP និង SAT និងធនធាន។",
+  en: "Search exam notes, answer keys, AP and SAT tips, and resources.",
+  km: "ស្វែងរកកំណត់ចំណាំប្រឡង ចម្លើយសៀវភៅសិក្សា គន្លឹះ AP និង SAT និងធនធាន។",
 };
 
 const searchButton = document.querySelector<HTMLButtonElement>("#searchButton");

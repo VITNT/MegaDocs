@@ -32,7 +32,7 @@ export const GET: APIRoute = async () => {
   // Site pages
   const pages: [string, string, string, string][] = [
     ['Exam Notes', 'កំណត់ចំណាំប្រឡង', '/exam-notes/', 'grade 9 10 11 12 term google docs revision'],
-    ['Jomlery: Khmer Textbook Answer Keys', 'Jomlery៖ ចម្លើយសៀវភៅសិក្សាខ្មែរ', '/jomlery/', 'answer key pdf textbook'],
+    ['Answer Keys: Khmer Textbooks', 'ចម្លើយសៀវភៅសិក្សាខ្មែរ', '/jomlery/', 'answer key pdf textbook'],
     ['AP Exam Study Guides', 'មគ្គុទ្ទេសក៍ប្រឡង AP', '/ap/', 'advanced placement'],
     ['Digital SAT Tips', 'គន្លឹះ SAT ឌីជីថល', '/sat/', 'reading writing math'],
     ['Study Resources', 'ធនធានសិក្សា', '/resources/', 'links khan academy college board mahadthementor'],
@@ -55,13 +55,13 @@ export const GET: APIRoute = async () => {
     ));
   }
 
-  // Jomlery answer keys
+  // Answer keys
   for (const resource of jomleryResources) {
     entries.push(entry(
       resource.title,
       {
-        en: join(['Jomlery', resource.grade, resource.type, resource.subject]),
-        km: join(['Jomlery', gradeKm(resource.grade), resource.type, resource.subject]),
+        en: join(['Answer Keys', resource.grade, resource.type, resource.subject]),
+        km: join(['ចម្លើយ', gradeKm(resource.grade), resource.type, resource.subject]),
       },
       resource.href,
       { external: true, titleLang: resource.titleLang === 'km' ? 'km' : undefined, keywords: `${resource.description} ${resource.filename ?? ''}` },
