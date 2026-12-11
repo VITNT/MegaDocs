@@ -21,11 +21,22 @@ const shareImage = new URL('/og-image.png', Astro.site).href;
 
 const schema = pathname === '/' ? {
   '@context': 'https://schema.org',
-  '@type': 'WebSite',
-  name: 'MegaDocs',
-  url: canonical,
-  description,
-  inLanguage: ['en', 'km'],
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      name: 'MegaDocs',
+      url: canonical,
+      description,
+      inLanguage: ['en', 'km'],
+      image: shareImage,
+    },
+    {
+      '@type': 'Organization',
+      name: 'MegaDocs',
+      url: canonical,
+      logo: new URL('/icon-192.png', Astro.site).href,
+    },
+  ],
 } : breadcrumbs && {
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
@@ -63,6 +74,8 @@ const schema = pathname === '/' ? {
     <meta name="theme-color" content="#1c1d1f" media="(prefers-color-scheme: dark)" />
     {schema && <script is:inline type="application/ld+json" set:html={JSON.stringify(schema).replaceAll('<', '\\u003c')} />}
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
+    <link rel="icon" type="image/png" href="/icon-192.png" sizes="192x192" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
