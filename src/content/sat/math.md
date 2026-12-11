@@ -106,3 +106,55 @@ The reference sheet gives area and volume formulas, the Pythagorean theorem, and
 - Keep a mistake log, and redo every question you got wrong a week later without looking at the solution.
 
 More practice links are on the [Resources page](/resources/#sat).
+
+## Master Desmos First
+
+* Learn how to use Desmos effectively. It is one of the most powerful tools available during the Digital SAT.
+* Understand how to use its graphing calculator to:
+   * Find intersections between equations.
+   * Solve systems of equations.
+   * Find zeros and roots of functions.
+   * Identify maximum and minimum values.
+   * Graph quadratic and linear equations.
+   * Solve complicated equations without manually calculating everything.
+* Practice using Desmos to save time, especially on questions that would otherwise require lengthy calculations.
+
+Tip: Try playing around with desmos and using different functions and tools as they can always come in handy
+
+## Complete the Khan Academy SAT Math Course
+
+Finish the entire Khan Academy Digital SAT Math course!!!
+
+- It provides a very solid foundation in the mathematical concepts and basic skills tested on the SAT.
+- Make sure you understand the concepts rather than simply memorizing formulas.
+
+Focus on mastering all four SAT Math domains:
+
+1. Algebra
+2. Advanced Math
+3. Problem-Solving and Data Analysis
+4. Geometry and Trigonometry
+
+These skill sets will be available on desmos. You can also use AI to help develop and build your skills on these domains as well. AI such as GEMINI, CHATGPT and CLAUDE are recommended. Make sure to feed it enough information on what you’re trying to improve and learn.
+
+It is also important to build a foundation and not rush things.
+
+## Watch SAT Math YouTube Videos
+
+Watch as many SAT Math tutorials
+
+* Learn how to approach different questions from different tutors and see what fits best for you
+   * Special Note: Pay attention to how they use Desmos on solving different problems
+* Recommended Creators:
+   * James Lu SAT
+   * Scott Robinson
+   * Digital SAT 1600 (Goes over hard problems)
+* KEY TIP: try to solve the problem before the youtuber does it and compare your method and approach. This is a really important part when doing the math section because if you just watch them do it, you won’t be able to exercise what you would ACTUALLY do during the test.
+
+## SPAM the College Board Question Bank
+
+On everything I love please do this. Though, The SAT is considered an “Scholastic Aptitude Test” its more like a pattern recognition and memorization test. I’ve seen multiple questions come up on different exams that are the EXACT replica of the one in the question bank, some of the numbers are changed, while others remain the EXACT same so please please please do them.
+
+Though before doing them please build a strong foundation prior, such as using the methods mentioned above.
+
+TIP: Before taking the SAT please make sure you get a good sleep. Sleep is a very important aspect in determining how well you do on a test.
