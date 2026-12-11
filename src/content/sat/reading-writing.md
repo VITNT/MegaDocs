@@ -118,3 +118,106 @@ An independent clause can stand on its own as a sentence.
 - Read a little every day, such as a news or science article, and summarize each paragraph in one sentence.
 
 More practice links are on the [Resources page](/resources/#sat).
+
+## Punctuation Section
+
+When studying for the Reading and Writing section of the SAT, it is important to note that they test English very unconventionally. ESPECIALLY the grammar section.
+
+### Periods ( . )
+
+A period is used at the end of an independent clause.
+
+* Most people would say a period is used to end a sentence. Although that is true, the SAT tests something called an "independent clause". An independent clause is essentially a complete sentence that has a "subject" and a "main verb". The main verb is the main action the subject is doing.
+* Example: Yuradeth loves rowing boats.
+   * Yuradeth is the subject, as he is the one doing the action.
+   * The action here is "loves". "Rowing" is not the main verb because it works as a noun here (a gerund): it names the activity Yuradeth loves.
+
+### Semicolons ( ; )
+
+Used to connect two closely related independent clauses without a coordinating conjunction.
+
+* It sounds strange, but on the SAT a semicolon is used exactly the same as a period. This means it comes at the end of a complete sentence, or independent clause.
+* Example: Yuradeth loves rowing boats; he practices every weekend.
+   * The semicolon here separates 2 independent clauses, or 2 complete sentences.
+* NOTE:
+   * If a punctuation question offers both a period and a semicolon at the same spot, they usually work the same way, so you can often eliminate both and be left with 2 options.
+   * Both sides of a semicolon MUST be independent clauses. Each side must contain its own subject and main verb and be able to stand alone as a complete sentence.
+* Another use of a semicolon is a complex list. When the items in a list already contain commas, semicolons separate the items.
+* Example: I like visiting Phnom Penh, Cambodia; Beijing, China; and Canberra, Australia.
+   * Each location already contains a comma separating the city and country. Semicolons separate the three locations to avoid confusion.
+
+### Colons ( : )
+
+Used after a complete sentence to introduce a list, explanation, definition, or example.
+
+* On the SAT, the most important thing to remember about colons is that the words BEFORE the colon MUST form an independent clause.
+* A colon tells the reader that something important is coming next: a list, an explanation, a definition, or an example.
+* Example: Yuradeth has three favorite activities: rowing, swimming, and cycling.
+   * Yuradeth is the subject, while "has" is the main verb.
+   * "Yuradeth has three favorite activities" is a complete sentence, so a colon can introduce the list.
+* Another example: Yuradeth had one goal: to become an Olympic rower.
+   * The words before the colon form a complete sentence, while the words after it explain what his goal is.
+* NOTE:
+   * The words BEFORE a colon MUST form an independent clause.
+   * The words AFTER a colon do NOT need to form a complete sentence.
+   * If the words before the colon cannot stand alone, the colon is incorrect.
+
+### Commas ( , )
+
+The most heavily tested mark. Used with coordinating conjunctions (FANBOYS) to join complete sentences, after introductory clauses and phrases, to set off nonessential information, and to separate items in a list.
+
+* **Rule 1: Connecting two independent clauses**
+   * A comma can connect two independent clauses ONLY when it is followed by a coordinating conjunction (FANBOYS): For, And, Nor, But, Or, Yet, So.
+   * Example: Yuradeth loves rowing boats, but he dislikes swimming.
+   * "Yuradeth loves rowing boats" and "he dislikes swimming" are both independent clauses. The comma + "but" correctly connects them.
+* **Rule 2: Introductory phrases and clauses**
+   * A comma generally comes after an introductory phrase or dependent clause.
+   * Example: After finishing his homework, Yuradeth went rowing.
+   * Another example: Although Yuradeth was tired, he continued rowing. "Although Yuradeth was tired" is a dependent clause because it cannot stand alone as a complete sentence.
+* **Rule 3: Nonessential information**
+   * Commas set off extra information that is NOT necessary to understand the main meaning of the sentence.
+   * Example: Yuradeth, who enjoys rowing boats, practices every weekend.
+   * If we remove "who enjoys rowing boats", the sentence still works: "Yuradeth practices every weekend."
+* **Rule 4: Separating items in a list**
+   * Commas separate three or more items in a series.
+   * Example: Yuradeth enjoys rowing, swimming, cycling, and running.
+* NOTE:
+   * A comma ALONE cannot connect two independent clauses. Doing so creates a comma splice.
+   * Incorrect: Yuradeth loves rowing boats, he practices every weekend.
+   * Correct: Yuradeth loves rowing boats, and he practices every weekend.
+   * Always identify the job of the comma before choosing an answer.
+
+### Em Dashes ( — )
+
+Tested in two ways: a single dash acts like a colon, and a pair of dashes acts like a pair of commas or parentheses.
+
+* **Rule 1: A single em dash**
+   * A single em dash can work like a colon. It comes after a complete sentence to introduce an explanation, example, list, or clarification.
+   * Example: Yuradeth had one main goal — to become an Olympic rower.
+   * "Yuradeth had one main goal" is an independent clause, and the words after the dash explain what the goal is.
+* **Rule 2: A pair of em dashes**
+   * A pair of em dashes surrounds nonessential information in the middle of a sentence, like a pair of commas or parentheses.
+   * Example: Yuradeth — who has practiced rowing for years — hopes to compete internationally.
+   * Remove the part between the dashes and the sentence still works: "Yuradeth hopes to compete internationally."
+* NOTE:
+   * With a pair of em dashes, the first dash opens the extra information and the second dash closes it. Don't mix a dash on one side with a comma on the other.
+   * The information between a pair of em dashes should be removable without breaking the sentence.
+
+### Apostrophes ( ’ )
+
+Tested to check singular vs. plural possession (student's vs. students') and contractions vs. possessive pronouns (it's vs. its, they're vs. their).
+
+* **Rule 1: Singular possession.** Add 's to a singular noun to show something belongs to one person or thing.
+   * Example: Yuradeth's boat is blue.
+* **Rule 2: Plural possession.** When a plural noun already ends in s, add only an apostrophe after the s.
+   * Example: The students' boats are ready.
+   * Irregular plurals that do not end in s still take 's. Example: The children's boats are ready.
+* **Rule 3: Contractions.** An apostrophe combines two words by replacing the missing letters.
+   * Example: It's difficult to row against the current. (It's = it is)
+   * Others: they're = they are, you're = you are, don't = do not, can't = cannot.
+* **Rule 4: Possessive pronouns.** Possessive pronouns NEVER use apostrophes.
+   * Example: The boat lost its paddle.
+   * Compare: it's = it is, its = belonging to it; they're = they are, their = belonging to them; you're = you are, your = belonging to you.
+* NOTE:
+   * Whenever you see an apostrophe, ask yourself whether the word shows possession or is a contraction.
+   * Don't confuse plural nouns with plural possession. "Students" means more than one student, while "students'" means something belongs to more than one student.
