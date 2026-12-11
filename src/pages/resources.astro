@@ -20,10 +20,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       titleHref="/resources/"
       label="Resource categories"
       items={resourceGroups.map((group) => ({ href: `#${group.id}`, label: group.title.en, icon: group.icon, color: group.color }))}
-      tip={{
-        title: { en: 'Practise, then check.', km: 'ហាត់ រួចពិនិត្យ។' },
-        body: { en: 'Watch one lesson, try the practice questions, and review every mistake.', km: 'មើលមេរៀនមួយ សាកធ្វើលំហាត់ ហើយពិនិត្យរាល់កំហុស។' },
-      }}
     />
 
     <main class="content" id="main">

@@ -10,10 +10,9 @@ interface Props {
   titleHref: string;
   label: string;
   items: { href: string; label: string; icon: string; color: string; current?: boolean }[];
-  tip: { title: Bilingual; body: Bilingual };
 }
 
-const { title, titleHref, label, items, tip } = Astro.props;
+const { title, titleHref, label, items } = Astro.props;
 ---
 
 <aside class="sidebar" id="sidebar">
@@ -33,7 +32,6 @@ const { title, titleHref, label, items, tip } = Astro.props;
         </section>
       ))}
     </nav>
-    <div class="sidebar-tip"><span aria-hidden="true">✦</span><strong><T en={tip.title.en} km={tip.title.km} /></strong><p><T en={tip.body.en} km={tip.body.km} /></p></div>
   </div>
 </aside>
 <div class="scrim" id="scrim" hidden></div>

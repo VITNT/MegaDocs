@@ -210,10 +210,6 @@ h1 { margin: 0; font-size: clamp(2.1rem, 4.5vw, 3.45rem); font-weight: 900; line
 .grade-button[aria-expanded='true'] + .term-list .term-button:hover { transform: translateX(4px); transition-delay: 0s; }
 .grade-button[aria-expanded='true'] + .term-list .term-button:active { transform: translateX(2px) scale(.97); transition-delay: 0s; }
 .term-button.active { background: var(--grade-bg); color: var(--grade-ink); font-weight: 900; }
-.sidebar-tip { margin: 30px 5px 0; padding: 20px; border: 2px dashed var(--line); border-radius: 18px; background: var(--surface); }
-.sidebar-tip > span { display: block; color: var(--peach); font-size: 28px; line-height: 1; margin-bottom: 12px; }
-.sidebar-tip strong { font-size: 15px; font-weight: 900; }
-.sidebar-tip p { color: var(--muted); font-size: 13px; line-height: 1.7; margin: 7px 0 0; }
 
 /* Resources */
 .content { min-width: 0; }
