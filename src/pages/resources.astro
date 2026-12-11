@@ -5,12 +5,15 @@ import T from '../components/T.astro';
 import { resourceGroups } from '../data/resources';
 import { khmerDigits } from '../i18n';
 import BaseLayout from '../layouts/BaseLayout.astro';
+
+const breadcrumbs = [{ name: 'Study Resources', path: '/resources/' }];
 ---
 
 <BaseLayout
   title="Free AP and SAT Study Resources | MegaDocs"
   titleKm="ធនធានសិក្សា AP និង SAT ឥតគិតថ្លៃ | MegaDocs"
   description="Free study resources for AP exams and the SAT: MahadtheMentor guides, Khan Academy courses, College Board practice, and free textbooks."
+  breadcrumbs={breadcrumbs}
 >
   <Header library="resources" />
 

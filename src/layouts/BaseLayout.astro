@@ -8,18 +8,23 @@ interface Props {
   titleKm?: string;
   description: string;
   breadcrumbs?: { name: string; path: string }[];
+  /** Keep the page out of search results, as for the 404 page. */
+  noindex?: boolean;
 }
 
-const { title, titleKm, description, breadcrumbs } = Astro.props;
+const { title, titleKm, description, breadcrumbs, noindex = false } = Astro.props;
 const pathname = Astro.url.pathname.replace(/\/?$/, '/');
 const canonical = new URL(pathname, Astro.site).href;
 const sitemap = new URL('/sitemap-index.xml', Astro.site).href;
+const shareImage = new URL('/og-image.png', Astro.site).href;
 
 const schema = pathname === '/' ? {
   '@context': 'https://schema.org',
   '@type': 'WebSite',
   name: 'MegaDocs',
   url: canonical,
+  description,
+  inLanguage: ['en', 'km'],
 } : breadcrumbs && {
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
@@ -39,10 +44,26 @@ const schema = pathname === '/' ? {
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
     <link rel="sitemap" type="application/xml" href={sitemap} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="MegaDocs" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    {!noindex && <meta property="og:url" content={canonical} />}
+    <meta property="og:image" content={shareImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="MegaDocs: exam notes, Khmer answer keys, AP and SAT study guides" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="km_KH" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#fcfbf7" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#1c1d1f" media="(prefers-color-scheme: dark)" />
     {schema && <script is:inline type="application/ld+json" set:html={JSON.stringify(schema).replaceAll('<', '\\u003c')} />}
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;500;600;700&family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />

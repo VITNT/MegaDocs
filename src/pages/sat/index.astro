@@ -6,12 +6,14 @@ import T from '../../components/T.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 
 const sections = (await getCollection('sat')).sort((a, b) => a.data.order - b.data.order);
+const breadcrumbs = [{ name: 'Digital SAT Tips', path: '/sat/' }];
 ---
 
 <BaseLayout
   title="Digital SAT Tips for Reading and Writing and Math | MegaDocs"
   titleKm="គន្លឹះ SAT ឌីជីថល សម្រាប់ការអាន និងការសរសេរ និងគណិតវិទ្យា | MegaDocs"
   description="Digital SAT tips: the format of each section, grammar rules, evidence questions, Desmos shortcuts, and the math formulas to know."
+  breadcrumbs={breadcrumbs}
 >
   <Header library="sat" />
 

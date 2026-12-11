@@ -6,12 +6,14 @@ import T from '../../components/T.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 
 const subjects = (await getCollection('ap')).sort((a, b) => a.data.order - b.data.order);
+const breadcrumbs = [{ name: 'AP Exam Study Guides', path: '/ap/' }];
 ---
 
 <BaseLayout
   title="AP Exam Study Guides and Free-Response Tips | MegaDocs"
   titleKm="មគ្គុទ្ទេសក៍ប្រឡង AP | MegaDocs"
   description="Prepare for AP English Language, Calculus AB and BC, Environmental Science, Computer Science A and Principles, Physics 1, and Microeconomics."
+  breadcrumbs={breadcrumbs}
 >
   <Header library="ap" />
 

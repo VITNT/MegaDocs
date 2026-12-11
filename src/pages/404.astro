@@ -1,0 +1,48 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Brand from '../components/Brand.astro';
+import ThemeToggle from '../components/ThemeToggle.astro';
+import SoundToggle from '../components/SoundToggle.astro';
+import LanguageToggle from '../components/LanguageToggle.astro';
+import Search from '../components/Search.astro';
+import T from '../components/T.astro';
+---
+
+<BaseLayout
+  title="Page Not Found | MegaDocs"
+  titleKm="រកមិនឃើញទំព័រ | MegaDocs"
+  description="This page does not exist. Browse exam notes, Khmer answer keys, AP study guides, and SAT tips on MegaDocs."
+  noindex
+>
+  <header class="home-header">
+    <Brand />
+    <nav aria-label="Main navigation">
+      <a href="/"><T en="Home" km="ទំព័រដើម" /></a>
+      <a href="/exam-notes/"><T en="Exam Notes" km="កំណត់ចំណាំប្រឡង" /></a>
+      <a href="/jomlery/">Answer Keys</a>
+      <a href="/ap/">APs</a>
+      <a href="/sat/">SAT</a>
+      <a href="/bacii/"><T en="BacII" km="បាក់ឌុប" /></a>
+      <a href="/resources/"><T en="Resources" km="ធនធាន" /></a>
+    </nav>
+    <span class="home-toggles">
+      <Search />
+      <LanguageToggle />
+      <ThemeToggle />
+      <SoundToggle />
+    </span>
+  </header>
+
+  <main class="landing" id="main">
+    <section class="hero" aria-labelledby="notFoundTitle">
+      <div class="hero-text">
+        <h1 id="notFoundTitle"><T en="Page not found" km="រកមិនឃើញទំព័រ" /></h1>
+        <p class="hero-copy"><T
+          en="This page may have moved. Search above, or start from the home page."
+          km="ទំព័រនេះប្រហែលជាបានផ្លាស់ទី។ ស្វែងរកខាងលើ ឬចាប់ផ្តើមពីទំព័រដើម។"
+        /></p>
+        <a class="primary-link" href="/"><T en="Go to the home page" km="ទៅទំព័រដើម" /> <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+  </main>
+</BaseLayout>

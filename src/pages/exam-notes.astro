@@ -5,12 +5,15 @@ import Sidebar from '../components/Sidebar.astro';
 import T from '../components/T.astro';
 import { resources } from '../data/archive';
 import BaseLayout from '../layouts/BaseLayout.astro';
+
+const breadcrumbs = [{ name: 'Grade 9–12 Exam Notes', path: '/exam-notes/' }];
 ---
 
 <BaseLayout
   title="Grade 9–12 Exam Notes and Revision | MegaDocs"
   titleKm="កំណត់ចំណាំប្រឡងថ្នាក់ទី ៩–១២ | MegaDocs"
   description="Find Grade 9 diploma prep, Grade 10 term notes, Grade 11 science revision, and Grade 12 Term 1 exam notes in Google Docs."
+  breadcrumbs={breadcrumbs}
 >
   <Header />
 

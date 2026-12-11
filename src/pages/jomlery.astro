@@ -9,12 +9,15 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 const counts = Object.fromEntries(jomleryGrades.map((grade) => [
   grade, jomleryResources.filter((resource) => resource.grade === grade).length,
 ]));
+
+const breadcrumbs = [{ name: 'Khmer Textbook Answer Keys', path: '/jomlery/' }];
 ---
 
 <BaseLayout
   title="Answer Keys: Khmer Textbooks for Grades 7–11 | MegaDocs"
   titleKm="ចម្លើយសៀវភៅសិក្សាខ្មែរ ថ្នាក់ទី ៧–១១ | MegaDocs"
   description="Find Khmer textbook answer key PDFs for Grades 7–11. Browse answer keys by grade and subject, including mathematics, physics, chemistry, and Khmer."
+  breadcrumbs={breadcrumbs}
 >
   <Header library="jomlery" />
 
