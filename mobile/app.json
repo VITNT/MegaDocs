@@ -1,0 +1,19 @@
+{
+  "expo": {
+    "name": "MegaDocs",
+    "slug": "megadocs",
+    "version": "1.0.0",
+    "platforms": ["android"],
+    "userInterfaceStyle": "automatic",
+    "icon": "./assets/icon.png",
+    "android": {
+      "package": "com.visott.megadocs",
+      "versionCode": 1,
+      "adaptiveIcon": { "foregroundImage": "./assets/foreground.png", "backgroundColor": "#c1ed75" },
+      "blockedPermissions": ["android.permission.SYSTEM_ALERT_WINDOW", "android.permission.READ_EXTERNAL_STORAGE", "android.permission.WRITE_EXTERNAL_STORAGE", "android.permission.RECORD_AUDIO"]
+    },
+    "plugins": [
+      ["expo-build-properties", { "android": { "enableMinifyInReleaseBuilds": true, "enableShrinkResourcesInReleaseBuilds": true, "useLegacyPackaging": true } }]
+    ]
+  }
+}

@@ -1,0 +1,5 @@
+/android/
+/.expo/
+/build/
+/modules/*/android/build/
+/modules/*/android/.cxx/

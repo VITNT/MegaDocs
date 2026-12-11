@@ -1,0 +1,25 @@
+{
+  "name": "megadocs-android",
+  "version": "1.0.0",
+  "private": true,
+  "main": "index.ts",
+  "scripts": {
+    "start": "expo start",
+    "android": "expo run:android",
+    "typecheck": "tsc --noEmit",
+    "apk:android": "expo prebuild --platform android && cd android && ./gradlew :app:assembleRelease -PreactNativeArchitectures=arm64-v8a",
+    "bundle:android": "expo prebuild --platform android && cd android && ./gradlew :app:bundleRelease"
+  },
+  "dependencies": {
+    "expo": "56.0.12",
+    "expo-build-properties": "~56.0.0",
+    "expo-system-ui": "56.0.5",
+    "react": "19.2.3",
+    "react-native": "0.85.3",
+    "react-native-safe-area-context": "~5.7.0"
+  },
+  "devDependencies": {
+    "@types/react": "~19.2.0",
+    "typescript": "~6.0.0"
+  }
+}
