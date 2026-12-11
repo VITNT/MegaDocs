@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import CloudflareAnalytics from '../components/CloudflareAnalytics.astro';
 import GoogleAnalytics from '../components/GoogleAnalytics.astro';
 
 interface Props {
@@ -88,5 +89,6 @@ const schema = pathname === '/' ? {
     <a class="skip-link" href="#main">Skip to content</a>
     <slot />
     <script src="../scripts/button-sounds.ts"></script>
+    <CloudflareAnalytics />
   </body>
 </html>

@@ -1,0 +1,13 @@
+---
+// Only load in production builds, so local dev visits are not counted.
+const enabled = import.meta.env.PROD;
+---
+
+{enabled && (
+  <script
+    is:inline
+    type="module"
+    src="https://static.cloudflareinsights.com/beacon.min.js"
+    data-cf-beacon='{"token": "d5573ecede2e48c59cde4e31f2bc4853"}'
+  ></script>
+)}
