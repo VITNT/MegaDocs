@@ -7,11 +7,13 @@ import { khmerDigits } from '../i18n';
 
 const breadcrumbs = [{ name: 'BacII Score Estimator', path: '/bacii/' }];
 const passBands = gradeBands.filter((band) => band.grade !== 'F');
+const descriptionKm = 'ជ្រើសថ្នាក់របស់អ្នក បញ្ចូលពិន្ទុដែលរំពឹងទុកសម្រាប់មុខវិជ្ជានីមួយៗ ហើយមើលពិន្ទុសរុប និងនិទ្ទេសប៉ាន់ស្មានភ្លាមៗ។';
 ---
 
 <BaseLayout
   title="BacII Score and Grade Estimator for Science and Social Science | MegaDocs"
   titleKm="គណនាពិន្ទុ និងនិទ្ទេសបាក់ឌុប | MegaDocs"
+  descriptionKm={descriptionKm}
   description="Estimate your Cambodian BacII (Grade 12 national exam) total and grade for the science or social science track, including the foreign-language bonus."
   breadcrumbs={breadcrumbs}
 >
@@ -23,7 +25,7 @@ const passBands = gradeBands.filter((band) => band.grade !== 'F');
         <h1 id="pageTitle"><T en="BacII Score Estimator" km="គណនាពិន្ទុបាក់ឌុប" /></h1>
         <p><T
           en="Pick your track, enter the score you expect in each subject, and see your total and estimated grade as you type."
-          km="ជ្រើសថ្នាក់របស់អ្នក បញ្ចូលពិន្ទុដែលរំពឹងទុកសម្រាប់មុខវិជ្ជានីមួយៗ ហើយមើលពិន្ទុសរុប និងនិទ្ទេសប៉ាន់ស្មានភ្លាមៗ។"
+          km={descriptionKm}
         /></p>
       </section>
 

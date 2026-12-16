@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import { pageLinks } from '../i18n';
 import CloudflareAnalytics from '../components/CloudflareAnalytics.astro';
 import GoogleAnalytics from '../components/GoogleAnalytics.astro';
 
@@ -8,18 +9,25 @@ interface Props {
   /** Khmer browser-tab title, used when the reader picks Khmer. */
   titleKm?: string;
   description: string;
+  descriptionKm?: string;
   breadcrumbs?: { name: string; path: string }[];
   /** Keep the page out of search results, as for the 404 page. */
   noindex?: boolean;
 }
 
-const { title, titleKm, description, breadcrumbs, noindex = false } = Astro.props;
-const pathname = Astro.url.pathname.replace(/\/?$/, '/');
+const { title, titleKm, description: descriptionEn, descriptionKm, breadcrumbs, noindex = false } = Astro.props;
+const { lang, en, km, link } = pageLinks(Astro.url.pathname);
+const isKm = lang === 'km';
+const description = isKm && descriptionKm ? descriptionKm : descriptionEn;
+const pageTitle = isKm && titleKm ? titleKm : title;
+// The guide bodies are only available in English.
+const englishOnly = /^\/(ap|sat)\/[^/]+\//.test(en);
+const pathname = isKm && !englishOnly ? km : en;
 const canonical = new URL(pathname, Astro.site).href;
 const sitemap = new URL('/sitemap-index.xml', Astro.site).href;
 const shareImage = new URL('/og-image.png', Astro.site).href;
 
-const schema = pathname === '/' ? {
+const schema = en === '/' ? {
   '@context': 'https://schema.org',
   '@graph': [
     {
@@ -44,31 +52,37 @@ const schema = pathname === '/' ? {
     '@type': 'ListItem',
     position: index + 1,
     name,
-    item: new URL(path, Astro.site).href,
+    item: new URL(englishOnly ? path : link(path), Astro.site).href,
   })),
 };
 ---
 
 <!doctype html>
-<html lang="en" data-theme="light" data-title-en={title} data-title-km={titleKm}>
+<html lang={lang} data-lang={lang} data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>{title}</title>
+    <title>{pageTitle}</title>
     <meta name="description" content={description} />
     {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    {!noindex && !englishOnly && (
+      <>
+        <link rel="alternate" hreflang="en" href={new URL(en, Astro.site)} />
+        <link rel="alternate" hreflang="km" href={new URL(km, Astro.site)} />
+      </>
+    )}
     <link rel="sitemap" type="application/xml" href={sitemap} />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="MegaDocs" />
-    <meta property="og:title" content={title} />
+    <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
     {!noindex && <meta property="og:url" content={canonical} />}
     <meta property="og:image" content={shareImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="MegaDocs: exam notes, Khmer answer keys, AP and SAT study guides" />
-    <meta property="og:locale" content="en_US" />
-    <meta property="og:locale:alternate" content="km_KH" />
+    <meta property="og:locale" content={isKm ? 'km_KH' : 'en_US'} />
+    <meta property="og:locale:alternate" content={isKm ? 'en_US' : 'km_KH'} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#fcfbf7" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#1c1d1f" media="(prefers-color-scheme: dark)" />
@@ -85,15 +99,6 @@ const schema = pathname === '/' ? {
       try {
         const theme = localStorage.getItem('megadocs-theme');
         if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
-      } catch {}
-      try {
-        // Keep in sync with langStorageKey in src/i18n.ts. Runs before paint to avoid a flash of English.
-        if (localStorage.getItem('megadocs-lang') === 'km') {
-          const root = document.documentElement;
-          root.dataset.lang = 'km';
-          root.lang = 'km';
-          if (root.dataset.titleKm) document.title = root.dataset.titleKm;
-        }
       } catch {}
     </script>
     <GoogleAnalytics />

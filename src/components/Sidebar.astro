@@ -1,61 +1,69 @@
 ---
-import { grades as archiveGrades, terms as archiveTerms } from '../data/archive';
-import { gradeKm, termKm } from '../i18n';
+import { grades, terms } from '../data/archive';
+import { gradePages } from '../data/grade-pages';
+import { jomleryGrades, jomleryResources } from '../data/jomlery';
+import { pageLinks, gradeKm, termKm } from '../i18n';
 import T from './T.astro';
 
 interface Props {
-  grades?: readonly string[];
   library?: 'archive' | 'jomlery';
-  counts?: Record<string, number>;
+  current?: string;
 }
 
-const { grades = archiveGrades, library = 'archive', counts = {} } = Astro.props;
-const isJomlery = library === 'jomlery';
-const terms = isJomlery ? [] : archiveTerms;
-
+const { library = 'archive', current } = Astro.props;
+const answers = library === 'jomlery';
+const section = answers ? 'jomlery' : 'exam-notes';
+const { lang, link } = pageLinks(Astro.url.pathname);
 ---
 
 <aside class="sidebar" id="sidebar">
   <div class="side-scroll">
-    <a class="side-title" href={isJomlery ? '/jomlery/' : '/exam-notes/'}>{isJomlery ? <T en="Khmer Answer library" km="បណ្ណាល័យចម្លើយខ្មែរ" /> : <T en="Your learning library" km="បណ្ណាល័យសិក្សារបស់អ្នក" />} <span aria-hidden="true">↗</span></a>
+    <a class="side-title" href={link(`/${section}/`)}>{answers ? <T en="Khmer Answer library" km="បណ្ណាល័យចម្លើយខ្មែរ" /> : <T en="Your learning library" km="បណ្ណាល័យសិក្សារបស់អ្នក" />} <span aria-hidden="true">↗</span></a>
 
-    <nav aria-label="Grade navigation">
-      {
-        grades.map((grade) => {
-          return (
-            <section class="grade-group">
-              <button
-                class="grade-button"
-                id={`grade-${grade.replace('Grade ', '')}`}
-                data-grade={grade}
-                aria-expanded={isJomlery ? undefined : 'false'}
-                aria-pressed={isJomlery ? 'false' : undefined}
-                aria-controls={isJomlery ? undefined : `terms-${grade.replace('Grade ', '')}`}
+    <nav aria-label={lang === 'km' ? 'ជ្រើសថ្នាក់' : 'Grade navigation'}>
+      {(answers ? jomleryGrades : grades).map(grade => {
+        const page = gradePages.find(item => item.library === section && item.grade === grade);
+        const active = grade === current;
+        const number = grade.replace('Grade ', '');
+        const count = answers && jomleryResources.filter(row => row.grade === grade).length;
+        return (
+          <section class="grade-group">
+            <div class:list={['grade-button', { active }]} data-grade={grade}>
+              <a
+                class="grade-button-label"
+                id={`grade-${number}`}
+                href={page && link(page.path)}
+                aria-current={active ? 'page' : undefined}
+                aria-disabled={!page || undefined}
               >
-                <span class="grade-button-label"><span class="grade-number" aria-hidden="true">{grade.replace('Grade ', '')}</span><span><T en={grade} km={gradeKm(grade)} /></span></span>
-                {isJomlery ? <span class="grade-document-count">{counts[grade] || <T en="Soon" km="ឆាប់ៗ" />}</span> : <svg viewBox="0 0 20 20" aria-hidden="true">
+                <span class="grade-number" aria-hidden="true">{number}</span>
+                <span><T en={grade} km={gradeKm(grade)} /></span>
+                {answers && <span class="grade-document-count">{count || <T en="Soon" km="ឆាប់ៗ" />}</span>}
+              </a>
+              {!answers && <button
+                type="button"
+                class="term-toggle"
+                aria-label={lang === 'km' ? `ត្រីមាសសម្រាប់${gradeKm(grade)}` : `Terms for ${grade}`}
+                aria-expanded={active ? 'true' : 'false'}
+                aria-controls={`terms-${number}`}
+              >
+                <svg viewBox="0 0 20 20" aria-hidden="true">
                   <path d="m5 7 5 5 5-5"></path>
-                </svg>}
-              </button>
-
-              {!isJomlery && <div class="term-list" id={`terms-${grade.replace('Grade ', '')}`} inert>
-                <div class="term-list-inner">
+                </svg>
+              </button>}
+            </div>
+            {!answers && <div class="term-list" id={`terms-${number}`} inert={!active}>
+              <div class="term-list-inner">
                 {terms.map((term, index) => (
-                  <button
-                    class="term-button"
-                    data-grade={grade}
-                    data-term={term}
-                    style={`--term-order: ${index}`}
-                  >
+                  <button class="term-button" data-grade={grade} data-term={term} style={`--term-order: ${index}`}>
                     <T en={term} km={termKm(term)} />
                   </button>
                 ))}
-                </div>
-              </div>}
-            </section>
-          );
-        })
-      }
+              </div>
+            </div>}
+          </section>
+        );
+      })}
     </nav>
   </div>
 </aside>

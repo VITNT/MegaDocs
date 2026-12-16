@@ -2,6 +2,7 @@
 import type { APIRoute } from 'astro';
 import { getCollection, render } from 'astro:content';
 import { resources as archiveResources } from '../data/archive';
+import { gradePages } from '../data/grade-pages';
 import { jomleryResources } from '../data/jomlery';
 import { resourceGroups } from '../data/resources';
 import { gradeKm, termKm } from '../i18n';
@@ -40,6 +41,10 @@ export const GET: APIRoute = async () => {
   ];
   for (const [en, km, href, keywords] of pages) {
     entries.push(entry(en, { en: `Page · ${en}`, km: `ទំព័រ · ${km}` }, href, { keywords }));
+  }
+
+  for (const { title, path } of gradePages) {
+    entries.push(entry(title.en, { en: 'Grade overview', km: title.km }, path));
   }
 
   // Exam notes

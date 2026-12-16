@@ -1,4 +1,5 @@
 ---
+import { pageLinks } from '../../i18n';
 import { getCollection } from 'astro:content';
 import ApSidebar from '../../components/ApSidebar.astro';
 import Header from '../../components/Header.astro';
@@ -7,11 +8,14 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 
 const subjects = (await getCollection('ap')).sort((a, b) => a.data.order - b.data.order);
 const breadcrumbs = [{ name: 'AP Exam Study Guides', path: '/ap/' }];
+const { link } = pageLinks(Astro.url.pathname);
+const descriptionKm = 'ជ្រើសរើសមុខវិជ្ជា AP របស់អ្នក ដើម្បីពិនិត្យទម្រង់ប្រឡង គោលគំនិតសំខាន់ៗ និងយុទ្ធសាស្ត្រសម្រាប់សំណួរពហុជ្រើសរើស និងសំណួរសរសេរចម្លើយ។';
 ---
 
 <BaseLayout
   title="AP Exam Study Guides and Free-Response Tips | MegaDocs"
   titleKm="មគ្គុទ្ទេសក៍ប្រឡង AP | MegaDocs"
+  descriptionKm={descriptionKm}
   description="Prepare for AP English Language, Calculus AB and BC, Environmental Science, Computer Science A and Principles, Physics 1, and Microeconomics."
   breadcrumbs={breadcrumbs}
 >
@@ -27,14 +31,14 @@ const breadcrumbs = [{ name: 'AP Exam Study Guides', path: '/ap/' }];
           <h1 id="pageTitle"><T en="AP Exam Study Guides" km="មគ្គុទ្ទេសក៍ប្រឡង AP" /></h1>
           <p><T
             en="Choose your AP subject to review the exam format, key concepts, and strategies for multiple-choice and free-response questions."
-            km="ជ្រើសរើសមុខវិជ្ជា AP របស់អ្នក ដើម្បីពិនិត្យទម្រង់ប្រឡង គោលគំនិតសំខាន់ៗ និងយុទ្ធសាស្ត្រសម្រាប់សំណួរពហុជ្រើសរើស និងសំណួរសរសេរចម្លើយ។"
+            km={descriptionKm}
           /></p>
           <p class="lang-note" data-t="km" lang="km">ខ្លឹមសារមគ្គុទ្ទេសក៍ AP មានតែជាភាសាអង់គ្លេសប៉ុណ្ណោះ។</p>
         </section>
 
         <div class="ap-grid">
           {subjects.map((subject) => (
-            <a class="grade-card ap-card" data-color={subject.data.color} href={`/ap/${subject.id}/`}>
+            <a class="grade-card ap-card" data-color={subject.data.color} href={link(`/ap/${subject.id}/`)}>
               <span class="grade-card-top">{subject.data.short}<span aria-hidden="true">↗</span></span>
               <span class="grade-icon" aria-hidden="true">{subject.data.icon}</span>
               <h3>{subject.data.title}</h3>

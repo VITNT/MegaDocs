@@ -117,7 +117,7 @@ An independent clause can stand on its own as a sentence.
 - Keep a mistake log. For each wrong answer, write the question type, why the right answer is right, and why you chose the wrong one.
 - Read a little every day, such as a news or science article, and summarize each paragraph in one sentence.
 
-More practice links are on the [Resources page](/resources/#sat).
+More practice links are on the [Resources page](../../resources/#sat).
 
 ## Punctuation Section
 

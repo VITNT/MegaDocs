@@ -84,7 +84,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outlin
 .sun-icon, [data-theme='dark'] .moon-icon { display: none; }
 [data-theme='dark'] .sun-icon { display: block; }
 
-/* Language switching: every translated string is rendered in both languages. */
+/* Language-specific notes and dynamically inserted text. */
 html:not([data-lang='km']) [data-t='km'], html[data-lang='km'] [data-t='en'] { display: none !important; }
 :lang(km) { letter-spacing: normal; text-transform: none; }
 html[data-lang='km'] :is(h1, h2, h3) { line-height: 1.45; letter-spacing: 0; }
@@ -172,7 +172,7 @@ h1 { margin: 0; font-size: clamp(2.1rem, 4.5vw, 3.45rem); font-weight: 900; line
 .directory .library-link { padding: 7px 6px; border-radius: 8px; font-weight: 700; }
 .directory .library-link:hover { background: var(--selected); color: var(--accent); }
 .directory button[aria-current='page'] { background: var(--selected); color: var(--accent); font-weight: 900; }
-.grade-document-count { font-size: 11px; font-weight: 800; }
+.grade-document-count { margin-left: auto; font-size: 11px; font-weight: 800; }
 .grade-group:has([data-grade='Grade 8']) { --grade-bg: var(--green-soft); --grade-ink: var(--green); }
 .grade-group:has([data-grade='Grade 7']) { --grade-bg: var(--purple-soft); --grade-ink: var(--purple); }
 .top-actions { display: flex; align-items: center; gap: 10px; padding-right: 24px; }
@@ -190,11 +190,14 @@ h1 { margin: 0; font-size: clamp(2.1rem, 4.5vw, 3.45rem); font-weight: 900; line
 .grade-group { margin: 0 0 13px; }
 .grade-button, .term-button { width: 100%; border: 0; background: transparent; color: var(--muted); text-align: left; }
 .grade-button { min-height: 51px; display: flex; align-items: center; justify-content: space-between; padding: 6px 11px; border: 2px solid transparent; border-radius: 14px; font-size: 15px; font-weight: 900; transition: background .18s, border-color .18s, transform .16s, box-shadow .18s; }
+.grade-group div.grade-button { padding: 0; }
+.grade-group div.grade-button .grade-button-label { flex: 1; min-height: 47px; padding: 6px 11px; }
+.term-toggle { display: grid; place-items: center; width: 42px; min-height: 44px; background: transparent; border: 0; color: inherit; }
 .grade-button-label { display: flex; align-items: center; gap: 11px; }
 .grade-number { display: grid; place-items: center; width: 31px; height: 31px; border-radius: 10px; background: var(--grade-bg); color: var(--grade-ink); font-size: 14px; transition: transform .3s cubic-bezier(.2, .8, .2, 1.3); }
 .grade-button svg { width: 16px; transition: transform .32s cubic-bezier(.2, .8, .2, 1.3); }
-.grade-button[aria-expanded='false'] svg { transform: rotate(-90deg); }
-.grade-button.active, .grade-button[aria-expanded='true'], .grade-button:hover { background: var(--grade-bg); color: var(--grade-ink); }
+.term-toggle[aria-expanded='false'] svg { transform: rotate(-90deg); }
+.grade-button.active, .grade-button:has(.term-toggle[aria-expanded='true']), .grade-button:hover { background: var(--grade-bg); color: var(--grade-ink); }
 .grade-button:hover { transform: translateY(-2px); box-shadow: 0 3px 0 var(--shadow); }
 .grade-button:hover .grade-number { transform: rotate(-8deg) scale(1.08); }
 .grade-button:active { transform: translateY(1px) scale(.98); box-shadow: none; }
@@ -202,13 +205,13 @@ h1 { margin: 0; font-size: clamp(2.1rem, 4.5vw, 3.45rem); font-weight: 900; line
 .term-list { position: relative; display: grid; grid-template-rows: 0fr; margin-left: 28px; padding-left: 15px; visibility: hidden; transition: grid-template-rows .34s cubic-bezier(.22, 1, .36, 1), visibility 0s .34s; }
 .term-list::before { content: ''; position: absolute; top: 8px; bottom: 5px; left: 0; border-left: 2px solid var(--line); pointer-events: none; }
 .term-list-inner { min-height: 0; overflow: hidden; }
-.grade-button[aria-expanded='true'] + .term-list { grid-template-rows: 1fr; visibility: visible; transition-delay: 0s; }
+.grade-button:has(.term-toggle[aria-expanded='true']) + .term-list { grid-template-rows: 1fr; visibility: visible; transition-delay: 0s; }
 .term-button { display: block; width: calc(100% - 6px); min-height: 38px; margin: 5px 0; padding: 7px 12px; border-radius: 10px; font-size: 14px; font-weight: 700; opacity: 0; transform: translateY(-10px); transition: background .16s, transform .22s ease, opacity .16s ease; }
 .term-button:focus-visible { outline-offset: -3px; }
-.grade-button[aria-expanded='true'] + .term-list .term-button { opacity: 1; transform: translateY(0); transition-delay: 0s, calc(var(--term-order) * 30ms), calc(var(--term-order) * 30ms); }
+.grade-button:has(.term-toggle[aria-expanded='true']) + .term-list .term-button { opacity: 1; transform: translateY(0); transition-delay: 0s, calc(var(--term-order) * 30ms), calc(var(--term-order) * 30ms); }
 .term-button:hover { background: var(--grade-bg); color: var(--grade-ink); transform: translateX(3px); }
-.grade-button[aria-expanded='true'] + .term-list .term-button:hover { transform: translateX(4px); transition-delay: 0s; }
-.grade-button[aria-expanded='true'] + .term-list .term-button:active { transform: translateX(2px) scale(.97); transition-delay: 0s; }
+.grade-button:has(.term-toggle[aria-expanded='true']) + .term-list .term-button:hover { transform: translateX(4px); transition-delay: 0s; }
+.grade-button:has(.term-toggle[aria-expanded='true']) + .term-list .term-button:active { transform: translateX(2px) scale(.97); transition-delay: 0s; }
 .term-button.active { background: var(--grade-bg); color: var(--grade-ink); font-weight: 900; }
 
 /* Resources */

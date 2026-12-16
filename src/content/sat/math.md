@@ -105,7 +105,7 @@ The reference sheet gives area and volume formulas, the Pythagorean theorem, and
 - Practise by topic and difficulty in the [SAT Suite Question Bank](https://satsuitequestionbank.collegeboard.org/) and [Khan Academy's Official Digital SAT Prep](https://www.khanacademy.org/test-prep/digital-sat).
 - Keep a mistake log, and redo every question you got wrong a week later without looking at the solution.
 
-More practice links are on the [Resources page](/resources/#sat).
+More practice links are on the [Resources page](../../resources/#sat).
 
 ## Master Desmos First
 

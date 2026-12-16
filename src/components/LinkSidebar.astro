@@ -1,4 +1,5 @@
 ---
+import { pageLinks } from '../i18n';
 // Sidebar of plain links (AP subjects, SAT sections, resource groups) with the
 // mobile menu toggle. The archive and Answer Keys sidebars use Sidebar.astro instead.
 import T from './T.astro';
@@ -13,18 +14,19 @@ interface Props {
 }
 
 const { title, titleHref, label, items } = Astro.props;
+const { link } = pageLinks(Astro.url.pathname);
 ---
 
 <aside class="sidebar" id="sidebar">
   <div class="side-scroll">
-    <a class="side-title" href={titleHref}><T en={title.en} km={title.km} /> <span aria-hidden="true">↗</span></a>
+    <a class="side-title" href={link(titleHref)}><T en={title.en} km={title.km} /> <span aria-hidden="true">↗</span></a>
 
     <nav aria-label={label}>
       {items.map((item) => (
         <section class="grade-group" data-color={item.color}>
           <a
             class:list={['grade-button', { active: item.current }]}
-            href={item.href}
+            href={link(item.href)}
             aria-current={item.current ? 'page' : undefined}
           >
             <span class="grade-button-label"><span class="grade-number" aria-hidden="true">{item.icon}</span>{item.label}</span>

@@ -1,7 +1,18 @@
 // Shared English/Khmer helpers used both at build time and in client scripts.
 export type Lang = 'en' | 'km';
 
-export const langStorageKey = 'megadocs-lang';
+export function pageLanguage(pathname: string): Lang {
+  return /^\/km(?:\/|$)/.test(pathname) ? 'km' : 'en';
+}
+
+export function pageLinks(pathname: string) {
+  const lang = pageLanguage(pathname);
+  const en = pathname.replace(/^\/km(?=\/|$)/, '').replace(/\/?$/, '/');
+  const km = '/km' + en;
+  const link = (href: string) => lang === 'km' && href.startsWith('/') && !href.startsWith('//')
+    ? '/km' + href : href;
+  return { lang, en, km, link };
+}
 
 const khmerNumerals = '០១២៣៤៥៦៧៨៩';
 

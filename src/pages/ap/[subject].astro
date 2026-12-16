@@ -36,12 +36,12 @@ const breadcrumbs = [
         <section class="intro" data-color={subject.data.color} aria-labelledby="pageTitle">
           <p class="eyebrow"><span aria-hidden="true">{subject.data.icon}</span> <T en="AP STUDY TIPS" km="គន្លឹះសិក្សា AP" /></p>
           <h1 id="pageTitle"><T en={`${subject.data.title} Study Guide`} km={`មគ្គុទ្ទេសក៍សិក្សា ${subject.data.title}`} /></h1>
-          <p>{subject.data.summary}</p>
+          <p lang="en">{subject.data.summary}</p>
           <p class="lang-note" data-t="km" lang="km">មគ្គុទ្ទេសក៍នេះមានតែជាភាសាអង់គ្លេសប៉ុណ្ណោះ។</p>
         </section>
 
         {hasTips ? (
-          <div class="tips-body"><Content /></div>
+          <div class="tips-body" lang="en"><Content /></div>
         ) : (
           <div class="empty-state ap-empty">
             <h3><T en="Tips coming soon" km="គន្លឹះនឹងមានឆាប់ៗនេះ" /></h3>

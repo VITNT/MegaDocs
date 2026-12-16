@@ -1,6 +1,7 @@
 ---
 // Site-wide search: the header button, the ⌘K / Ctrl+K shortcut, and the dialog.
 // Results come from /search-index.json, built from every library at build time.
+import { pageLanguage } from '../i18n';
 import T from './T.astro';
 ---
 
@@ -21,8 +22,7 @@ import T from './T.astro';
     id="searchInput"
     class="modal-search-input"
     type="search"
-    placeholder="Search notes, answer keys, AP and SAT tips, resources…"
-    data-placeholder-km="ស្វែងរកកំណត់ចំណាំ ចម្លើយ គន្លឹះ AP និង SAT ធនធាន…"
+    placeholder={pageLanguage(Astro.url.pathname) === 'km' ? 'ស្វែងរកកំណត់ចំណាំ ចម្លើយ គន្លឹះ AP និង SAT ធនធាន…' : 'Search notes, answer keys, AP and SAT tips, resources…'}
     aria-label="Search all of MegaDocs"
     aria-controls="searchResults"
     autocomplete="off"

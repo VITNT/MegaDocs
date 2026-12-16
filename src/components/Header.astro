@@ -1,4 +1,5 @@
 ---
+import { gradeKm, pageLinks } from '../i18n';
 import Brand from './Brand.astro';
 import ThemeToggle from './ThemeToggle.astro';
 import SoundToggle from './SoundToggle.astro';
@@ -7,31 +8,33 @@ import Search from './Search.astro';
 import T from './T.astro';
 
 interface Props {
+  grade?: string;
   library?: 'archive' | 'jomlery' | 'ap' | 'sat' | 'resources' | 'bacii';
 }
 
-const { library = 'archive' } = Astro.props;
+const { library = 'archive', grade } = Astro.props;
 const isJomlery = library === 'jomlery';
 const isAp = library === 'ap';
 const hasSidebar = library !== 'bacii';
+const { link, en } = pageLinks(Astro.url.pathname);
 ---
 <header class="topbar">
   <Brand />
 
   <nav class="directory" aria-label="Library navigation">
     <span class="library-tabs">
-    {library !== 'archive' ? <a class="library-link" href="/exam-notes/"><T en="Exam Notes" km="កំណត់ចំណាំប្រឡង" /></a> : <button id="archiveCrumb" type="button" aria-current="page"><T en="Exam Notes" km="កំណត់ចំណាំប្រឡង" /></button>}
-    {isJomlery ? <button id="archiveCrumb" type="button" aria-current="page">Answer Keys</button> : <a class="library-link" href="/jomlery/">Answer Keys</a>}
-    <a class="library-link" href="/ap/" data-active={isAp || undefined} aria-current={isAp && Astro.url.pathname.replace(/\/$/, '') === '/ap' ? 'page' : undefined}>APs</a>
-    <a class="library-link" href="/sat/" data-active={library === 'sat' || undefined} aria-current={library === 'sat' && Astro.url.pathname.replace(/\/$/, '') === '/sat' ? 'page' : undefined}>SAT</a>
-    <a class="library-link" href="/bacii/" aria-current={library === 'bacii' ? 'page' : undefined}><T en="BacII" km="បាក់ឌុប" /></a>
-    <a class="library-link" href="/resources/" aria-current={library === 'resources' ? 'page' : undefined}><T en="Resources" km="ធនធាន" /></a>
+    <a class="library-link" href={link('/exam-notes/')} data-active={library === 'archive' || undefined} aria-current={en === '/exam-notes/' ? 'page' : undefined}><T en="Exam Notes" km="កំណត់ចំណាំប្រឡង" /></a>
+    <a class="library-link" href={link('/jomlery/')} data-active={isJomlery || undefined} aria-current={en === '/jomlery/' ? 'page' : undefined}><T en="Answer Keys" km="ចម្លើយសៀវភៅសិក្សា" /></a>
+    <a class="library-link" href={link('/ap/')} data-active={isAp || undefined} aria-current={isAp && en === '/ap/' ? 'page' : undefined}>APs</a>
+    <a class="library-link" href={link('/sat/')} data-active={library === 'sat' || undefined} aria-current={library === 'sat' && en === '/sat/' ? 'page' : undefined}>SAT</a>
+    <a class="library-link" href={link('/bacii/')} aria-current={library === 'bacii' ? 'page' : undefined}><T en="BacII" km="បាក់ឌុប" /></a>
+    <a class="library-link" href={link('/resources/')} aria-current={library === 'resources' ? 'page' : undefined}><T en="Resources" km="ធនធាន" /></a>
     </span>
-    <svg class="grade-separator" hidden viewBox="0 0 20 20" aria-hidden="true">
+    <svg class="grade-separator" hidden={!grade} viewBox="0 0 20 20" aria-hidden="true">
       <path d="m7 4 6 6-6 6"></path>
     </svg>
 
-    <button id="gradeCrumb" type="button" hidden></button>
+    {grade && <a id="gradeCrumb" class="library-link" href={link(en)} aria-current="page"><T en={grade} km={gradeKm(grade)} /></a>}
     <svg class="term-separator" hidden viewBox="0 0 20 20" aria-hidden="true">
       <path d="m7 4 6 6-6 6"></path>
     </svg>

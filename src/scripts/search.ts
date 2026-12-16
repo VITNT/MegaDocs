@@ -1,5 +1,5 @@
 // Site-wide search dialog, shared by every page that renders Search.astro.
-import { khmerDigits } from "../i18n";
+import { khmerDigits, pageLinks } from "../i18n";
 import { bilingual, setBilingual } from "./bilingual";
 import type { SearchEntry } from "./search-types";
 
@@ -49,7 +49,7 @@ function resultCount(count: number): { en: string; km: string } {
 
 function renderResult(item: SearchEntry): HTMLAnchorElement {
   const link = document.createElement("a");
-  link.href = item.h;
+  link.href = pageLinks(location.pathname).link(item.h);
   link.className = "search-result";
   if (item.x) {
     link.target = "_blank";

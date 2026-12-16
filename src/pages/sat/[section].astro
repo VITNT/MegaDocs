@@ -34,11 +34,11 @@ const breadcrumbs = [
       <article class="document">
         <section class="intro" data-color={section.data.color} aria-labelledby="pageTitle">
           <h1 id="pageTitle"><T en={`${section.data.title} Tips`} km={`គន្លឹះ ${section.data.title}`} /></h1>
-          <p>{section.data.summary}</p>
+          <p lang="en">{section.data.summary}</p>
           <p class="lang-note" data-t="km" lang="km">គន្លឹះនេះមានតែជាភាសាអង់គ្លេសប៉ុណ្ណោះ។</p>
         </section>
 
-        <div class="tips-body"><Content /></div>
+        <div class="tips-body" lang="en"><Content /></div>
       </article>
     </main>
   </div>

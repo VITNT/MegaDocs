@@ -7,11 +7,13 @@ import { khmerDigits } from '../i18n';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
 const breadcrumbs = [{ name: 'Study Resources', path: '/resources/' }];
+const descriptionKm = 'មគ្គុទ្ទេសក៍ វគ្គសិក្សា និងលំហាត់ផ្លូវការឥតគិតថ្លៃ សម្រាប់ប្រឡង AP និង SAT ប្រមូលផ្តុំនៅកន្លែងតែមួយ។ តំណនីមួយៗបើកក្នុងផ្ទាំងថ្មី។';
 ---
 
 <BaseLayout
   title="Free AP and SAT Study Resources | MegaDocs"
   titleKm="ធនធានសិក្សា AP និង SAT ឥតគិតថ្លៃ | MegaDocs"
+  descriptionKm={descriptionKm}
   description="Free study resources for AP exams and the SAT: MahadtheMentor guides, Khan Academy courses, College Board practice, and free textbooks."
   breadcrumbs={breadcrumbs}
 >
@@ -31,7 +33,7 @@ const breadcrumbs = [{ name: 'Study Resources', path: '/resources/' }];
           <h1 id="pageTitle"><T en="Study Resources" km="ធនធានសិក្សា" /></h1>
           <p><T
             en="Free guides, courses, and official practice for AP exams and the SAT, collected in one place. Every link opens in a new tab."
-            km="មគ្គុទ្ទេសក៍ វគ្គសិក្សា និងលំហាត់ផ្លូវការឥតគិតថ្លៃ សម្រាប់ប្រឡង AP និង SAT ប្រមូលផ្តុំនៅកន្លែងតែមួយ។ តំណនីមួយៗបើកក្នុងផ្ទាំងថ្មី។"
+            km={descriptionKm}
           /></p>
           <p class="lang-note" data-t="km" lang="km">ការពិពណ៌នាតំណ និងគេហទំព័រភាគច្រើនមានតែជាភាសាអង់គ្លេសប៉ុណ្ណោះ។</p>
         </section>
