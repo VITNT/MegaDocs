@@ -1,6 +1,5 @@
 import { gradeKm } from '../i18n';
 import { grades, resources } from './archive';
-import { jomleryGrades, jomleryResources } from './jomlery';
 
 export function gradeSlug(grade: string) {
   return grade.toLowerCase().replace(' ', '-');
@@ -32,16 +31,4 @@ export const gradePages = [
     title: { en: `${grade} Exam Notes`, km: `កំណត់ចំណាំប្រឡង${gradeKm(grade)}` },
     description: notes[grade],
   })),
-  ...jomleryGrades.filter(grade => jomleryResources.some(row => row.grade === grade)).map(grade => {
-    const subjects = jomleryResources.filter(row => row.grade === grade).slice(0, 4);
-    return {
-      library: 'jomlery' as const,
-      grade,
-      title: { en: `${grade} Khmer Textbook Answer Keys`, km: `ចម្លើយសៀវភៅសិក្សាខ្មែរ${gradeKm(grade)}` },
-      description: {
-        en: `Find ${grade} textbook answer keys in PDF format. Subjects include ${new Intl.ListFormat('en').format(subjects.map(row => row.subject))}.`,
-        km: `រកមើលកំណែសៀវភៅសិក្សា${gradeKm(grade)} ជា PDF សម្រាប់មុខវិជ្ជាដូចជា ${new Intl.ListFormat('km').format(subjects.map(row => row.title))}។`,
-      },
-    };
-  }),
 ].map(page => ({ ...page, path: `/${page.library}/${gradeSlug(page.grade)}/` }));

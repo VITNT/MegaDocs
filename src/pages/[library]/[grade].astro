@@ -5,7 +5,6 @@ import Sidebar from '../../components/Sidebar.astro';
 import T from '../../components/T.astro';
 import { resources } from '../../data/archive';
 import { gradePages, gradeSlug } from '../../data/grade-pages';
-import { jomleryResources } from '../../data/jomlery';
 import { pageLanguage } from '../../i18n';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 
@@ -22,13 +21,9 @@ interface Props {
 
 const { page } = Astro.props;
 const { grade, title, description } = page;
-const answers = page.library === 'jomlery';
-const library = answers ? 'jomlery' : 'archive';
-const rows = (answers ? jomleryResources : resources).filter(row => row.grade === grade);
+const rows = resources.filter(row => row.grade === grade);
 const lang = pageLanguage(Astro.url.pathname);
-const parent = answers
-  ? { en: 'Answer Keys', km: 'ចម្លើយសៀវភៅសិក្សា' }
-  : { en: 'Exam Notes', km: 'កំណត់ចំណាំប្រឡង' };
+const parent = { en: 'Exam Notes', km: 'កំណត់ចំណាំប្រឡង' };
 const breadcrumbs = [
   { name: parent[lang], path: `/${page.library}/` },
   { name: title[lang], path: page.path },
@@ -42,9 +37,9 @@ const breadcrumbs = [
   descriptionKm={description.km}
   breadcrumbs={breadcrumbs}
 >
-  <Header library={library} grade={grade} />
+  <Header grade={grade} />
   <div class="app-shell" id="top" data-grade={grade}>
-    <Sidebar library={library} current={grade} />
+    <Sidebar current={grade} />
     <main class="content" id="main">
       <article class="document">
         <section class="intro" aria-labelledby="pageTitle">

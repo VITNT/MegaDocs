@@ -17,21 +17,20 @@ const gradeBlurbs: Record<string, { en: string; km: string }> = {
   'Grade 9': { en: 'Diploma preparation starts here.', km: 'ការត្រៀមប្រឡងឌីប្លូមចាប់ផ្តើមនៅទីនេះ។' },
 };
 const { link } = pageLinks(Astro.url.pathname);
-const descriptionKm = 'រកមើលកំណត់ចំណាំប្រឡងសម្រាប់ថ្នាក់ទី ៩–១២ តាមថ្នាក់ និងត្រីមាស។ ស្វែងរកចម្លើយសៀវភៅសិក្សាខ្មែរ និងមគ្គុទ្ទេសក៍ប្រឡង AP នៅក្នុងបណ្ណាល័យ MegaDocs។';
+const descriptionKm = 'រកមើលកំណត់ចំណាំប្រឡងសម្រាប់ថ្នាក់ទី ៩–១២ តាមថ្នាក់ និងត្រីមាស។ ស្វែងរកមគ្គុទ្ទេសក៍ប្រឡង AP នៅក្នុងបណ្ណាល័យ MegaDocs។';
 ---
 
 <BaseLayout
-  title="MegaDocs | Exam Notes, Khmer Answer Keys & AP Study Guides"
-  titleKm="MegaDocs | កំណត់ចំណាំប្រឡង ចម្លើយសៀវភៅខ្មែរ និងមគ្គុទ្ទេសក៍ AP"
+  title="MegaDocs | Exam Notes & AP Study Guides"
+  titleKm="MegaDocs | កំណត់ចំណាំប្រឡង និងមគ្គុទ្ទេសក៍ AP"
   descriptionKm={descriptionKm}
-  description="Find exam notes for Grades 9–12, Khmer textbook answer keys for Grades 7–11, study guides for eight AP exams, and a BacII grade estimator."
+  description="Find exam notes for Grades 9–12, study guides for eight AP exams, and a BacII grade estimator."
 >
   <header class="home-header">
     <Brand />
     <nav aria-label="Main navigation">
       <a href={link('/')} aria-current="page"><T en="Home" km="ទំព័រដើម" /></a>
       <a href={link('/exam-notes/')}><T en="Exam Notes" km="កំណត់ចំណាំប្រឡង" /></a>
-      <a href={link('/jomlery/')}><T en="Answer Keys" km="ចម្លើយសៀវភៅសិក្សា" /></a>
       <a href={link('/ap/')}>APs</a>
       <a href={link('/sat/')}>SAT</a>
       <a href={link('/bacii/')}><T en="BacII" km="បាក់ឌុប" /></a>
@@ -50,7 +49,7 @@ const descriptionKm = 'រកមើលកំណត់ចំណាំប្រឡ
       <div class="hero-text">
       <h1 id="heroTitle"><T><Fragment slot="en">Exam notes &amp;<br /><span>study guides.</span></Fragment><Fragment slot="km">កំណត់ចំណាំប្រឡង<br /><span>និងមគ្គុទ្ទេសក៍សិក្សា។</span></Fragment></T></h1>
       <p class="hero-copy"><T
-        en="Browse exam notes for Grades 9–12 by grade and term. Find Khmer textbook answer keys and AP exam study guides in the MegaDocs library."
+        en="Browse exam notes for Grades 9–12 by grade and term. Find AP exam study guides in the MegaDocs library."
         km={descriptionKm}
       /></p>
       <a class="primary-link" href={link('/exam-notes/')}><T en="Explore exam notes" km="មើលកំណត់ចំណាំប្រឡង" /> <span aria-hidden="true">→</span></a>
@@ -105,10 +104,10 @@ const descriptionKm = 'រកមើលកំណត់ចំណាំប្រឡ
     <section class="study-note">
       <span aria-hidden="true">✓</span>
       <div>
-        <h2><T en="Textbook answer keys, AP and SAT prep" km="ចម្លើយសៀវភៅសិក្សា ការត្រៀមប្រឡង AP និង SAT" /></h2>
+        <h2><T en="AP and SAT prep" km="ការត្រៀមប្រឡង AP និង SAT" /></h2>
         <p><T>
-          <Fragment slot="en">Browse <a href={link('/jomlery/')}>Khmer textbook answer keys</a> by grade and subject, explore <a href={link('/ap/')}>AP exam study guides</a> for calculus, English, science, and more, read <a href={link('/sat/')}>SAT tips</a> for Reading and Writing and Math, or find free <a href={link('/resources/')}>study resources</a> like Khan Academy.</Fragment>
-          <Fragment slot="km">រកមើល<a href={link('/jomlery/')}>ចម្លើយសៀវភៅសិក្សាខ្មែរ</a>តាមថ្នាក់ និងមុខវិជ្ជា ស្វែងយល់ពី<a href={link('/ap/')}>មគ្គុទ្ទេសក៍ប្រឡង AP</a> សម្រាប់គណិតវិទ្យា ភាសាអង់គ្លេស វិទ្យាសាស្ត្រ និងច្រើនទៀត អាន<a href={link('/sat/')}>គន្លឹះ SAT</a> សម្រាប់ការអាន និងការសរសេរ និងគណិតវិទ្យា ឬស្វែងរក<a href={link('/resources/')}>ធនធានសិក្សា</a>ឥតគិតថ្លៃ ដូចជា Khan Academy។</Fragment>
+          <Fragment slot="en">Explore <a href={link('/ap/')}>AP exam study guides</a> for calculus, English, science, and more, read <a href={link('/sat/')}>SAT tips</a> for Reading and Writing and Math, or find free <a href={link('/resources/')}>study resources</a> like Khan Academy.</Fragment>
+          <Fragment slot="km">ស្វែងយល់ពី<a href={link('/ap/')}>មគ្គុទ្ទេសក៍ប្រឡង AP</a> សម្រាប់គណិតវិទ្យា ភាសាអង់គ្លេស វិទ្យាសាស្ត្រ និងច្រើនទៀត អាន<a href={link('/sat/')}>គន្លឹះ SAT</a> សម្រាប់ការអាន និងការសរសេរ និងគណិតវិទ្យា ឬស្វែងរក<a href={link('/resources/')}>ធនធានសិក្សា</a>ឥតគិតថ្លៃ ដូចជា Khan Academy។</Fragment>
         </T></p>
       </div>
     </section>

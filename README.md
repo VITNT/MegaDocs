@@ -20,7 +20,7 @@ Built with Astro.
 
 ## Android app
 
-The React Native and Expo app shares the website’s exam archive and Answer Keys catalogs. Students can search in Khmer or English, filter by grade or term, and read answer key PDFs inside the app. Google Docs links open in the device’s browser or Docs app.
+The React Native and Expo app shares the website’s exam archive and also offers Answer Keys. Students can search in Khmer or English, filter by grade or term, and read answer key PDFs inside the app. Google Docs links open in the device’s browser or Docs app.
 
 Run the following commands from the repository root with Node 22.13+, JDK 17, the Android SDK, and a connected Android device or emulator.
 

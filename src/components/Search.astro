@@ -22,13 +22,13 @@ import T from './T.astro';
     id="searchInput"
     class="modal-search-input"
     type="search"
-    placeholder={pageLanguage(Astro.url.pathname) === 'km' ? 'ស្វែងរកកំណត់ចំណាំ ចម្លើយ គន្លឹះ AP និង SAT ធនធាន…' : 'Search notes, answer keys, AP and SAT tips, resources…'}
+    placeholder={pageLanguage(Astro.url.pathname) === 'km' ? 'ស្វែងរកកំណត់ចំណាំ គន្លឹះ AP និង SAT ធនធាន…' : 'Search notes, AP and SAT tips, resources…'}
     aria-label="Search all of MegaDocs"
     aria-controls="searchResults"
     autocomplete="off"
     autofocus
   />
-  <p class="search-status" id="searchStatus" role="status"><T en="Search exam notes, answer keys, AP and SAT tips, and resources." km="ស្វែងរកកំណត់ចំណាំប្រឡង ចម្លើយសៀវភៅសិក្សា គន្លឹះ AP និង SAT និងធនធាន។" /></p>
+  <p class="search-status" id="searchStatus" role="status"><T en="Search exam notes, AP and SAT tips, and resources." km="ស្វែងរកកំណត់ចំណាំប្រឡង គន្លឹះ AP និង SAT និងធនធាន។" /></p>
   <div class="search-results" id="searchResults"></div>
 </dialog>
 
