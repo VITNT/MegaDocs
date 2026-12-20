@@ -1,0 +1,74 @@
+---
+import Header from '../components/Header.astro';
+import T from '../components/T.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+// MegaDocs volunteer Google Form (the public "viewform" link).
+const formUrl = 'https://forms.gle/xTM3DqWpCmkoZCH49';
+
+const breadcrumbs = [{ name: 'Contribute', path: '/contribute/' }];
+const descriptionKm = 'ជួយសិស្សដទៃទៀតដោយចែករំលែកឯកសារ PDF កំណត់ចំណាំ ចម្លើយ ឬអត្ថបទប្លុកផ្ទាល់ខ្លួនរបស់អ្នកជាមួយ MegaDocs តាមរយៈទម្រង់អ្នកស្ម័គ្រចិត្តរបស់យើង។';
+
+const ways = [
+  {
+    color: 'green',
+    title: { en: 'Upload PDFs or blog entries', km: 'ផ្ញើឯកសារ PDF ឬអត្ថបទប្លុក' },
+    copy: {
+      en: 'Exam notes, answer keys, past papers, or study guides, plus study tips or exam experiences written as a blog entry. Send a file, a draft, or a Google Doc link.',
+      km: 'កំណត់ចំណាំប្រឡង ចម្លើយ វិញ្ញាសាចាស់ ឬមគ្គុទ្ទេសក៍សិក្សា ព្រមទាំងគន្លឹះសិក្សា ឬបទពិសោធន៍ប្រឡងជាអត្ថបទប្លុក។ ផ្ញើឯកសារ សេចក្តីព្រាង ឬតំណ Google Doc។',
+    },
+  },
+];
+---
+
+<BaseLayout
+  title="Contribute PDFs and Blog Posts | MegaDocs"
+  titleKm="ចូលរួមចែករំលែកឯកសារ និងអត្ថបទ | MegaDocs"
+  descriptionKm={descriptionKm}
+  description="Volunteer with MegaDocs: share your PDFs, notes, answer keys, or your own blog posts with Cambodian students through our volunteer form."
+  breadcrumbs={breadcrumbs}
+>
+  <Header library="contribute" />
+
+  <main class="content" id="main">
+    <article class="document">
+      <section class="intro" aria-labelledby="pageTitle">
+        <h1 id="pageTitle"><T en="Contribute to MegaDocs" km="ចូលរួមជាមួយ MegaDocs" /></h1>
+        <p><T
+          en="Help other students by sharing your PDFs, notes, answer keys, or your own blog posts. Fill in our volunteer form and we'll review your submission before it goes up."
+          km={descriptionKm}
+        /></p>
+        <p class="contribute-cta">
+          <a class="primary-link" href={formUrl} target="_blank" rel="noreferrer">
+            <T en="Open the volunteer form" km="បើកទម្រង់អ្នកស្ម័គ្រចិត្ត" />
+            <span aria-hidden="true">↗</span>
+          </a>
+        </p>
+      </section>
+
+      <section class="section link-section" aria-labelledby="waysTitle">
+        <div class="section-heading">
+          <h2 id="waysTitle"><T en="What you can share" km="អ្វីដែលអ្នកអាចចែករំលែក" /></h2>
+        </div>
+        <div class="link-grid">
+          {ways.map((way) => (
+            <a class="link-card" href={formUrl} target="_blank" rel="noreferrer" data-color={way.color}>
+              <span class="link-card-top"><T en="Volunteer form" km="ទម្រង់អ្នកស្ម័គ្រចិត្ត" /><span aria-hidden="true">↗</span></span>
+              <strong><T en={way.title.en} km={way.title.km} /></strong>
+              <span class="link-card-copy"><T en={way.copy.en} km={way.copy.km} /></span>
+            </a>
+          ))}
+        </div>
+        <p class="link-section-copy contribute-note"><T
+          en="Only share work you created or have permission to share. We may edit blog posts for length and clarity, and we'll credit you by name unless you ask us not to."
+          km="សូមចែករំលែកតែស្នាដៃដែលអ្នកបង្កើត ឬមានសិទ្ធិចែករំលែកប៉ុណ្ណោះ។ យើងអាចកែសម្រួលអត្ថបទប្លុកឱ្យខ្លី និងច្បាស់ ហើយនឹងដាក់ឈ្មោះអ្នក លុះត្រាតែអ្នកស្នើមិនឱ្យដាក់។"
+        /></p>
+      </section>
+    </article>
+  </main>
+</BaseLayout>
+
+<style>
+  .contribute-cta { margin-top: 24px !important; }
+  .contribute-note { margin-top: 20px; }
+</style>

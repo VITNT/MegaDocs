@@ -37,6 +37,7 @@ export const GET: APIRoute = async () => {
     ['AP Exam Study Guides', 'មគ្គុទ្ទេសក៍ប្រឡង AP', '/ap/', 'advanced placement'],
     ['Digital SAT Tips', 'គន្លឹះ SAT ឌីជីថល', '/sat/', 'reading writing math'],
     ['Study Resources', 'ធនធានសិក្សា', '/resources/', 'links khan academy college board mahadthementor'],
+    ['Contribute', 'ចូលរួម', '/contribute/', 'volunteer upload pdf submit blog post google form'],
     ['BacII Grade Estimator', 'កម្មវិធីប៉ាន់ស្មាននិទ្ទេសបាក់ឌុប', '/bacii/', 'bac ii score calculator grade 12'],
   ];
   for (const [en, km, href, keywords] of pages) {

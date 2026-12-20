@@ -9,13 +9,13 @@ import T from './T.astro';
 
 interface Props {
   grade?: string;
-  library?: 'archive' | 'jomlery' | 'ap' | 'sat' | 'resources' | 'bacii';
+  library?: 'archive' | 'jomlery' | 'ap' | 'sat' | 'resources' | 'bacii' | 'contribute';
 }
 
 const { library = 'archive', grade } = Astro.props;
 const isJomlery = library === 'jomlery';
 const isAp = library === 'ap';
-const hasSidebar = library !== 'bacii';
+const hasSidebar = library !== 'bacii' && library !== 'contribute';
 const { link, en } = pageLinks(Astro.url.pathname);
 ---
 <header class="topbar">
@@ -29,6 +29,7 @@ const { link, en } = pageLinks(Astro.url.pathname);
     <a class="library-link" href={link('/sat/')} data-active={library === 'sat' || undefined} aria-current={library === 'sat' && en === '/sat/' ? 'page' : undefined}>SAT</a>
     <a class="library-link" href={link('/bacii/')} aria-current={library === 'bacii' ? 'page' : undefined}><T en="BacII" km="បាក់ឌុប" /></a>
     <a class="library-link" href={link('/resources/')} aria-current={library === 'resources' ? 'page' : undefined}><T en="Resources" km="ធនធាន" /></a>
+    <a class="library-link" href={link('/contribute/')} aria-current={library === 'contribute' ? 'page' : undefined}><T en="Contribute" km="ចូលរួម" /></a>
     </span>
     <svg class="grade-separator" hidden={!grade} viewBox="0 0 20 20" aria-hidden="true">
       <path d="m7 4 6 6-6 6"></path>
