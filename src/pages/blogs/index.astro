@@ -1,0 +1,63 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import T from '../../components/T.astro';
+
+const posts = (await getCollection('blogs')).sort((a, b) =>
+  b.data.published.getTime() - a.data.published.getTime() || a.data.title.localeCompare(b.data.title)
+);
+const description = 'Guides and articles to read outside class.';
+const date = new Intl.DateTimeFormat('en', { dateStyle: 'medium', timeZone: 'UTC' });
+const descriptionKm = 'មគ្គុទ្ទេសក៍ និងអត្ថបទសម្រាប់អានក្រៅម៉ោងសិក្សា។ អត្ថបទមានជាភាសាអង់គ្លេស។';
+---
+
+<BaseLayout title="Blogs | MegaDocs" titleKm="ប្លុក | MegaDocs" description={description} descriptionKm={descriptionKm} breadcrumbs={[{ name: 'Blogs', path: '/blogs/' }]}>
+  <Header library="blogs" />
+  <main class="content" id="main">
+    <div class="document blogs">
+      <h1><T en="Blogs" km="ប្លុក" /></h1>
+      <p><T en={description} km={descriptionKm} /></p>
+      <div class="posts" lang="en">
+        {posts.map(({ data }) => (
+          <a class="blog-card" href={data.link} target="_blank" rel="noreferrer">
+            <div class="cover"><Image src={data.cover} alt="" loading="eager" /></div>
+            <h2>{data.title}</h2>
+            <p>{data.summary}</p>
+            <div class="meta">
+              <time datetime={data.published.toISOString()}>{date.format(data.published)}</time>
+              <span aria-hidden="true">↗</span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </main>
+</BaseLayout>
+
+<style>
+  .blogs { max-width: 1216px; }
+  p { color: var(--muted); line-height: 1.6; margin: 12px 0 0; font-weight: 600; }
+  .blogs > p { font-size: 18px; }
+  .posts { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 285px), 1fr)); gap: 26px; margin-top: 36px; }
+  .blog-card {
+    --ink: var(--green);
+    --depth: 5px;
+    --edge: var(--ink);
+    display: flex;
+    flex-direction: column;
+    padding: 0 22px 16px;
+    border-radius: 22px;
+    border: 2px solid var(--ink);
+    background: var(--surface);
+    overflow: hidden;
+  }
+  /* The covers are drawn on white, so keep it in the dark theme too. */
+  .cover { margin: 0 -22px; padding: 14px; border-bottom: 2px solid var(--ink); background: #fff; }
+  .cover img { display: block; width: 100%; height: 156px; object-fit: contain; }
+  h2 { font-size: 25px; line-height: 1.2; letter-spacing: -.025em; font-weight: 900; margin: 22px 0 0; }
+  .meta { margin-top: auto; padding-top: 22px; display: flex; align-items: center; justify-content: space-between; font-size: 14px; font-weight: 800; color: var(--ink); }
+  .meta span { font-size: 24px; transition: transform .18s; }
+  .blog-card:hover .meta span { transform: translate(2px, -2px); }
+</style>

@@ -20,8 +20,8 @@ const { lang, en, km, link } = pageLinks(Astro.url.pathname);
 const isKm = lang === 'km';
 const description = isKm && descriptionKm ? descriptionKm : descriptionEn;
 const pageTitle = isKm && titleKm ? titleKm : title;
-// The guide bodies are only available in English.
-const englishOnly = /^\/(ap|sat)\/[^/]+\//.test(en);
+// The guide and article bodies are only available in English.
+const englishOnly = /^\/(ap|sat|blogs)\/[^/]+\//.test(en);
 const pathname = isKm && !englishOnly ? km : en;
 const canonical = new URL(pathname, Astro.site).href;
 const sitemap = new URL('/sitemap-index.xml', Astro.site).href;

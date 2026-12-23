@@ -21,4 +21,15 @@ const sat = defineCollection({
   schema: guide,
 });
 
-export const collections = { ap, sat };
+const blogs = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/blogs' }),
+  schema: ({ image }) => z.object({
+    title: z.string(),
+    summary: z.string(),
+    published: z.coerce.date(),
+    cover: image(),
+    link: z.url(),
+  }),
+});
+
+export const collections = { ap, sat, blogs };

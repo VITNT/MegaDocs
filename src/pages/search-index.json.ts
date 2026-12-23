@@ -34,6 +34,7 @@ export const GET: APIRoute = async () => {
     ['Exam Notes', 'កំណត់ចំណាំប្រឡង', '/exam-notes/', 'grade 9 10 11 12 term google docs revision'],
     ['AP Exam Study Guides', 'មគ្គុទ្ទេសក៍ប្រឡង AP', '/ap/', 'advanced placement'],
     ['Digital SAT Tips', 'គន្លឹះ SAT ឌីជីថល', '/sat/', 'reading writing math'],
+    ['Blogs', 'ប្លុក', '/blogs/', 'articles guides'],
     ['Study Resources', 'ធនធានសិក្សា', '/resources/', 'links khan academy college board mahadthementor'],
     ['Contribute', 'ចូលរួម', '/contribute/', 'volunteer upload pdf submit blog post google form'],
     ['BacII Grade Estimator', 'កម្មវិធីប៉ាន់ស្មាននិទ្ទេសបាក់ឌុប', '/bacii/', 'bac ii score calculator grade 12'],
@@ -44,6 +45,13 @@ export const GET: APIRoute = async () => {
 
   for (const { title, path } of gradePages) {
     entries.push(entry(title.en, { en: 'Grade overview', km: title.km }, path));
+  }
+
+  for (const post of await getCollection('blogs')) {
+    entries.push(entry(post.data.title, { en: 'Blogs', km: 'ប្លុក' }, post.data.link, {
+      external: true,
+      keywords: post.data.summary,
+    }));
   }
 
   // Exam notes

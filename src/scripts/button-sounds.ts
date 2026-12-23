@@ -43,7 +43,7 @@ updateToggle();
 document.addEventListener('click', (event) => {
   if (!(event.target instanceof Element)) return;
   const control = event.target.closest<HTMLElement>(
-    'button, a.primary-link, a.grade-card, a.resource-row, a.search-result, [data-button-sound]',
+    'button, a.icon-button, a.primary-link, a.grade-card, a.grade-button, a.grade-button-label, a.link-card, a.blog-card, a.resource-row, a.search-result, [data-button-sound]',
   );
   if (!control || control.matches(':disabled') || control.closest('[inert], [aria-disabled="true"], [data-button-sound="off"]')) return;
 
