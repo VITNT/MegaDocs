@@ -5,11 +5,8 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Header from '../../components/Header.astro';
 import T from '../../components/T.astro';
 
-const posts = (await getCollection('blogs')).sort((a, b) =>
-  b.data.published.getTime() - a.data.published.getTime() || a.data.title.localeCompare(b.data.title)
-);
+const posts = (await getCollection('blogs')).sort((a, b) => a.data.title.localeCompare(b.data.title));
 const description = 'Guides and articles to read outside class.';
-const date = new Intl.DateTimeFormat('en', { dateStyle: 'medium', timeZone: 'UTC' });
 const descriptionKm = 'មគ្គុទ្ទេសក៍ និងអត្ថបទសម្រាប់អានក្រៅម៉ោងសិក្សា។ អត្ថបទមានជាភាសាអង់គ្លេស។';
 ---
 
@@ -26,7 +23,6 @@ const descriptionKm = 'មគ្គុទ្ទេសក៍ និងអត្�
             <h2>{data.title}</h2>
             <p>{data.summary}</p>
             <div class="meta">
-              <time datetime={data.published.toISOString()}>{date.format(data.published)}</time>
               <span aria-hidden="true">↗</span>
             </div>
           </a>
@@ -57,7 +53,7 @@ const descriptionKm = 'មគ្គុទ្ទេសក៍ និងអត្�
   .cover { margin: 0 -22px; padding: 14px; border-bottom: 2px solid var(--ink); background: #fff; }
   .cover img { display: block; width: 100%; height: 156px; object-fit: contain; }
   h2 { font-size: 25px; line-height: 1.2; letter-spacing: -.025em; font-weight: 900; margin: 22px 0 0; }
-  .meta { margin-top: auto; padding-top: 22px; display: flex; align-items: center; justify-content: space-between; font-size: 14px; font-weight: 800; color: var(--ink); }
+  .meta { margin-top: auto; padding-top: 22px; display: flex; align-items: center; justify-content: flex-end; color: var(--ink); }
   .meta span { font-size: 24px; transition: transform .18s; }
   .blog-card:hover .meta span { transform: translate(2px, -2px); }
 </style>

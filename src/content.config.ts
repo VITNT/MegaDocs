@@ -26,7 +26,6 @@ const blogs = defineCollection({
   schema: ({ image }) => z.object({
     title: z.string(),
     summary: z.string(),
-    published: z.coerce.date(),
     cover: image(),
     link: z.url(),
   }),
