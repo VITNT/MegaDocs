@@ -15,12 +15,12 @@ const notes = {
     km: 'រកមើលកំណត់ចំណាំប្រឡងថ្នាក់ទី ១១ សម្រាប់ត្រីមាសទាំងបួន រួមមានជីវវិទ្យា គីមីវិទ្យា រូបវិទ្យា និងគណិតវិទ្យា។ ជ្រើសត្រីមាសដើម្បីមើលឯកសារ។',
   },
   'Grade 10': {
-    en: 'Review Grade 10 geography, biology, civics and history for Terms 3 and 4. Earth science notes are also available for Term 4.',
-    km: 'រំលឹកមេរៀនភូមិវិទ្យា ជីវវិទ្យា សីលធម៌ និងប្រវត្តិវិទ្យាថ្នាក់ទី ១០ សម្រាប់ត្រីមាសទី ៣ និងទី ៤។ ត្រីមាសទី ៤ ក៏មានកំណត់ចំណាំផែនដីវិទ្យាផងដែរ។',
+    en: 'Review Grade 10 exam notes for all four terms, including geography, biology, civics, history, earth science, physics and Khmer. Choose a term to narrow the list.',
+    km: 'រំលឹកកំណត់ចំណាំប្រឡងថ្នាក់ទី ១០ សម្រាប់ត្រីមាសទាំងបួន រួមមានភូមិវិទ្យា ជីវវិទ្យា សីលធម៌ ប្រវត្តិវិទ្យា ផែនដីវិទ្យា រូបវិទ្យា និងភាសាខ្មែរ។ ជ្រើសត្រីមាសដើម្បីមើលឯកសារ។',
   },
   'Grade 9': {
-    en: 'Prepare for the Grade 9 diploma exam with the Phum Diplome Doc (PDD) collection of revision notes and past exam materials.',
-    km: 'ត្រៀមប្រឡងឌីប្លូមថ្នាក់ទី ៩ ជាមួយបណ្តុំកំណត់ចំណាំ និងវិញ្ញាសាប្រឡងឆ្នាំមុនៗក្នុង Phum Diplome Doc (PDD)។',
+    en: 'Prepare for the Grade 9 diploma exam with the Phum Diplome Doc (PDD) and notes for geography, biology, history and earth science. Term exam notes are also available for Terms 1, 2 and 4.',
+    km: 'ត្រៀមប្រឡងឌីប្លូមថ្នាក់ទី ៩ ជាមួយ Phum Diplome Doc (PDD) និងកំណត់ចំណាំភូមិវិទ្យា ជីវវិទ្យា ប្រវត្តិវិទ្យា និងផែនដីវិទ្យា។ ក៏មានកំណត់ចំណាំប្រឡងសម្រាប់ត្រីមាសទី ១ ទី ២ និងទី ៤ ផងដែរ។',
   },
 };
 
