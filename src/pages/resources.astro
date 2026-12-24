@@ -2,19 +2,18 @@
 import Header from '../components/Header.astro';
 import LinkSidebar from '../components/LinkSidebar.astro';
 import T from '../components/T.astro';
-import { resourceGroups } from '../data/resources';
-import { khmerDigits } from '../i18n';
+import { citation, resourceGroups } from '../data/resources';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
 const breadcrumbs = [{ name: 'Study Resources', path: '/resources/' }];
-const descriptionKm = 'មគ្គុទ្ទេសក៍ វគ្គសិក្សា និងលំហាត់ផ្លូវការឥតគិតថ្លៃ សម្រាប់ប្រឡង AP និង SAT ប្រមូលផ្តុំនៅកន្លែងតែមួយ។ តំណនីមួយៗបើកក្នុងផ្ទាំងថ្មី។';
+const descriptionKm = 'មគ្គុទ្ទេសក៍ វគ្គសិក្សា និងលំហាត់ផ្លូវការឥតគិតថ្លៃ សម្រាប់ប្រឡង AP, SAT និងការរៀនសរសេរកូដ ប្រមូលផ្តុំនៅកន្លែងតែមួយ។ តំណនីមួយៗបើកក្នុងផ្ទាំងថ្មី។';
 ---
 
 <BaseLayout
-  title="Free AP and SAT Study Resources | MegaDocs"
-  titleKm="ធនធានសិក្សា AP និង SAT ឥតគិតថ្លៃ | MegaDocs"
+  title="Free AP, SAT, and Coding Resources | MegaDocs"
+  titleKm="ធនធានសិក្សា AP, SAT និងការសរសេរកូដឥតគិតថ្លៃ | MegaDocs"
   descriptionKm={descriptionKm}
-  description="Free study resources for AP exams and the SAT: MahadtheMentor guides, Khan Academy courses, College Board practice, and free textbooks."
+  description="Free study resources for AP exams and the SAT: MahadtheMentor guides, Khan Academy courses, College Board practice, Hack Club jams and workshops, and free textbooks."
   breadcrumbs={breadcrumbs}
 >
   <Header library="resources" />
@@ -24,7 +23,10 @@ const descriptionKm = 'មគ្គុទ្ទេសក៍ វគ្គសិ�
       title={{ en: 'Study resources', km: 'ធនធានសិក្សា' }}
       titleHref="/resources/"
       label="Resource categories"
-      items={resourceGroups.map((group) => ({ href: `#${group.id}`, label: group.title.en, icon: group.icon, color: group.color }))}
+      items={[
+        ...resourceGroups.map((group) => ({ href: `#${group.id}`, label: group.title.en, icon: group.icon, color: group.color })),
+        { href: '#sources', label: 'Sources and credits', icon: '©', color: 'green' },
+      ]}
     />
 
     <main class="content" id="main">
@@ -32,7 +34,7 @@ const descriptionKm = 'មគ្គុទ្ទេសក៍ វគ្គសិ�
         <section class="intro" aria-labelledby="pageTitle">
           <h1 id="pageTitle"><T en="Study Resources" km="ធនធានសិក្សា" /></h1>
           <p><T
-            en="Free guides, courses, and official practice for AP exams and the SAT, collected in one place. Every link opens in a new tab."
+            en="Free guides, courses, and official practice for AP exams, the SAT, and learning to code, collected in one place. Every link opens in a new tab."
             km={descriptionKm}
           /></p>
           <p class="lang-note" data-t="km" lang="km">ការពិពណ៌នាតំណ និងគេហទំព័រភាគច្រើនមានតែជាភាសាអង់គ្លេសប៉ុណ្ណោះ។</p>
@@ -42,7 +44,6 @@ const descriptionKm = 'មគ្គុទ្ទេសក៍ វគ្គសិ�
           <section class="section link-section" id={group.id} data-color={group.color} aria-labelledby={`${group.id}-title`}>
             <div class="section-heading">
               <h2 id={`${group.id}-title`}><T en={group.title.en} km={group.title.km} /></h2>
-              <span><T en={`${group.links.length} link${group.links.length === 1 ? '' : 's'}`} km={`តំណ ${khmerDigits(group.links.length)}`} /></span>
             </div>
             <p class="link-section-copy"><T en={group.description.en} km={group.description.km} /></p>
 
@@ -51,12 +52,43 @@ const descriptionKm = 'មគ្គុទ្ទេសក៍ វគ្គសិ�
                 <a class="link-card" href={link.href} target="_blank" rel="noreferrer">
                   <span class="link-card-top">{link.source}<span aria-hidden="true">↗</span></span>
                   <strong>{link.title}</strong>
+                  {link.author && link.author !== link.title && (
+                    <span class="link-card-author"><T en={`By ${link.author}`} km={`ដោយ ${link.author}`} /></span>
+                  )}
                   <span class="link-card-copy">{link.description}</span>
                 </a>
               ))}
             </div>
           </section>
         ))}
+
+        <section class="section link-section" id="sources" data-color="green" aria-labelledby="sources-title">
+          <div class="section-heading">
+            <h2 id="sources-title"><T en="Sources and credits" km="ប្រភព និងការទទួលស្គាល់" /></h2>
+          </div>
+          <p class="link-section-copy"><T
+            en="MegaDocs did not make the resources on this page. We link to the originals, do not host copies, and write the short descriptions ourselves. All rights stay with the people and organizations credited below. Being listed here does not mean they endorse MegaDocs."
+            km="MegaDocs មិនបានបង្កើតធនធាននៅលើទំព័រនេះទេ។ យើងដាក់តំណទៅកាន់ប្រភពដើម មិនរក្សាទុកច្បាប់ចម្លង ហើយសរសេរការពិពណ៌នាខ្លីៗដោយខ្លួនឯង។ សិទ្ធិទាំងអស់ជារបស់បុគ្គល និងអង្គការដែលមានឈ្មោះខាងក្រោម។ ការដាក់ឈ្មោះនៅទីនេះមិនមានន័យថាពួកគេគាំទ្រ MegaDocs ទេ។"
+          /></p>
+
+          <div class="citations">
+            {resourceGroups.map((group) => (
+              <details data-color={group.color}>
+                <summary><T en={group.title.en} km={group.title.km} /></summary>
+                <ul lang="en">
+                  {group.links.map((link) => {
+                    const { author, title, format, publisher } = citation(link);
+                    return (
+                      <li>
+                        {author}. (n.d.). <cite>{title}</cite>{format && ` [${format}]`}{/[!?]$/.test(title) && !format ? '' : '.'}{publisher && ` ${publisher}.`} <a href={link.href} target="_blank" rel="noreferrer">{link.href}</a>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </details>
+            ))}
+          </div>
+        </section>
       </article>
     </main>
   </div>

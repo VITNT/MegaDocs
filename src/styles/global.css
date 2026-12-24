@@ -500,7 +500,6 @@ a.grade-button { text-decoration: none; }
 .directory { overflow-x: auto; scrollbar-width: none; }
 .link-section { scroll-margin-top: 96px; }
 .link-section .section-heading { margin-bottom: 8px; }
-.link-section .section-heading > span { background: var(--grade-bg); color: var(--grade-ink); }
 .link-section-copy { margin: 0 0 20px; color: var(--muted); font-size: 15px; line-height: 1.7; }
 .link-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; }
 .link-card { display: grid; align-content: start; gap: 8px; padding: 18px; border: 2px solid var(--line); border-radius: 17px; background: var(--surface); }
@@ -509,7 +508,17 @@ a.grade-button { text-decoration: none; }
 .link-card-top > [aria-hidden] { font-size: 16px; line-height: 1; transition: transform .18s; }
 .link-card:hover .link-card-top > [aria-hidden] { transform: translate(2px, -2px); }
 .link-card strong { font-size: 16px; font-weight: 900; letter-spacing: -.015em; }
+.link-card-author { color: var(--muted); font-size: 13px; font-weight: 700; overflow-wrap: anywhere; }
 .link-card-copy { color: var(--muted); font-size: 14px; line-height: 1.6; }
+.citations { display: grid; gap: 12px; }
+.citations details { border: 2px solid var(--line); border-radius: 17px; background: var(--surface); }
+.citations summary { padding: 16px 18px; border-radius: 15px; color: var(--text); font-size: 15px; font-weight: 800; cursor: pointer; }
+.citations summary::marker { color: var(--grade-ink); }
+.citations summary:hover { color: var(--grade-ink); }
+.citations summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.citations ul { display: grid; gap: 12px; margin: 0; padding: 2px 18px 18px; list-style: none; color: var(--muted); font-size: 14px; line-height: 1.6; }
+.citations li { padding-left: 1.5em; text-indent: -1.5em; overflow-wrap: anywhere; }
+.citations a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 760px) {
   .link-section { scroll-margin-top: 140px; }
 }
