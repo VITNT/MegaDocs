@@ -20,7 +20,7 @@ export const resources: Resource[] = [
     title: 'Grade 12 — Term 1',
     type: 'Google Doc',
     description: 'Grade 12 exam notes for Term 1.',
-    href: 'https://docs.google.com/document/d/16ePq2F1Fp_feRFAqqCgVUQiIFwPXrrICdEdrA4cte8c/edit?tab=t.4wmptppp3lnl',
+    href: 'https://docs.google.com/document/d/1e5M69i9sHojrZtp3-QMuDf4mZC-0tpEzqLXwO1JKO10/edit',
   },
   {
     grade: 'Grade 11',
@@ -29,7 +29,7 @@ export const resources: Resource[] = [
     title: 'G11 Prolong — Term 4',
     type: 'Google Doc',
     description: 'Main Grade 11 science revision notes for the fourth-term exam.',
-    href: 'https://docs.google.com/document/d/1k76IVx2tAIjBHzuOj_8uKc--5StT1ArXrkuy3Z7Rk4w/edit?tab=t.0',
+    href: 'https://docs.google.com/document/d/1w2ho7Z5yvSXkhDy4_osN5pFhjzdnA9ASn4-9szUc0uc/edit',
   },
   {
     grade: 'Grade 11',
@@ -38,7 +38,7 @@ export const resources: Resource[] = [
     title: 'VRCDOC — G11 Prolong Term 4',
     type: 'Google Doc',
     description: 'Companion Grade 11 science material for Term 4.',
-    href: 'https://docs.google.com/document/d/1aNlELQ_ScoFk_CxD5H4aSvLQxXHYPJrA0_GEPW9Ni1k/edit?tab=t.0',
+    href: 'https://docs.google.com/document/d/1hhwWI1YMJ_Y9PsqDEIk_EXAACDjK11LHVeXCt8WfdW0/edit',
   },
   {
     grade: 'Grade 11',
@@ -47,7 +47,7 @@ export const resources: Resource[] = [
     title: 'G11 Prolong — Term 3',
     type: 'Google Doc',
     description: 'Grade 11 science notes for the third-term exam.',
-    href: 'https://docs.google.com/document/d/16foRWXg2nrEyhvCtTkopdL-E-wGU6fLSAlxV9ck-zPk/edit?tab=t.0',
+    href: 'https://docs.google.com/document/d/1EjRXUrixrpHj1xIy4TmDvPTD318z0ZCiA9v-uw9f0i8/edit',
   },
   {
     grade: 'Grade 11',
@@ -56,7 +56,7 @@ export const resources: Resource[] = [
     title: 'G11 Prolong — Semester 1',
     type: 'Premium Doc',
     description: 'Semester 1 collection, filed under Term 2.',
-    href: 'https://docs.google.com/document/d/1pIAzFNJUB-DVAl4alNmCE_DS5XfYs4n22x0fgiozB1g/edit?tab=t.0',
+    href: 'https://docs.google.com/document/d/1SAaj9FmqjJ974z3CTAdTfiQXA0E_6iZx3QmdG_8Gk64/edit',
   },
   {
     grade: 'Grade 11',
@@ -65,7 +65,7 @@ export const resources: Resource[] = [
     title: 'Term 1 Jiveak G11',
     type: 'Google Doc',
     description: 'Grade 11 Jiveak exam notes for Term 1.',
-    href: 'https://docs.google.com/document/d/1jnl076_DJf1Zb3dNoWcZSxctON8UEjPPG4TuRd9r9IY/edit?tab=t.0',
+    href: 'https://docs.google.com/document/d/1_yEj12BhvyH_GHubiCSe-MvwYxhmLEfBZ9pyGJZrUYA/edit',
   },
   {
     grade: 'Grade 11',
@@ -74,7 +74,7 @@ export const resources: Resource[] = [
     title: 'Term 1 Kimi G11',
     type: 'Google Doc',
     description: 'Grade 11 Kimi exam notes for Term 1.',
-    href: 'https://docs.google.com/document/d/1BDRdPBWS70-w-Ypgt9BlONrhnUVx48sH_8U5JR4GZls/edit?tab=t.0',
+    href: 'https://docs.google.com/document/d/1HPacmGdbqIF_azAWQ-PxMvDwB8FMUEfprbotC2KxYI0/edit',
   },
   {
     grade: 'Grade 11',
@@ -83,7 +83,7 @@ export const resources: Resource[] = [
     title: 'Term 1 Roub G11',
     type: 'Google Doc',
     description: 'Grade 11 Roub exam notes for Term 1.',
-    href: 'https://docs.google.com/document/d/1AdshASapQL_fGB2XHmx3Lio0DjzFjcheUBloR5ppTCg/edit?tab=t.0',
+    href: 'https://docs.google.com/document/d/1qONFeJwP85HycQ5JSfYunMS8Hp7i_vrz6PjlXgCC3I4/edit',
   },
   {
     grade: 'Grade 11',
@@ -92,7 +92,7 @@ export const resources: Resource[] = [
     title: 'Term 1 Math G11',
     type: 'Google Doc',
     description: 'Grade 11 Math exam notes for Term 1.',
-    href: 'https://docs.google.com/document/d/1JQMmaX7BaGmmFhJdSxCyPBtTng2lDdADBRSCC8IvB9I/edit?tab=t.0',
+    href: 'https://docs.google.com/document/d/1onUr4NzPT1ElkRrJPiYb9c51_0w8Nph7JSlgZOpCRTM/edit',
   },
   {
     grade: 'Grade 11',
@@ -101,7 +101,7 @@ export const resources: Resource[] = [
     title: 'Phum Term 1 Prolong G11',
     type: 'Google Doc',
     description: 'Grade 11 Phum exam notes for Term 1.',
-    href: 'https://docs.google.com/document/d/1PRWBlt3zBqd9i3CV8LmiGUsAABK7onPQgnMJuxNIJOc/edit?tab=t.0',
+    href: 'https://docs.google.com/document/d/1A6l5NYzC5OiADzr5BhmjawfDtcn0-yPx3J8NWN4lZDo/edit',
   },
   {
     grade: 'Grade 11',
@@ -110,7 +110,7 @@ export const resources: Resource[] = [
     title: 'Term 1 Provat G11',
     type: 'Google Doc',
     description: 'Grade 11 Provat exam notes for Term 1.',
-    href: 'https://docs.google.com/document/d/1NKkL5cjxilKwIb8p6Od5FIQlbmU0ID_m6zVFWYrN47c/edit?tab=t.0',
+    href: 'https://docs.google.com/document/d/1SRkoTukxNOwEpYTX2timkg4XmgsJWPc9qsYAyL8kjjU/edit',
   },
   {
     grade: 'Grade 10',
@@ -119,7 +119,7 @@ export const resources: Resource[] = [
     title: 'Phum — Term 4',
     type: 'Google Doc',
     description: 'Grade 10 Phum exam notes for Term 4.',
-    href: 'https://docs.google.com/document/d/1eUrA5sbidg_bTf0c_94u-RUGyqwQj2QQwH_2DLXaEnk/edit?tab=t.0',
+    href: 'https://docs.google.com/document/d/1ElwIcpEDABUr2Ic6s7NUexmEq5cmY3f3wpiKd2dsEEo/edit',
   },
   {
     grade: 'Grade 10',
@@ -128,7 +128,7 @@ export const resources: Resource[] = [
     title: 'Jiveak — Term 4',
     type: 'Google Doc',
     description: 'Grade 10 Jiveak exam notes for Term 4.',
-    href: 'https://docs.google.com/document/d/1rvzJ_VmgvBFoOmGHrIpfpvSa2ZCGg4i89Q4rQ2D29u4/edit?tab=t.0',
+    href: 'https://docs.google.com/document/d/1oX7IPw6ZOg9hxxZhrRD2h43m7GIK_m25_bGmiVo4dVw/edit',
   },
   {
     grade: 'Grade 10',
@@ -137,7 +137,7 @@ export const resources: Resource[] = [
     title: 'Siltor — Term 4',
     type: 'Google Doc',
     description: 'Grade 10 Siltor exam notes for Term 4.',
-    href: 'https://docs.google.com/document/d/1Qh9n2N02_JfOFCciwTxQbIpPkE8D2sVJi7pl_o8RE8w/edit?tab=t.0',
+    href: 'https://docs.google.com/document/d/1F444E16s3pWaou3IdAchsjrckrcQky3UNQaSi-7rMAw/edit',
   },
   {
     grade: 'Grade 10',
@@ -146,7 +146,7 @@ export const resources: Resource[] = [
     title: 'Provat — Term 4',
     type: 'Google Doc',
     description: 'Grade 10 Provat exam notes for Term 4.',
-    href: 'https://docs.google.com/document/d/18ORJKPvBI7xYMnsuPjBP3-tH3UOo7UxO5d52ypcFO1s/edit?tab=t.0',
+    href: 'https://docs.google.com/document/d/1kBwHuKLCZGqy4hskz_moceCg07ratMRBW-SpbrPJbbM/edit',
   },
   {
     grade: 'Grade 10',
@@ -155,7 +155,7 @@ export const resources: Resource[] = [
     title: 'Phendey — Term 4',
     type: 'Google Doc',
     description: 'Grade 10 Phendey exam notes for Term 4.',
-    href: 'https://docs.google.com/document/d/1UQOAK8qFGsGaM7glTGYBuKSaDZYe3t1zQU8lXDCTc6I/edit?tab=t.0',
+    href: 'https://docs.google.com/document/d/1gB33KOSDtEIimpBvwEpghZVUa1HDJXdwhu9EZeXUoUo/edit',
   },
   {
     grade: 'Grade 10',
@@ -173,7 +173,7 @@ export const resources: Resource[] = [
     title: 'Phum — Term 3',
     type: 'Google Doc',
     description: 'Grade 10 Phum exam notes for Term 3.',
-    href: 'https://docs.google.com/document/d/1xWA-z_MRnRYx8G0siKZ_holUl2ooa44H76yVPWxz85c/edit?pli=1&tab=t.0',
+    href: 'https://docs.google.com/document/d/10-V478LJMv-CEJ-pptGjZlpmF3anANsbz13J2sc_8pg/edit',
   },
   {
     grade: 'Grade 10',
@@ -182,7 +182,7 @@ export const resources: Resource[] = [
     title: 'Jiveak — Term 3',
     type: 'Google Doc',
     description: 'Grade 10 Jiveak exam notes for Term 3.',
-    href: 'https://docs.google.com/document/d/1qp7g5nHOFVCIi65KU2EhuoBaz8bW0I1mqxjs1HtAW7M/edit?tab=t.0',
+    href: 'https://docs.google.com/document/d/1yc6edapNvAaPeyFNEp6Zo9DG7EptDUkyH9HaL4NYJHI/edit',
   },
   {
     grade: 'Grade 10',
@@ -191,7 +191,7 @@ export const resources: Resource[] = [
     title: 'Siltor — Term 3',
     type: 'Google Doc',
     description: 'Grade 10 Siltor exam notes for Term 3.',
-    href: 'https://docs.google.com/document/d/16ccxyksYRSaB3jSZuH6TZ5qjp3efmcBDoZeWNZvIZPA/edit?tab=t.0',
+    href: 'https://docs.google.com/document/d/1PufHtzNGgBCk-JrMgvPUUnG772JeMbiuYxRiQ8nUB9s/edit',
   },
   {
     grade: 'Grade 10',
@@ -200,7 +200,7 @@ export const resources: Resource[] = [
     title: 'Provat — Term 3',
     type: 'Google Doc',
     description: 'Grade 10 Provat exam notes for Term 3.',
-    href: 'https://docs.google.com/document/d/1uPr5IT_k57F0qdoBwg57cPYhZojpFXJZFeRQvFh6sDU/edit?tab=t.0',
+    href: 'https://docs.google.com/document/d/1CMj9qanB7HB1i7Wsr8lNo4I5ilHDedtP4J0jMvCXYwk/edit',
   },
   {
     grade: 'Grade 10',
